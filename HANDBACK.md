@@ -2,10 +2,13 @@
 
 The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 PM IST. Fill this in when it is ready, with date and time, such as 28 Dec 2026, 1:20 PM IST.
 
-- Skin name and file (`theme-engine/definitions/….ts`):
-- Finished on:
-- [ ] `pnpm check` passes
-- [ ] `pnpm build` passes
+- Skin name and file (`theme-engine/definitions/….ts`): Lime glass, `theme-engine/definitions/lime-glass.ts` (it takes the place of `my-skin.ts`)
+- Finished on: 28 Dec 2026, 4:15 PM IST
+- [x] `pnpm check` passes
+- [x] `pnpm build` passes
+- [ ] Looked at every page and at Components and Compositions, in light, in dark, and at phone width.
+  Every page of the menu: yes, the first screen of each. Of the single part pages (`/components/…`) only Button; the
+  long Components and Compositions lists were not scrolled to the end.
 - [ ] Every point of "The theme is finished when" in AGENTS.md holds
 - [ ] The design's rules stand at the top of the theme file
 
@@ -13,21 +16,74 @@ The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 
 
 Name, where it comes from, licence:
 
+- Urbanist, Google Fonts through `next/font/google`, SIL Open Font License 1.1. Loaded in `src/app/layout.tsx` as
+  `--font-urbanist`. SuprForge has to load it too; without it the skin falls back to the system font.
+
 ## Tokens that were missing
 
 Part, state, what it should look like:
+
+- Side menu, `selected="cta"`: the selected entry should be black in light while the call-to-action is lime. Both read
+  `--sf-cta-*`, so the entry is lime. A highlight role of its own would be clearer.
+- `Button` and `IconButton`, `variant="outline"`: no token for a blur behind the fill. Wanted: `blur(10.5px)`, as the glass of the
+  round buttons in the top bar. Their fill and shadow are set in the skin.
+- `NavItem` in the section column: its text starts 8 px from the edge, too close for a round entry.
+- Shell: the design has round icons in the top bar and no side menu. The shell has styles for
+  `data-shell-layout="horizontal"`, but nothing sets it. The pages therefore use a frame of their own, `TopBarShell`.
+- The skin also sets optional tokens that kit parts read but `material.ts` does not list: `sf-inverse`, `sf-on-inverse`,
+  `sf-segment-active-bg`, `sf-tab-h`, `sf-tab-px`, `sf-tabs-gap`, `sf-page-title-size`, `sf-page-title-weight`,
+  `sf-page-header-align`, `sf-chip-fill`, `sf-chip-fg`, `sf-chip-backdrop`, `sf-radius-chip`,
+  `sf-segment-track`, `sf-segment-fg`, and `sf-table-…` (frame border, head fill, size and tracking, cell padding).
+- `Tabs` and `ToggleGroup`, the bar of `pill` and the resting `chip`: no token for a blur or a shadow (`Button` `chip` has the blur). Wanted: the
+  glass of the outlined buttons.
+- New optional tokens, each with a fallback, for the glass Insight card on the Accounting page: `sf-glass-bg`, `sf-glass-shadow`, `sf-glass-backdrop`,
+  `sf-glass-radius`, and `sf-glass-ground`, the colour behind the glass.
 
 ## New parts (`src/components`)
 
 Name, what it does, optional tokens it reads:
 
+- `ChartPlot` (`chart-plot.tsx`): the frame of a small chart: axis, names, read-out by pointer and keyboard, a note.
+- `BarLineChart` (`bar-line-chart.tsx`): many thin bars with a line over them and a stretch that stands out.
+- `RangeChart` (`range-chart.tsx`): the room between two values, as a hatched band or as stems.
+- `AskBar` (`ask-bar.tsx`): a dark glass prompt, dark in both modes. Optional tokens: `--sf-ask-tray`, `--sf-ask-chip`,
+  `--sf-ask-backdrop`; it also reads `--sf-inverse` and `--sf-on-inverse`.
+- `GlassBar` (`glass-bar.tsx`): a pane of glass around a row of `pill` tabs, because `Tabs` has no token for the blur, shadow,
+  edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`.
+
 ## Changes to pages
 
 File, what, why:
 
+- `src/shell/top-bar-shell.tsx`: the new frame of every page: round icons on top, no side menu. Search (also Ctrl K),
+  light and dark, the skins, settings and the user menu are in it. The workspace menu of the old frame is not, and
+  New ticket is only on the Tickets page.
+  The pages of a section (Board and List, Components and Compositions) are `Tabs`, `variant="pill"`, with an
+  icon: one glass bar, the open page filled.
+- `src/shell/ask-dock.tsx`: the ask bar, fixed at the bottom of the window on every page. The frame shows it and keeps room
+  below the page for it.
+- `src/app/(dashboard)/layout.tsx`: uses that frame. `src/shell/dashboard-shell.tsx` is unchanged and no longer used; to go
+  back, name it in the layout again.
+- `src/app/(dashboard)/accounting/page.tsx`, `src/modules/accounting-page.tsx`: new demo page, Accounting.
+- `src/modules/home-page.tsx`: the Home page in the layout of the Accounting page: a large ticket chart, the green Insight card
+  and three cards. What it told before is still there, except the small trends beside the four key figures.
+- `src/modules/deployments-page.tsx`: the Sites page in the same layout, with its table in a card: production and staging
+  are tabs, and each row has an action. `src/data/sites.ts`: its example data, all invented.
+- `src/modules/dash-cards.tsx`: the cards these pages share. `src/data/home.ts`: the example data of Home, all invented.
+- `src/gallery/gallery-index.tsx`: one column on a phone no longer grows wider than the screen (`grid-cols-1`).
+- `src/data/accounting.ts`: its example data, all invented.
+- `src/shell/nav.ts`: the entry Accounting under Home.
+- `src/app/globals.css`, `src/shell/skins.ts`: the skin's name. `src/app/layout.tsx`: the font.
+
 ## Reuse
 
 What was looked for in the kit and in open source, and what was written by hand:
+
+- Kit: `PageHeader`, `Card`, `Tabs`, `Badge`, `Avatar`, `Button`, `IconButton`, `Input`, `DropdownMenu` and `BarChart` are
+  used as they are. `KpiCard`, `HeroCard` and `PromoCard` were looked at: none holds tabs with a chart.
+- `PromptComposer` was tried first; it cannot be dark on a light page, so `AskBar` was written.
+- The charts were written by hand: the kit has no bars with a line, no band and no stems. They use the kit's tones. No
+  chart library was searched for or added, because the kit draws its own charts without one.
 
 ---
 

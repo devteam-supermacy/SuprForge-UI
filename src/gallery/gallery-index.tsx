@@ -29,7 +29,7 @@ export function GalleryIndex({ kind }: { kind: KitKind }) {
         title={`${title} (${units.length})`}
         description={description}
       />
-      <div className="mt-6 grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {units.map((unit) => (
           <UnitCard
             key={unit.name}

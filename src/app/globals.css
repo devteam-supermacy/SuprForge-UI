@@ -2,7 +2,7 @@
 @import "@solonomous/solonomous-supr-ui/styles/base.css";
 /* The default skin of SuprForge first, then every other skin: each reaches only its own html[data-brand]. */
 @import "@solonomous/solonomous-supr-ui/styles/themes/compiled/webally-glass.css";
-@import "@solonomous/solonomous-supr-ui/styles/themes/compiled/my-skin.css";
+@import "@solonomous/solonomous-supr-ui/styles/themes/compiled/lime-glass.css";
 
 @source "../../node_modules/@solonomous/solonomous-supr-ui/src";
 @source "../";

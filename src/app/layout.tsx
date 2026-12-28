@@ -5,6 +5,7 @@ import {
   appearanceBootScript,
 } from "@solonomous/solonomous-supr-ui"
 import type { Metadata } from "next"
+import { Urbanist } from "next/font/google"
 
 import "./globals.css"
 
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   title: "SuprForge UI",
   description: "The SuprForge dashboard with example data, for making skins.",
 }
+
+// the font of the skin "Lime glass" (theme-engine/definitions/lime-glass.ts)
+const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist" })
 
 // runs before the first paint, so the page never flashes in another skin
 const boot = appearanceBootScript(APPEARANCE)
@@ -27,6 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={urbanist.variable}
       data-theme="light"
       data-brand={DEFAULT_SKIN}
       suppressHydrationWarning
