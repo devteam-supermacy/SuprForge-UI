@@ -331,6 +331,12 @@ html[data-brand="lime-glass"][data-theme="dark"] {
   --sf-shadow-2: 0 4px 16px oklch(0 0 0 / 0.4);
   --sf-shadow-3: 0 12px 32px oklch(0 0 0 / 0.6);
   --sf-shadow-overlay: 0 8px 24px oklch(0 0 0 / 0.6);
+  --sf-aurora-rose: linear-gradient(135deg, oklch(0.292 0.076 130.87), oklch(0.427 0.108 130.34));
+  --sf-aurora-sky: linear-gradient(135deg, oklch(0.292 0.076 130.87), oklch(0.427 0.108 130.34));
+  --sf-aurora-amber: linear-gradient(135deg, oklch(0.292 0.076 130.87), oklch(0.427 0.108 130.34));
+  --sf-aurora-meadow: linear-gradient(135deg, oklch(0.292 0.076 130.87), oklch(0.427 0.108 130.34));
+  --sf-aurora-mist: linear-gradient(135deg, oklch(0.292 0.076 130.87), oklch(0.427 0.108 130.34));
+  --sf-on-aurora: oklch(1 0 0);
   --wa-gg-bg: var(--sf-cta-bg);
   --wa-gg-bg-strong: var(--sf-cta-bg-hover);
   --wa-gg-shadow: var(--sf-cta-shadow);

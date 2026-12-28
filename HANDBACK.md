@@ -3,7 +3,8 @@
 The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 PM IST. Fill this in when it is ready, with date and time, such as 28 Dec 2026, 1:20 PM IST.
 
 - Skin name and file (`theme-engine/definitions/….ts`): Lime glass, `theme-engine/definitions/lime-glass.ts` (it takes the place of `my-skin.ts`)
-- Finished on: 28 Dec 2026, 4:15 PM IST
+- Second skin, the one shown on the branch `home1`: Aurora glass, `theme-engine/definitions/aurora-glass.ts`
+- Finished on: 28 Dec 2026, 4:15 PM IST (Lime glass). Aurora glass: in work
 - [x] `pnpm check` passes
 - [x] `pnpm build` passes
 - [ ] Looked at every page and at Components and Compositions, in light, in dark, and at phone width.
@@ -18,6 +19,10 @@ Name, where it comes from, licence:
 
 - Urbanist, Google Fonts through `next/font/google`, SIL Open Font License 1.1. Loaded in `src/app/layout.tsx` as
   `--font-urbanist`. SuprForge has to load it too; without it the skin falls back to the system font.
+
+- For Aurora glass: Archivo with its width axis (`--font-archivo`) and Doto (`--font-doto`), Google Fonts through
+  `next/font/google`, SIL Open Font License 1.1. The width is the optional token `sf-font-stretch`, read on `<body>` in
+  `src/app/layout.tsx`.
 
 ## Tokens that were missing
 
@@ -51,6 +56,10 @@ Name, what it does, optional tokens it reads:
 - `GlassBar` (`glass-bar.tsx`): a pane of glass around a row of `pill` tabs, because `Tabs` has no token for the blur, shadow,
   edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`.
 
+- For Aurora glass: `AuroraCard`, `DotFigure`, `DotBars`, `Waveform`, `ScheduleBar`. The optional tokens of each are in its
+  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-past`, `sf-glass-border`.
+  The pages read `sf-mark-ring`, the ring of the dot in a state pill (`src/modules/workspace-parts.tsx`).
+
 ## Changes to pages
 
 File, what, why:
@@ -60,22 +69,35 @@ File, what, why:
   New ticket is only on the Tickets page.
   The pages of a section (Board and List, Components and Compositions) are `Tabs`, `variant="pill"`, with an
   icon: one glass bar, the open page filled.
-- `src/shell/ask-dock.tsx`: the ask bar, fixed at the bottom of the window on every page. The frame shows it and keeps room
-  below the page for it.
+- `src/shell/ask-dock.tsx`: not shown on `home1`; only `top-bar-shell.tsx` uses it. The ask bar, fixed at the bottom of the window on every page.
 - `src/app/(dashboard)/layout.tsx`: uses that frame. `src/shell/dashboard-shell.tsx` is unchanged and no longer used; to go
   back, name it in the layout again.
 - `src/app/(dashboard)/accounting/page.tsx`, `src/modules/accounting-page.tsx`: new demo page, Accounting.
-- `src/modules/home-page.tsx`: the Home page in the layout of the Accounting page: a large ticket chart, the green Insight card
-  and three cards. What it told before is still there, except the small trends beside the four key figures.
-- `src/modules/deployments-page.tsx`: the Sites page in the same layout, with its table in a card: production and staging
-  are tabs, and each row has an action. `src/data/sites.ts`: its example data, all invented.
-- `src/modules/dash-cards.tsx`: the cards these pages share. `src/data/home.ts`: the example data of Home, all invented.
-- `src/gallery/gallery-index.tsx`: one column on a phone no longer grows wider than the screen (`grid-cols-1`).
+- `src/modules/home-page.tsx`, `src/data/workspace.ts`: Home is now the Workspace: leads, the day's tasks and the panel of a
+  call. The filters and the status of a task work; all people and companies are invented.
+- `src/shell/workspace-shell.tsx`: the frame on `home1`: the day on top, the menu as a column of round buttons. It reads the
+  optional token `sf-page-ground`. `top-bar-shell.tsx` is no longer used; to go back, name it in the layout again.
+- All other pages follow the layout of the Workspace: figures in the head, chips that filter, cards of which only a few glow,
+  and on most pages a panel with one thing in detail.
+  - `src/modules/workspace-parts.tsx`: what they share. `src/data/pages.ts`: marks of the states, changes per day, all invented.
+  - `projects-page.tsx`, `people-page.tsx`: cards in place of the plain cards and of the table; the arrow of a card opens it in
+    the panel. `tickets-board-page.tsx`: the urgent tickets stand above the board. `tickets-list-page.tsx`: the table is kept.
+    `settings-page.tsx`: the panel follows the form, and Save waits until the form is right.
+  - `accounting-page.tsx`, `deployments-page.tsx`: the charts are kept; the versions of the sites are cards, no longer a table.
+- `src/modules/dash-cards.tsx`: the chart cards of Accounting and Sites. `src/data/home.ts`: helpers for data per period.
+- `src/gallery/gallery-index.tsx`: one column on a phone no longer grows wider than the screen (`grid-cols-1`); the number
+  of parts is a big figure.
 - `src/data/accounting.ts`: its example data, all invented.
 - `src/shell/nav.ts`: the entry Accounting under Home.
 - `src/app/globals.css`, `src/shell/skins.ts`: the skin's name. `src/app/layout.tsx`: the font.
 
 ## Reuse
+
+For the Workspace: `Card`, `HeroCard`, `KpiCard` have no gradient ground that turns the controls on it into glass; `Sparkline` and the
+charts draw no dots; `EventCalendar` shows no day as one line. On npm, by keyword search only (28 Dec 2026): `react-calendar-timeline`,
+`react-waveform` and audio players, `chartjs-chart-matrix`. They bring a look, an audio file or a chart library of their own, so the
+small drawings were written by hand. From the kit: `ToggleGroup`,
+`Select`, `ScrollRow`, `Progress`, `Badge`, `Avatar`, `PageHeader`, `EmptyState`.
 
 What was looked for in the kit and in open source, and what was written by hand:
 

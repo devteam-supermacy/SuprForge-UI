@@ -1,5 +1,7 @@
 import { PageHeader } from "@solonomous/solonomous-supr-ui"
 
+import { DotFigure } from "@/components/dot-figure"
+
 import { kitUnits, type KitKind } from "./data"
 import { componentExamples, compositionExamples } from "./examples"
 import { UnitCard } from "./unit-card"
@@ -26,10 +28,16 @@ export function GalleryIndex({ kind }: { kind: KitKind }) {
   return (
     <>
       <PageHeader
-        title={`${title} (${units.length})`}
+        title={title}
         description={description}
+        actions={
+          <p className="flex items-end gap-2">
+            <DotFigure size="lg">{units.length}</DotFigure>
+            <span className="text-xs">parts</span>
+          </p>
+        }
       />
-      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+      <div className="mt-7 grid grid-cols-1 gap-2 md:grid-cols-2 2xl:grid-cols-3">
         {units.map((unit) => (
           <UnitCard
             key={unit.name}

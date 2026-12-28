@@ -23,7 +23,8 @@ import {
   type Period,
 } from "@/data/accounting"
 
-import { example, InsightCard, Key, Legend, Note, PageActions, PeriodCard, Team, Trail, useNote } from "./dash-cards"
+import { InsightCard, Key, Legend, Note, PeriodCard, Team, useNote } from "./dash-cards"
+import { example, Figures } from "./workspace-parts"
 
 function IncomeChart({ period }: { period: Period }) {
   const note = useNote()
@@ -98,24 +99,28 @@ const EXPENSE_TONES = [5, 2, 1, 3] as const
 export function AccountingPage() {
   return (
     <div className="flex flex-col">
-      <Trail page="Sales" />
-      <div className="mt-2">
-        <PageHeader
-          title="Accounting"
-          actions={
-            <PageActions>
-              <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={example}>
-                <Team />
-                Share
-              </Button>
-            </PageActions>
-          }
-        />
-      </div>
-      <div className="mt-9 grid gap-1.5 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
+      <PageHeader
+        title="Accounting"
+        actions={
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Figures
+              items={[
+                { value: "12", label: "Paid", change: 4 },
+                { value: "5", label: "Waiting" },
+                { value: "2", label: "Late", change: -1 },
+              ]}
+            />
+            <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={example}>
+              <Team />
+              Share
+            </Button>
+          </div>
+        }
+      />
+      <div className="mt-7 grid gap-2 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
         <PeriodCard
           wide
-          title="Half-year income statement"
+          title="Half-year income"
           className="lg:min-h-[400px]"
           head={(p) => ({ figure: INCOME[p].total, label: "Income" })}
           legend={
@@ -123,7 +128,7 @@ export function AccountingPage() {
               <Key mark="bg-(--sf-chart-2)">Income</Key>
               <Key mark="bg-(--sf-chart-3)">New Profit</Key>
               <Key mark="bg-(--sf-chart-5)">COGS</Key>
-              <Key mark="bg-bg">Expenses</Key>
+              <Key mark="bg-bg ring-border-strong ring-1">Expenses</Key>
             </Legend>
           }
         >
@@ -131,6 +136,7 @@ export function AccountingPage() {
         </PeriodCard>
         <InsightCard
           name="Income"
+          tone="meadow"
           formatValue={thousands}
           insights={INSIGHTS.map(({ from, to, when, ...insight }) => ({
             ...insight,
@@ -144,7 +150,7 @@ export function AccountingPage() {
           }
         />
       </div>
-      <div className="mt-1.5 grid gap-1.5 xl:grid-cols-3">
+      <div className="mt-2 grid gap-2 xl:grid-cols-3">
         <PeriodCard
           title="Project budget forecast"
           className="lg:min-h-[370px]"

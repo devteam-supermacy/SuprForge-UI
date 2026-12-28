@@ -1,13 +1,12 @@
 "use client"
 
-/* The cards of the Home, Accounting and Sites pages. All use the same ones, so that they look alike. */
+/* The cards of the Accounting and Sites pages. All use the same ones, so that they look alike. */
 import {
   Avatar,
   Badge,
   Card,
   IconButton,
   Tabs,
-  toast,
 } from "@solonomous/solonomous-supr-ui"
 import {
   Calendar1,
@@ -17,42 +16,20 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
-  Folder,
-  LayoutGrid,
-  Settings,
   Settings2,
-  Star,
   X,
-  Zap,
   type LucideIcon,
 } from "lucide-react"
-import Link from "next/link"
 import { useId, useRef, useState, type ReactNode } from "react"
 
+import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { BarLineChart } from "@/components/bar-line-chart"
+import { DotFigure } from "@/components/dot-figure"
 import { GlassBar } from "@/components/glass-bar"
 import type { Period } from "@/data/accounting"
 import { PEOPLE } from "@/data/example-data"
 
-export const example = () => toast("This is example data")
-
-/** The round buttons in a page's head, with the page's main button after them. */
-export function PageActions({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-center gap-1">
-      <IconButton label="Quick actions" size="lg" shape="pill" variant="outline" onClick={example}>
-        <Zap aria-hidden className="fill-current" />
-      </IconButton>
-      <IconButton label="Add to favourites" size="lg" shape="pill" variant="outline" onClick={example}>
-        <Star aria-hidden className="fill-current" />
-      </IconButton>
-      <IconButton label="Page settings" size="lg" shape="pill" variant="outline" onClick={example}>
-        <Settings aria-hidden />
-      </IconButton>
-      {children}
-    </div>
-  )
-}
+import { example } from "./workspace-parts"
 
 /** Three faces, inside the main button. */
 export const Team = () => (
@@ -66,7 +43,7 @@ export const Team = () => (
 function CardHead({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <h2 className="text-fg-muted text-[10px] leading-none uppercase">{title}</h2>
+      <h2 className="text-base leading-tight">{title}</h2>
       <div className="flex gap-1">{children}</div>
     </div>
   )
@@ -97,7 +74,7 @@ export function Note({
   onClose: () => void
 }) {
   return (
-    <Card material="frosted" className="px-3 py-2.5">
+    <Card material="solid" className="px-3 py-2.5">
       <div className="flex items-center gap-2">
         <span className="text-lg leading-tight font-medium">{figure}</span>
         {change ? <Badge variant="cta">{change}</Badge> : null}
@@ -124,7 +101,7 @@ export function useNote() {
   }
 }
 
-export interface CardTab<T extends string> {
+interface CardTab<T extends string> {
   value: T
   icon: LucideIcon
 }
@@ -145,8 +122,6 @@ interface TabCardProps<T extends string> {
   choice: string
   /** The figure in the middle and the legend at the start, for the large card. */
   wide?: boolean
-  /** Shows the button that makes the card as wide as the page. Default true. */
-  growable?: boolean
   className?: string
   head: (tab: T) => { figure: string; label: string }
   legend?: ReactNode
@@ -154,13 +129,12 @@ interface TabCardProps<T extends string> {
 }
 
 /** A flat card: a small label, a figure, tabs, and what belongs to the chosen tab. */
-export function TabCard<T extends string>({
+function TabCard<T extends string>({
   title,
   tabs: choices,
   start,
   choice,
   wide = false,
-  growable = true,
   className = "",
   head,
   legend,
@@ -193,31 +167,29 @@ export function TabCard<T extends string>({
     </GlassBar>
   )
   return (
-    <Card
-      variant="surface"
+    <AuroraCard
+      label={title}
       className={`flex min-w-0 flex-col px-5 pt-4 pb-6 ${className} ${full ? "lg:col-span-full" : ""}`}
     >
       <CardHead title={title}>
         <IconButton label={`Settings of ${title}`} size="sm" shape="pill" onClick={example}>
           <Settings2 aria-hidden />
         </IconButton>
-        {growable ? (
-          <IconButton
-            label={full ? `Make ${title} smaller` : `Make ${title} larger`}
-            size="sm"
-            shape="pill"
-            aria-pressed={full}
-            onClick={() => setFull((v) => !v)}
-          >
-            <Expand aria-hidden />
-          </IconButton>
-        ) : null}
+        <IconButton
+          label={full ? `Make ${title} smaller` : `Make ${title} larger`}
+          size="sm"
+          shape="pill"
+          aria-pressed={full}
+          onClick={() => setFull((v) => !v)}
+        >
+          <Expand aria-hidden />
+        </IconButton>
       </CardHead>
       {wide ? (
         <div className="mt-8 grid gap-4 sm:px-3 md:grid-cols-[1fr_auto_1fr]">
           <div className="pt-1.5">{legend}</div>
           <div className="md:pt-2 md:text-center">
-            <p className="font-display text-5xl leading-none">{figure}</p>
+            <p><DotFigure size="lg">{figure}</DotFigure></p>
             <p className="text-fg-muted mt-2 text-xs">{label}</p>
           </div>
           <div className="md:justify-self-end">{tabs}</div>
@@ -225,7 +197,7 @@ export function TabCard<T extends string>({
       ) : (
         <div className="mt-5 flex flex-wrap justify-between gap-x-4 gap-y-3 sm:px-3">
           <div>
-            <p className="font-display text-[24px] leading-tight font-medium">{figure}</p>
+            <p><DotFigure>{figure}</DotFigure></p>
             <p className="text-fg-muted text-xs">{label}</p>
           </div>
           {legend ? <div className="max-w-60 pt-1.5">{legend}</div> : null}
@@ -237,11 +209,11 @@ export function TabCard<T extends string>({
         id={panel}
         role="tabpanel"
         aria-labelledby={`${panel}-tab-${tab}`}
-        className="mt-auto pt-9 sm:px-3"
+        className="mt-auto pt-9 max-sm:pt-16 sm:px-3"
       >
         {children(tab)}
       </div>
-    </Card>
+    </AuroraCard>
   )
 }
 
@@ -253,12 +225,6 @@ export function PeriodCard({
   return <TabCard {...card} tabs={PERIOD_TABS} start={start} choice="period" />
 }
 
-/** A pane of glass over a coloured ground; the skin sets both (`sf-glass-…`). */
-const GLASS_GROUND =
-  "relative isolate flex min-w-0 rounded-[var(--sf-glass-radius,var(--sf-radius-card))] [background:var(--sf-glass-ground,linear-gradient(to_bottom_right,var(--sf-surface),var(--sf-accent-soft)))]"
-const GLASS_PANE =
-  "[--sf-fg-muted:color-mix(in_oklab,var(--sf-fg)_72%,transparent)] rounded-[inherit] bg-[var(--sf-glass-bg,transparent)] [box-shadow:var(--sf-glass-shadow,none)] [backdrop-filter:var(--sf-glass-backdrop,none)]"
-
 export interface Insight {
   id: string
   start: string
@@ -269,12 +235,13 @@ export interface Insight {
   to: { figure: string; when: string }
 }
 
-/** The green glass card: one finding at a time, with its curve and the figures before and after. */
+/** The glowing card: one finding at a time, with its curve and the figures before and after. */
 export function InsightCard({
   insights,
   name,
   formatValue,
   action,
+  tone,
 }: {
   insights: Insight[]
   /** What the values are, for the read-out. */
@@ -282,6 +249,7 @@ export function InsightCard({
   formatValue: (value: number) => string
   /** The round button between the two figures. */
   action: ReactNode
+  tone: Exclude<AuroraTone, "plain">
 }) {
   const [at, setAt] = useState(0)
   const insight = insights[at]!
@@ -289,11 +257,7 @@ export function InsightCard({
   const low = insight.values[0] ?? 0
   const high = insight.values.at(-1) ?? 1
   return (
-    <div className={GLASS_GROUND}>
-      <section
-        aria-label="Insight"
-        className={`flex min-w-0 flex-1 flex-col px-5 pt-4 pb-6 ${GLASS_PANE}`}
-      >
+    <AuroraCard label="Insight" tone={tone} className="flex min-w-0 flex-col px-5 pt-4 pb-6">
         <CardHead title="Insight">
           <IconButton label="Previous insight" size="sm" shape="pill" onClick={() => move(-1)}>
             <ChevronLeft aria-hidden />
@@ -302,7 +266,7 @@ export function InsightCard({
             <ChevronRight aria-hidden />
           </IconButton>
         </CardHead>
-        <p aria-live="polite" className="mx-auto mt-7 max-w-64 text-center text-[17px] leading-tight">
+        <p aria-live="polite" className="mx-auto mt-7 max-w-44 text-center text-[17px] leading-tight">
           {insight.start} <strong className="font-semibold">{insight.strong}</strong>
         </p>
         <BarLineChart
@@ -317,39 +281,17 @@ export function InsightCard({
           axis={false}
           height={136}
         />
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
           <div className="text-center">
-            <p className="font-display text-[27px] leading-tight font-medium">{insight.from.figure}</p>
+            <p><DotFigure size="sm">{insight.from.figure}</DotFigure></p>
             <p className="text-fg-muted text-xs">{insight.from.when}</p>
           </div>
           {action}
           <div className="text-center">
-            <p className="font-display text-[27px] leading-tight font-medium">{insight.to.figure}</p>
+            <p><DotFigure size="sm">{insight.to.figure}</DotFigure></p>
             <p className="text-fg-muted text-xs">{insight.to.when}</p>
           </div>
         </div>
-      </section>
-    </div>
-  )
-}
-
-/** Where the page stands: the workspace, then the page. */
-export function Trail({ page }: { page: string }) {
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol className="text-fg-subtle flex items-center gap-2.5 text-xs">
-        <li>
-          <Link href="/projects" className="hover:text-fg focus-visible:ring-ring rounded-control flex items-center gap-1.5 outline-none focus-visible:ring-2">
-            <Folder aria-hidden className="size-3.5 fill-current" />
-            Workspaces
-          </Link>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li className="flex items-center gap-1.5">
-          <LayoutGrid aria-hidden className="size-3.5 fill-current" />
-          {page}
-        </li>
-      </ol>
-    </nav>
+    </AuroraCard>
   )
 }

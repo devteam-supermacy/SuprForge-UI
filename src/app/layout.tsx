@@ -5,7 +5,7 @@ import {
   appearanceBootScript,
 } from "@solonomous/solonomous-supr-ui"
 import type { Metadata } from "next"
-import { Urbanist } from "next/font/google"
+import { Archivo, Doto, Urbanist } from "next/font/google"
 
 import "./globals.css"
 
@@ -19,6 +19,9 @@ export const metadata: Metadata = {
 
 // the font of the skin "Lime glass" (theme-engine/definitions/lime-glass.ts)
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist" })
+// the fonts of the skin "Aurora glass": a wide grotesque, and figures made of dots
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" })
+const doto = Doto({ subsets: ["latin"], axes: ["ROND"], variable: "--font-doto" })
 
 // runs before the first paint, so the page never flashes in another skin
 const boot = appearanceBootScript(APPEARANCE)
@@ -31,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={urbanist.variable}
+      className={`${urbanist.variable} ${archivo.variable} ${doto.variable}`}
       data-theme="light"
       data-brand={DEFAULT_SKIN}
       suppressHydrationWarning
@@ -42,7 +45,7 @@ export default function RootLayout({
       {/* the orange glass skin writes white on its brand fill, as in SuprForge; other skins are not touched */}
       <body
         suppressHydrationWarning
-        className="in-data-[brand=webally-ai]:[--sf-cta-fg:var(--wa-brand-ink)] in-data-[brand=webally-ai]:[--wa-gg-fg:var(--sf-cta-fg)] in-data-[brand=webally-ai]:[--sf-on-fill:var(--sf-cta-fg)] in-data-[brand=webally-ai]:[--sf-selected-fg:var(--sf-cta-fg)]"
+        className="[font-stretch:var(--sf-font-stretch,normal)] in-data-[brand=webally-ai]:[--sf-cta-fg:var(--wa-brand-ink)] in-data-[brand=webally-ai]:[--wa-gg-fg:var(--sf-cta-fg)] in-data-[brand=webally-ai]:[--sf-on-fill:var(--sf-cta-fg)] in-data-[brand=webally-ai]:[--sf-selected-fg:var(--sf-cta-fg)]"
       >
         <TooltipProvider delay={250}>
           <ConfirmProvider>{children}</ConfirmProvider>

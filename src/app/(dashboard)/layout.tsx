@@ -1,9 +1,9 @@
-import { TopBarShell } from "@/shell/top-bar-shell"
+import { WorkspaceShell } from "@/shell/workspace-shell"
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <TopBarShell>{children}</TopBarShell>
+  return <WorkspaceShell>{children}</WorkspaceShell>
 }

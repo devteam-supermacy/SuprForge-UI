@@ -1,43 +1,28 @@
 "use client"
 import {
-  Alert,
-  Avatar,
   Button,
-  DataTable,
   IconButton,
   PageHeader,
-  StatusBadge,
   useConfirm,
   toast,
-  type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
-import { FlaskConical, Globe, Info, Layers, RotateCw, Upload } from "lucide-react"
+import { ArrowUpRight, FlaskConical, Globe, Info, RotateCw, TriangleAlert, Upload, type LucideIcon } from "lucide-react"
+import { useState } from "react"
 
+import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { BarLineChart } from "@/components/bar-line-chart"
 import { thousands, type Period } from "@/data/accounting"
+import { DEPLOYMENTS } from "@/data/example-data"
+import { stateOf, STATES } from "@/data/pages"
 import {
-  BY_PLACE,
   SITE_FIGURES,
   SITE_INSIGHTS,
   VISITS,
   type Deployment,
-  type PlaceTab,
 } from "@/data/sites"
 
-import {
-  example,
-  InsightCard,
-  Key,
-  Legend,
-  Note,
-  PageActions,
-  PeriodCard,
-  TabCard,
-  Team,
-  Trail,
-  useNote,
-  type CardTab,
-} from "./dash-cards"
+import { InsightCard, Key, Legend, Note, PeriodCard, Team, useNote } from "./dash-cards"
+import { example, Figures, IconDisc, Person, SectionHead, StatePill } from "./workspace-parts"
 
 const when = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
@@ -96,90 +81,65 @@ function VisitsChart({ period }: { period: Period }) {
   )
 }
 
-const PLACE_TABS: CardTab<PlaceTab>[] = [
-  { value: "All", icon: Layers },
-  { value: "Production", icon: Globe },
-  { value: "Staging", icon: FlaskConical },
-]
+const VERSION_TONE: Partial<Record<string, AuroraTone>> = { failed: "rose", pending: "amber" }
+const VERSION_ICON: Partial<Record<string, LucideIcon>> = { failed: TriangleAlert, pending: FlaskConical }
 
-function SitesTable({ place }: { place: PlaceTab }) {
+/** One version of a site: what waits or failed glows, and its button says what to do. */
+function VersionCard({ version: d }: { version: Deployment }) {
   const putLive = usePutLive()
-  const columns: ColumnDef<Deployment>[] = [
-    {
-      id: "site",
-      header: "Site",
-      // the address is part of the value, so that the search finds it
-      accessorFn: (d) => `${d.site} ${d.address}`,
-      cell: ({ row }) => (
-        <span className="flex items-center gap-3">
-          <Avatar name={row.original.site} size="lg" tone="neutral" decorative />
-          <span className="min-w-0">
-            <span className="block font-medium">{row.original.site}</span>
-            <span className="text-fg-muted block text-xs">{row.original.address}</span>
-          </span>
-        </span>
-      ),
-    },
-    ...(place === "All" ? [{ accessorKey: "place", header: "Where" } satisfies ColumnDef<Deployment>] : []),
-    {
-      accessorKey: "status",
-      header: "State",
-      cell: ({ row }) => <StatusBadge status={row.original.status} />,
-    },
-    {
-      accessorKey: "when",
-      header: "Since",
-      cellClassName: "whitespace-nowrap",
-      cell: ({ row }) => when.format(new Date(row.original.when)),
-    },
-    {
-      accessorKey: "by",
-      header: "By",
-      cell: ({ row }) => (
-        <span className="flex items-center gap-2 whitespace-nowrap">
-          <Avatar name={row.original.by} size="sm" decorative />
-          {row.original.by}
-        </span>
-      ),
-    },
-    {
-      id: "action",
-      header: <span className="sr-only">Action</span>,
-      headerLabel: "Action",
-      align: "right",
-      cell: ({ row: { original: d } }) =>
-        d.status === "pending" ? (
+  const state = stateOf(d.status)
+  return (
+    <AuroraCard label={`${d.site}, ${d.place}`} tone={VERSION_TONE[d.status] ?? "plain"} className="flex min-h-[224px] flex-col p-3.5">
+      <Person as="p" name={d.by} about={when.format(new Date(d.when))}>
+        <StatePill mark={state.mark}>{state.label}</StatePill>
+      </Person>
+      <div className="my-auto flex items-center gap-4 py-4 ps-2">
+        <IconDisc icon={VERSION_ICON[d.status] ?? Globe} />
+        <div className="min-w-0">
+          <h3 className="text-lg leading-tight">{d.site}</h3>
+          <p className="mt-1 truncate text-xs">{d.address}</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px]">{d.status === "failed" ? "Did not build" : d.place}</span>
+        {d.status === "pending" ? (
           <Button size="sm" variant="cta" onClick={() => putLive(d.site)}>
             <Upload aria-hidden />
             Put live
           </Button>
         ) : d.status === "failed" ? (
-          <Button size="sm" variant="outline" onClick={example}>
+          <Button size="sm" variant="cta" onClick={example}>
             <RotateCw aria-hidden />
             Build again
           </Button>
         ) : (
-          <IconButton label={`About ${d.site}`} size="sm" shape="pill" onClick={example}>
-            <Info aria-hidden />
+          <IconButton label={`Open ${d.site}`} size="sm" shape="pill" variant="outline" onClick={example}>
+            <ArrowUpRight aria-hidden className="size-3.5" />
           </IconButton>
-        ),
-    },
-  ]
+        )}
+      </div>
+    </AuroraCard>
+  )
+}
+
+function VersionsSection() {
+  const [status, setStatus] = useState("all")
+  const shown = DEPLOYMENTS.filter((d) => status === "all" || d.status === status)
   return (
-    <div className="flex flex-col gap-4">
-      {place === "Production" ? null : (
-        <Alert tone="danger" size="compact" title="Booking app did not build" className="sm:w-fit">
-          The staging version is the one from yesterday.
-        </Alert>
-      )}
-      <DataTable<Deployment>
-        columns={columns}
-        data={BY_PLACE[place]}
-        getRowId={(d) => d.id}
-        caption={place === "All" ? "All sites" : place}
-        paginate={false}
+    <section aria-label="Versions" className="mt-7 flex flex-col gap-3">
+      <SectionHead
+        title="Versions"
+        count={`${shown.length} versions`}
+        marks={[STATES.active, STATES.pending, STATES.failed]}
+        value={status}
+        onValueChange={setStatus}
       />
-    </div>
+      <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+        {shown.map((d) => (
+          <VersionCard key={d.id} version={d} />
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -187,21 +147,19 @@ export function DeploymentsPage() {
   const putLive = usePutLive()
   return (
     <div className="flex flex-col">
-      <Trail page="Deployments" />
-      <div className="mt-2">
-        <PageHeader
-          title="Sites"
-          actions={
-            <PageActions>
-              <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={() => putLive("Storefront")}>
-                <Team />
-                Put live
-              </Button>
-            </PageActions>
-          }
-        />
-      </div>
-      <div className="mt-9 grid gap-1.5 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
+      <PageHeader
+        title="Sites"
+        actions={
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Figures items={SITE_FIGURES} />
+            <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={() => putLive("Storefront")}>
+              <Team />
+              Put live
+            </Button>
+          </div>
+        }
+      />
+      <div className="mt-7 grid gap-2 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
         <PeriodCard
           wide
           start="Week"
@@ -209,26 +167,17 @@ export function DeploymentsPage() {
           className="lg:min-h-[400px]"
           head={(p) => ({ figure: visits(VISITS[p].total), label: "Visits" })}
           legend={
-            <>
-              <Legend>
-                <Key mark="bg-(--sf-chart-5)">Visits</Key>
-                <Key mark="bg-(--sf-chart-1)">First visits</Key>
-              </Legend>
-              <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                {SITE_FIGURES.map(({ label, value }) => (
-                  <div key={label} className="flex flex-col-reverse">
-                    <dt className="text-fg-muted text-xs">{label}</dt>
-                    <dd className="text-lg leading-tight font-medium">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </>
+            <Legend>
+              <Key mark="bg-(--sf-chart-5)">Visits</Key>
+              <Key mark="bg-(--sf-chart-1)">First visits</Key>
+            </Legend>
           }
         >
           {(p) => <VisitsChart period={p} />}
         </PeriodCard>
         <InsightCard
           name="Opened within a second"
+          tone="sky"
           formatValue={percent}
           insights={SITE_INSIGHTS}
           action={
@@ -238,26 +187,7 @@ export function DeploymentsPage() {
           }
         />
       </div>
-      <div className="mt-1.5 grid">
-        <TabCard
-          wide
-          growable={false}
-          title="What is live, and what waits on staging"
-          choice="place"
-          tabs={PLACE_TABS}
-          start="All"
-          head={(tab) => ({ figure: String(BY_PLACE[tab].length), label: "Versions" })}
-          legend={
-            <Legend>
-              <Key mark="bg-success">Active</Key>
-              <Key mark="bg-warning">Pending</Key>
-              <Key mark="bg-danger">Failed</Key>
-            </Legend>
-          }
-        >
-          {(tab) => <SitesTable place={tab} />}
-        </TabCard>
-      </div>
+      <VersionsSection />
     </div>
   )
 }

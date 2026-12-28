@@ -26,7 +26,7 @@ export function UnitCard({
   return (
     <Card
       variant="surface"
-      padding="md"
+      padding="none"
       linked
       data-testid="gallery-card"
       data-kind={kind}
@@ -48,7 +48,7 @@ export function UnitCard({
           {Preview ? (
             // A grid item sizes to its content but never past the box, so a wide preview narrows instead of being
             // clipped on both sides.
-            <div className="grid w-full min-w-0 place-items-center">
+            <div className="grid w-full min-w-0 items-center justify-items-center-safe">
               <Preview />
             </div>
           ) : (

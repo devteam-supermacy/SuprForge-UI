@@ -25,8 +25,8 @@ export function AskDock() {
       }}
       icon={<Star aria-hidden className="fill-current" />}
       suggestions={QUESTIONS.map((q) => (
-        <Button key={q} variant="chip" size="xs" onClick={() => setQuestion(q)}>
-          {q}
+        <Button key={q} variant="chip" size="xs" shrink className="max-w-full" onClick={() => setQuestion(q)}>
+          <span className="truncate">{q}</span>
           <Plus aria-hidden />
         </Button>
       ))}

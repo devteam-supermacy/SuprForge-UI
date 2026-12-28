@@ -37,16 +37,10 @@ export const VISITS = each((period) => {
   }
 })
 
-export type PlaceTab = "All" | "Production" | "Staging"
-export const BY_PLACE: Record<PlaceTab, Deployment[]> = {
-  All: DEPLOYMENTS,
-  Production: DEPLOYMENTS.filter((d) => d.place === "Production"),
-  Staging: DEPLOYMENTS.filter((d) => d.place === "Staging"),
-}
 const count = (status: string) => DEPLOYMENTS.filter((d) => d.status === status).length
 export const SITE_FIGURES = [
   { label: "Live", value: count("active") },
-  { label: "Waiting on staging", value: count("pending") },
+  { label: "Waiting", value: count("pending") },
   { label: "Failed", value: count("failed") },
 ]
 
