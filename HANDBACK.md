@@ -44,6 +44,14 @@ Part, state, what it should look like:
 - New optional tokens, each with a fallback, for the glass Insight card on the Accounting page: `sf-glass-bg`, `sf-glass-shadow`, `sf-glass-backdrop`,
   `sf-glass-radius`, and `sf-glass-ground`, the colour behind the glass.
 
+## A fault in the kit
+
+- `DataTable` with a search or a column filter logs "Each child in a list should have a unique key" in development.
+  `components/data-table/core.tsx:479` renders the array `toolbarParts` as it is, and the part from `filtering.tsx:442` is a
+  fragment without a key. Fix: `{Children.toArray(toolbarParts)}` (from `react`) in `core.tsx`. The kit is not
+  changed here. Until it is corrected, the Tickets list, the Users page and the example of `data-table` use `KeyedDataTable`
+  (`src/components/keyed-data-table.tsx`), the same table with keys; after that, go back to `DataTable` and delete it.
+
 ## New parts (`src/components`)
 
 Name, what it does, optional tokens it reads:
@@ -54,11 +62,39 @@ Name, what it does, optional tokens it reads:
 - `AskBar` (`ask-bar.tsx`): a dark glass prompt, dark in both modes. Optional tokens: `--sf-ask-tray`, `--sf-ask-chip`,
   `--sf-ask-backdrop`; it also reads `--sf-inverse` and `--sf-on-inverse`.
 - `GlassBar` (`glass-bar.tsx`): a pane of glass around a row of `pill` tabs, because `Tabs` has no token for the blur, shadow,
-  edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`.
+  edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`, `-pill-shadow`, `-font`, `-weight`, `-text`. `end` holds one round button after the row.
 
 - For Aurora glass: `AuroraCard`, `DotFigure`, `DotBars`, `Waveform`, `ScheduleBar`. The optional tokens of each are in its
-  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-past`, `sf-glass-border`.
+  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…` (blur, sheen, shadow, radius), `sf-aurora-…-edge`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-…` (past, bg, line, button-bg, track, live, over, over-backdrop), `sf-glass-border`.
   The pages read `sf-mark-ring`, the ring of the dot in a state pill (`src/modules/workspace-parts.tsx`).
+
+- `GlassButton` (`glass-button.tsx`): a glass pill, its icon on a round light, for "New task", "New ticket", "New project" and "New user". The kit's
+  `Button` has no token for a rim that is a gradient, nor for a blur. Optional tokens: `--sf-glass-button-bg`, `-hover`, `-rim`,
+  `-rim-width`, `-shadow`, `-backdrop`, `-radius`, `-orb`, `-orb-shadow`. Looked for in the kit only; it is a small wrapper around the kit's button.
+
+- `Select`: no token for a blur behind the field, and no place for a picture in front of the chosen value (see `PersonSelect`).
+- `Toaster`, look `dot`: the close button stands 4 px above the middle, as it keeps the negative margin of the look `bar`. And
+  no token for the colour of a glow by tone: the light of the message is neon for every tone, only its dot shows the tone.
+  The skin sets `sf-toast-appearance`, `sf-radius-toast` and `sf-shadow-toast`.
+- The pages read `sf-disc-bg`, `sf-disc-border`, `sf-disc-shadow`: the round pane an icon stands on (`IconDisc` in
+  `src/modules/workspace-parts.tsx`). The skin also sets `sf-select-chevron-up-down` and `sf-select-chevron-down` (one arrow).
+
+- `PersonSelect` (`person-select.tsx`): a bar with a person in front of the chosen value, on the task cards of Home. The kit's
+  `Select` and `Dropdown` have no place for a picture in the bar; it is made of `DropdownMenu`, `Button` and `Avatar`.
+- `SoftGlyph` (`soft-glyph.tsx`): paper plane, camera and telephone with light and shade, drawn by hand, for the large round
+  panes. `lucide-react` has them only as lines; no other icon set was searched, as none may be added.
+
+- `SearchField` (`search-field.tsx`): the search above lists, a glass pill with its icon on a round light, on Projects and, through
+  `KeyedDataTable`, on Users and All tickets. The kit's `Input` has no place for an icon and no token for a blur or a rim that is a
+  gradient; the search box of `DataTable` cannot be exchanged. Optional tokens: `--sf-search-…`. Looked for in the kit only.
+
+- `QuestionToast` (`question-toast.tsx`): a message in the corner that asks yes or no, used by "Put live" on Sites in place of
+  `useConfirm`. The kit's `Toaster` has one text button and a fixed cross, and says nothing when it is closed. Mounted in
+  `src/app/layout.tsx` (`QuestionToastProvider`). Optional tokens: `--sf-question-…`. Looked for in the kit only.
+
+- `FilterChips` (`filter-chips.tsx`): the filters above lists and cards, soft pills with solid icons. `ToggleGroup`,
+  `appearance="chips"`, was used before; it has no token for a shadow or a gradient at rest, and its chosen chip shares its
+  look with the menu and the tabs. Optional tokens: `--sf-filter-chip-…`. Looked for in the kit only.
 
 ## Changes to pages
 
@@ -76,12 +112,15 @@ File, what, why:
 - `src/modules/home-page.tsx`, `src/data/workspace.ts`: Home is now the Workspace: leads, the day's tasks and the panel of a
   call. The filters and the status of a task work; all people and companies are invented.
 - `src/shell/workspace-shell.tsx`: the frame on `home1`: the day on top, the menu as a column of round buttons. It reads the
-  optional token `sf-page-ground`. `top-bar-shell.tsx` is no longer used; to go back, name it in the layout again.
+  optional tokens `sf-page-ground` and `sf-rail-pane-bg`, `-hover`, `-line`, `-shadow`: the round glass buttons of the menu. `top-bar-shell.tsx` is no longer used; to go back, name it in the layout again.
+- `src/shell/workspace-shell.tsx`: Components and Compositions have no button in the menu, as they are for checking the design. They
+  open at `/components` and through the search (Ctrl K).
 - All other pages follow the layout of the Workspace: figures in the head, chips that filter, cards of which only a few glow,
   and on most pages a panel with one thing in detail.
-  - `src/modules/workspace-parts.tsx`: what they share. `src/data/pages.ts`: marks of the states, changes per day, all invented.
-  - `projects-page.tsx`, `people-page.tsx`: cards in place of the plain cards and of the table; the arrow of a card opens it in
-    the panel. `tickets-board-page.tsx`: the urgent tickets stand above the board. `tickets-list-page.tsx`: the table is kept.
+  - `src/modules/workspace-parts.tsx`: what they share. `PageHead` is the head of every page: title, figures and button, far apart where there is
+    room. It reads the optional token `sf-figure-fall-bg`, the pill of a figure that fell. `src/data/pages.ts`: marks of the states, changes per day, all invented.
+  - `projects-page.tsx`: cards in place of the plain cards; the arrow of a card opens it in the panel. `people-page.tsx`: a table;
+    a click on a row, or its arrow, opens the user in the panel. `tickets-board-page.tsx`: the urgent tickets stand above the board. `tickets-list-page.tsx`: the table is kept.
     `settings-page.tsx`: the panel follows the form, and Save waits until the form is right.
   - `accounting-page.tsx`, `deployments-page.tsx`: the charts are kept; the versions of the sites are cards, no longer a table.
 - `src/modules/dash-cards.tsx`: the chart cards of Accounting and Sites. `src/data/home.ts`: helpers for data per period.

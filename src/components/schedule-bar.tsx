@@ -1,6 +1,6 @@
 "use client"
 import { Avatar, Button } from "@solonomous/solonomous-supr-ui"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 
 export interface ScheduleEvent {
   id: string
@@ -19,7 +19,7 @@ export interface ScheduleBarProps {
   /** First and last hour on the bar. */
   from: number
   to: number
-  /** The hour it is now: the bar is filled up to it. */
+  /** The hour it is now: the bar is filled up to it, or to the end of the meeting that is running. */
   now: number
   onEventClick?: (event: ScheduleEvent) => void
   /** Buttons after the bar. */
@@ -28,62 +28,100 @@ export interface ScheduleBarProps {
   className?: string
 }
 
-const hour = (h: number) => `${((h + 11) % 12) + 1} ${h < 12 ? "am" : "pm"}`
+/** The buttons in the bar are as flat as the bar: here the kit's outlined button reads the bar's tokens. */
+const BUTTONS =
+  "[--sf-outline-bg:var(--sf-schedule-button-bg,var(--sf-surface))] " +
+  "[--sf-outline-shadow:none] [--sf-border:var(--sf-schedule-line,var(--sf-border-subtle))]"
 
-/** The day as one line: the hours, what is over, and the meetings on it. */
+/** Room at both ends, so that the first and the last hour are clear of the round corners. */
+const END = 20
+
+/** The hours: a high tick and a number each, low ticks between them. */
+function Scale({ from, to, className }: { from: number; to: number; className: string }) {
+  const span = to - from
+  return (
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-y-0 start-0 w-[100cqw] ${className}`}>
+      <div className="absolute inset-y-0" style={{ insetInline: END }}>
+        <div
+          className="absolute inset-x-0 top-[calc(50%+3px)] h-[3px] opacity-45 [background-image:repeating-linear-gradient(to_right,currentColor_0_1px,transparent_1px_var(--step))]"
+          style={{ "--step": `${100 / (span * 10)}%` } as CSSProperties}
+        />
+        {Array.from({ length: span + 1 }, (_, i) => from + i).map((h) => (
+          <span key={h} className="absolute inset-y-0" style={{ left: `${((h - from) / span) * 100}%` }}>
+            <span
+              className={`absolute top-0.5 text-[8px] leading-none whitespace-nowrap opacity-75 ${
+                h === from ? "-translate-x-1/4" : h === to ? "-translate-x-3/4" : "-translate-x-1/2"
+              }`}
+            >
+              {((h + 11) % 12) + 1}
+              {h === from || h === to || h === 12 ? (h < 12 ? " am" : " pm") : ""}
+            </span>
+            <span className="absolute top-1/2 h-2 w-px bg-current" />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** The day as one line: the hours, what is over, and the meetings on it, each beginning at its time. */
 export function ScheduleBar({ title, day, events, from, to, now, onEventClick, actions, className = "" }: ScheduleBarProps) {
-  const place = (h: number) => `${((h - from) / (to - from)) * 100}%`
-  const hours = Array.from({ length: to - from - 1 }, (_, i) => from + i + 1)
+  const place = (h: number) => {
+    const part = (h - from) / (to - from)
+    return `calc(${part * 100}% + ${END - part * END * 2}px)`
+  }
+  const running = events.some((event) => event.live)
+  const past = (
+    <span
+      aria-hidden="true"
+      className="rounded-pill absolute inset-0 overflow-hidden [background:var(--sf-schedule-past,var(--sf-cta-bg))]"
+    >
+      <Scale from={from} to={to} className="text-(color:--sf-cta-fg)" />
+    </span>
+  )
   return (
     <section
       data-slot="schedule-bar"
       aria-label={title}
-      className={`rounded-pill flex min-w-0 items-center gap-2 border border-[color:var(--sf-glass-border,var(--sf-border))] bg-[var(--sf-glass-bg,var(--sf-surface))] p-1 ps-5 [backdrop-filter:var(--sf-glass-backdrop,none)] ${className}`}
+      className={`rounded-pill flex min-w-0 items-center gap-2 border border-[color:var(--sf-schedule-line,var(--sf-border))] bg-[var(--sf-schedule-bg,var(--sf-surface-2))] p-1.5 md:ps-6 [backdrop-filter:var(--sf-glass-backdrop,none)] ${BUTTONS} ${className}`}
     >
-      <p className="me-2 text-sm whitespace-nowrap max-md:hidden">{title}</p>
+      <p className="me-3 text-lg whitespace-nowrap max-md:hidden">{title}</p>
       {day}
-      <div className="rounded-pill min-w-0 flex-1 overflow-x-auto">
-        <div className="rounded-pill bg-surface relative h-12 min-w-[680px] overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 start-0 [background:var(--sf-schedule-past,var(--sf-cta-bg))]"
-            style={{ width: place(now) }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 [background-image:repeating-linear-gradient(to_right,var(--sf-border-strong)_0_1px,transparent_1px_9px)]"
-          />
-          {hours.map((h) => (
-            <span
-              key={h}
-              aria-hidden="true"
-              className={`absolute top-0.5 -translate-x-1/2 text-[9px] ${h <= now ? "text-(color:--sf-cta-fg)" : "text-fg-muted"}`}
-              style={{ left: place(h) }}
-            >
-              {hour(h)}
-            </span>
-          ))}
+      <div className="rounded-pill min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
+        <div className="rounded-pill @container relative isolate h-11 min-w-[760px] overflow-hidden bg-[var(--sf-schedule-track,var(--sf-surface))]">
+          <Scale from={from} to={to} className="text-fg-muted" />
+          {running ? null : (
+            <div className="absolute inset-y-0 start-0" style={{ width: place(now) }}>
+              {past}
+            </div>
+          )}
           <ul>
             {events.map((event) => (
-              <li key={event.id} className="absolute bottom-1 -translate-x-1/2" style={{ left: place(event.at) }}>
+              <li
+                key={event.id}
+                // the running one begins at the start of the bar: its ground is the part of the day that is over
+                className={`absolute flex items-center ${event.live ? "inset-y-0 start-0 pe-1" : "inset-y-0 z-[1]"}`}
+                style={event.live ? { paddingInlineStart: place(event.at), minWidth: place(now) } : { left: place(event.at) }}
+              >
+                {event.live ? past : null}
                 <Button
                   variant="unstyled"
                   onClick={() => onEventClick?.(event)}
-                  className={`rounded-pill focus-visible:ring-ring flex h-6 cursor-pointer items-center gap-1.5 ps-1 pe-3 text-xs whitespace-nowrap outline-none focus-visible:ring-2 ${
+                  className={`rounded-pill focus-visible:ring-ring relative flex h-[26px] cursor-pointer items-center gap-1 ps-px pe-2 text-xs whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-inset ${
                     event.live
-                      ? "[background:var(--sf-cta-bg-hover)] text-(color:--sf-cta-fg)"
+                      ? "[background:var(--sf-schedule-live,var(--sf-cta-bg-hover))] text-(color:--sf-cta-fg)"
                       : event.at <= now
-                        ? "[background:var(--sf-schedule-past,var(--sf-cta-bg))] text-(color:--sf-cta-fg)"
-                        : "bg-surface text-fg"
+                        ? "[background:var(--sf-schedule-over,var(--sf-cta-bg))] text-(color:--sf-cta-fg) [backdrop-filter:var(--sf-schedule-over-backdrop,none)]"
+                        : "text-fg bg-[var(--sf-schedule-track,var(--sf-surface))]"
                   }`}
                 >
-                  <span className="flex -space-x-1.5">
+                  <span className="flex -space-x-1">
                     {event.people.map((name) => (
                       <Avatar key={name} name={name} size="sm" tone="neutral" decorative />
                     ))}
                   </span>
                   <span className="font-medium">{event.time}</span>
-                  <span>{event.note}</span>
+                  <span className="text-[10px] opacity-75">{event.note}</span>
                 </Button>
               </li>
             ))}

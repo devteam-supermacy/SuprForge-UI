@@ -46,27 +46,29 @@ export interface Task {
   title: string
   detail: string
   state: TaskState
+  /** Who of the team does it. */
+  owner: string
 }
 export const TASKS: Task[] = [
-  { id: "t1", kind: "video", name: "Kabir Anand", role: "CEO at Halcyon Compute", title: "Video call", detail: "Today · 2:15 pm", state: "live" },
-  { id: "t2", kind: "proposal", name: "Alisha Roy", role: "CEO at Memoroid", title: "Send proposal", detail: "Amount · $20,000", state: "due" },
-  { id: "t3", kind: "call", name: "Mira Fernandes", role: "Brand Manager at Summit", title: "Phone call", detail: "Today · 4:30 pm", state: "scheduled" },
-  { id: "t4", kind: "proposal", name: "Dev Kapoor", role: "Financial Manager at Fernway", title: "Renew contract", detail: "Amount · $8,400", state: "overdue" },
-  { id: "t5", kind: "call", name: "Tara Bose", role: "Operations Manager at Zenvia", title: "First call", detail: "Today · 10:30 am", state: "completed" },
-  { id: "t6", kind: "video", name: "Nisha Verma", role: "Head of Sales at Marlow", title: "Product tour", detail: "Tomorrow · 11:00 am", state: "scheduled" },
+  { id: "t1", kind: "video", name: "Kabir Anand", role: "CEO at Halcyon Compute", title: "Video call", detail: "Today · 2:15 pm", state: "live", owner: "Ananya Rao" },
+  { id: "t2", kind: "proposal", name: "Alisha Roy", role: "CEO at Memoroid", title: "Send proposal", detail: "Amount · $20,000", state: "due", owner: "Rohan Mehta" },
+  { id: "t3", kind: "call", name: "Mira Fernandes", role: "Brand Manager at Summit", title: "Phone call", detail: "Today · 4:30 pm", state: "scheduled", owner: "Priya Nair" },
+  { id: "t4", kind: "proposal", name: "Dev Kapoor", role: "Financial Manager at Fernway", title: "Renew contract", detail: "Amount · $8,400", state: "overdue", owner: "Vikram Singh" },
+  { id: "t5", kind: "call", name: "Tara Bose", role: "Operations Manager at Zenvia", title: "First call", detail: "Today · 10:30 am", state: "completed", owner: "Kavya Iyer" },
+  { id: "t6", kind: "video", name: "Nisha Verma", role: "Head of Sales at Marlow", title: "Product tour", detail: "Tomorrow · 11:00 am", state: "scheduled", owner: "Rohan Mehta" },
 ]
 
 export const FIGURES = [
   { value: 34, label: "Deals", change: 3 },
-  { value: 20, label: "Won", change: 2 },
+  { value: 20, label: "Won", change: -2 },
   { value: 3, label: "Lost", change: -1 },
 ]
 
-export const DAY = { label: "28 December", from: 9, to: 18, now: 14.45 }
+export const DAY = { label: "28 December", from: 10, to: 18, now: 14.45 }
 export const EVENTS: ScheduleEvent[] = [
-  { id: "e1", at: 10.5, time: "10:30 am", note: "First call · Tara", people: ["Tara Bose"] },
-  { id: "e2", at: 14.25, time: "2:15 pm", note: "Live now · Kabir", people: ["Kabir Anand"], live: true },
-  { id: "e3", at: 16.5, time: "4:30 pm", note: "Mira", people: ["Mira Fernandes"] },
+  { id: "e1", at: 10.5, time: "10:30 am", note: "First call · Tara", people: ["Kavya Iyer", "Tara Bose"] },
+  { id: "e2", at: 14.25, time: "2:15 pm", note: "Live now · Kabir", people: ["Ananya Rao", "Kabir Anand"], live: true },
+  { id: "e3", at: 16.5, time: "4:30 pm", note: "Mira", people: ["Priya Nair", "Mira Fernandes"] },
 ]
 
 export const CALL = {

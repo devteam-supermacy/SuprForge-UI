@@ -1,20 +1,16 @@
 "use client"
 import {
   Badge,
-  Button,
   EmptyState,
   IconButton,
-  PageHeader,
   Progress,
   ScrollRow,
-  Select,
 } from "@solonomous/solonomous-supr-ui"
 import {
   ArrowUpRight,
   Bell,
   Download,
   FileText,
-  Headphones,
   Mail,
   Maximize2,
   Mic,
@@ -23,13 +19,11 @@ import {
   Phone,
   PhoneOff,
   Plus,
-  Send,
   Sparkles,
   Video,
   VideoOff,
   Volume2,
   VolumeX,
-  type LucideIcon,
 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
@@ -37,6 +31,9 @@ import { useEffect, useRef, useState } from "react"
 import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { DotBars } from "@/components/dot-bars"
 import { DotFigure } from "@/components/dot-figure"
+import { GlassButton } from "@/components/glass-button"
+import { PersonSelect } from "@/components/person-select"
+import { SoftGlyph, type SoftGlyphName } from "@/components/soft-glyph"
 import { Waveform } from "@/components/waveform"
 import {
   CALL,
@@ -51,7 +48,7 @@ import {
 } from "@/data/workspace"
 import { sum } from "@/data/pages"
 
-import { example, Figures, IconDisc, Mark, PAGE_GRID, Person, SectionHead, Silhouette, StatePill, Step } from "./workspace-parts"
+import { Disc, example, PageHead, Mark, PAGE_GRID, Person, SectionHead, Silhouette, StatePill, Step } from "./workspace-parts"
 
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`
 
@@ -80,42 +77,50 @@ function LeadCard({ lead }: { lead: Lead }) {
   )
 }
 
-const KIND_ICON: Record<Task["kind"], LucideIcon> = { video: Video, proposal: Send, call: Headphones }
+const KIND_GLYPH: Record<Task["kind"], SoftGlyphName> = { video: "video", proposal: "plane", call: "phone" }
 const STATE_TONE: Partial<Record<TaskState, AuroraTone>> = { live: "sky", due: "amber" }
 
 function TaskCard({ task, state, onStateChange }: { task: Task; state: TaskState; onStateChange: (state: TaskState) => void }) {
   return (
-    <AuroraCard label={`${task.title}, ${task.name}`} tone={STATE_TONE[state] ?? "plain"} className="flex min-h-[224px] flex-col p-3.5">
-      <Person name={task.name} about={task.role}>
+    <AuroraCard label={`${task.title}, ${task.name}`} tone={STATE_TONE[state] ?? "plain"} className="flex min-h-[256px] flex-col p-4">
+      <Person size="lg" name={task.name} about={task.role}>
         <IconButton label={`Remind me: ${task.title}, ${task.name}`} size="sm" shape="pill" variant="outline" onClick={example}>
-          <Bell aria-hidden className="size-3.5" />
+          <span className="relative">
+            <Bell aria-hidden className="size-3.5" />
+            {STATE_TONE[state] ? <span aria-hidden="true" className="absolute -end-0.5 -top-0.5 size-1.5 rounded-full bg-(--sf-chart-4)" /> : null}
+          </span>
         </IconButton>
         <IconButton label={`Open: ${task.title}, ${task.name}`} size="sm" shape="pill" variant="outline" onClick={example}>
           <ArrowUpRight aria-hidden className="size-3.5" />
         </IconButton>
       </Person>
-      <div className="my-auto flex items-center gap-4 py-4 ps-2">
-        <IconDisc icon={KIND_ICON[task.kind]} />
+      <div className="my-auto flex items-center gap-4 py-3 ps-1">
+        <Disc size="lg">
+          <SoftGlyph name={KIND_GLYPH[task.kind]} />
+        </Disc>
         <div className="min-w-0">
-          <p className="text-lg leading-tight">{task.title}</p>
+          <p className="text-[20px] leading-tight">{task.title}</p>
           <p className="mt-1 text-xs">{task.detail}</p>
         </div>
       </div>
       <p className="mb-1.5 text-[11px]">Status</p>
-      <div className="flex items-center gap-1.5">
-        <Select
-          className="min-w-0 flex-1"
-          aria-label={`Status of ${task.title}, ${task.name}`}
+      <div className="flex items-center gap-1">
+        <PersonSelect
+          className="flex-1"
+          label={`Status of ${task.title}, ${task.name}`}
+          person={task.owner}
           value={state}
           onValueChange={(v) => onStateChange(v as TaskState)}
           options={TASK_STATES.map((s) => ({ value: s.id, label: s.label }))}
         />
-        <IconButton label={`Write to ${task.name}`} shape="pill" variant="outline" onClick={example}>
+        <IconButton label={`Write to ${task.name}`} size="lg" shape="pill" variant="outline" onClick={example}>
           <Mail aria-hidden className="size-4" />
         </IconButton>
-        <IconButton label={`Call ${task.name}`} shape="pill" variant="outline" onClick={example}>
-          <Video aria-hidden className="size-4" />
-        </IconButton>
+        {task.kind === "proposal" ? null : (
+          <IconButton label={`Call ${task.name}`} size="lg" shape="pill" variant="outline" onClick={example}>
+            <Video aria-hidden className="size-4" />
+          </IconButton>
+        )}
       </div>
     </AuroraCard>
   )
@@ -246,18 +251,14 @@ export function HomePage() {
   return (
     <div className={PAGE_GRID}>
       <div className="flex min-w-0 flex-col gap-7">
-        <PageHeader
+        <PageHead
           title="Workspace"
-          actions={
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Figures items={FIGURES} />
-              <Button variant="outline" size="lg" render={<Link href="/tickets?new=1" />}>
-                <Plus aria-hidden className="size-4" />
-                New task
-              </Button>
-            </div>
-          }
-        />
+          figures={FIGURES}
+        >
+          <GlassButton icon={<Plus aria-hidden />} render={<Link href="/tickets?new=1" />}>
+            New task
+          </GlassButton>
+        </PageHead>
         <section aria-label="New leads" className="flex flex-col gap-3">
           <SectionHead title="New leads" count={`${leads.length} leads`} marks={HEATS} value={heat} onValueChange={setHeat} />
           <ScrollRow aria-label="Leads" controls={false} snap>

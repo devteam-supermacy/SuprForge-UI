@@ -6,8 +6,10 @@ A day as one line: the hours, the part that is over, and the meetings on it.
 
 - Each event is a button (`onEventClick`); `live` marks the one that is running.
 - `day` and `actions` take kit buttons.
+- A meeting begins at its time. The filled part ends with the running meeting, or at `now` when none is running.
 - Scrolls sideways when there is no room.
-- Optional tokens: `--sf-schedule-past` (falls back to `--sf-cta-bg`), `--sf-glass-bg`, `-border`, `-backdrop`.
+- Optional tokens: `--sf-schedule-past` (falls back to `--sf-cta-bg`), `--sf-schedule-bg` (`--sf-surface-2`), `-line` (`--sf-border`),
+  `-button-bg` and `-track` (`--sf-surface`), `-live` (`--sf-cta-bg-hover`), `-over` (`--sf-cta-bg`, a meeting that is over), `-over-backdrop` (none), `--sf-glass-backdrop`.
 
 ## Use it when / do not use it when
 
@@ -21,4 +23,5 @@ A day as one line: the hours, the part that is over, and the meetings on it.
 
 ## Changelog
 
+- 1.1.0 (2026-12-29): meetings begin at their time, ticks for the hours, a flat bar with tokens of its own.
 - 1.0.0 (2026-12-28)

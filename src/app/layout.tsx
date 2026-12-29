@@ -9,6 +9,7 @@ import { Archivo, Doto, Urbanist } from "next/font/google"
 
 import "./globals.css"
 
+import { QuestionToastProvider } from "@/components/question-toast"
 import { APPEARANCE } from "@/shell/appearance"
 import { DEFAULT_SKIN } from "@/shell/skins"
 
@@ -48,7 +49,9 @@ export default function RootLayout({
         className="[font-stretch:var(--sf-font-stretch,normal)] in-data-[brand=webally-ai]:[--sf-cta-fg:var(--wa-brand-ink)] in-data-[brand=webally-ai]:[--wa-gg-fg:var(--sf-cta-fg)] in-data-[brand=webally-ai]:[--sf-on-fill:var(--sf-cta-fg)] in-data-[brand=webally-ai]:[--sf-selected-fg:var(--sf-cta-fg)]"
       >
         <TooltipProvider delay={250}>
-          <ConfirmProvider>{children}</ConfirmProvider>
+          <ConfirmProvider>
+            <QuestionToastProvider>{children}</QuestionToastProvider>
+          </ConfirmProvider>
         </TooltipProvider>
         <Toaster />
       </body>

@@ -2,8 +2,6 @@
 import {
   Button,
   IconButton,
-  PageHeader,
-  useConfirm,
   toast,
 } from "@solonomous/solonomous-supr-ui"
 import { ArrowUpRight, FlaskConical, Globe, Info, RotateCw, TriangleAlert, Upload, type LucideIcon } from "lucide-react"
@@ -11,6 +9,7 @@ import { useState } from "react"
 
 import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { BarLineChart } from "@/components/bar-line-chart"
+import { useQuestionToast } from "@/components/question-toast"
 import { thousands, type Period } from "@/data/accounting"
 import { DEPLOYMENTS } from "@/data/example-data"
 import { stateOf, STATES } from "@/data/pages"
@@ -22,7 +21,7 @@ import {
 } from "@/data/sites"
 
 import { InsightCard, Key, Legend, Note, PeriodCard, Team, useNote } from "./dash-cards"
-import { example, Figures, IconDisc, Person, SectionHead, StatePill } from "./workspace-parts"
+import { example, PageHead, IconDisc, Person, SectionHead, StatePill } from "./workspace-parts"
 
 const when = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
@@ -35,11 +34,11 @@ const percent = (v: number) => `${Math.round(v)}%`
 
 /** Asks first, then says that the site is live. */
 function usePutLive() {
-  const confirm = useConfirm()
+  const ask = useQuestionToast()
   return async (site: string) => {
-    const yes = await confirm({
-      title: `Put ${site} live?`,
-      description: "Everyone sees the new version at once.",
+    const yes = await ask({
+      title: `Put ${site} live for everyone?`,
+      icon: <Upload />,
       confirmLabel: "Put live",
     })
     if (yes) toast.success(`${site} is live`)
@@ -147,18 +146,15 @@ export function DeploymentsPage() {
   const putLive = usePutLive()
   return (
     <div className="flex flex-col">
-      <PageHeader
+      <PageHead
         title="Sites"
-        actions={
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <Figures items={SITE_FIGURES} />
-            <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={() => putLive("Storefront")}>
-              <Team />
-              Put live
-            </Button>
-          </div>
-        }
-      />
+        figures={SITE_FIGURES}
+      >
+        <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={() => putLive("Storefront")}>
+          <Team />
+          Put live
+        </Button>
+      </PageHead>
       <div className="mt-7 grid gap-2 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
         <PeriodCard
           wide

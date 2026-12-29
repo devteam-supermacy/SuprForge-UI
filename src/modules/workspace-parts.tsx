@@ -1,11 +1,32 @@
 "use client"
 
 /* What the pages of the Workspace are put together from, so that they all read alike. */
-import { Avatar, Badge, IconButton, ToggleGroup, toast } from "@solonomous/solonomous-supr-ui"
-import { SlidersHorizontal, type LucideIcon } from "lucide-react"
+import { Avatar, Badge, IconButton, PageHeader, toast } from "@solonomous/solonomous-supr-ui"
+import {
+  Bell,
+  Bookmark,
+  Calendar,
+  Droplet,
+  Flag,
+  Flame,
+  Folder,
+  Hourglass,
+  LayoutGrid,
+  MessageCircle,
+  Moon,
+  Phone,
+  Play,
+  SlidersHorizontal,
+  Star,
+  TriangleAlert,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react"
 import { useRef, type ReactNode } from "react"
 
 import { DotFigure } from "@/components/dot-figure"
+import { FilterChips } from "@/components/filter-chips"
 
 /** The page on the left, one thing in detail on the right. */
 export const PAGE_GRID = "grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]"
@@ -25,13 +46,13 @@ export const Mark = ({ className }: { className: string }) => (
   <span aria-hidden="true" className={`size-1.5 rounded-full ${className}`} />
 )
 
-/** The few figures in the head of a page. */
+/** The few figures in the head of a page, far apart where there is room. A rise glows, a fall is a quiet pill. */
 export const Figures = ({ items }: { items: { value: number | string; label: string; change?: number }[] }) => (
-  <ul className="flex flex-wrap gap-x-7 gap-y-3">
+  <ul className="flex flex-wrap gap-x-7 gap-y-3 @[57rem]:gap-x-[4.5rem] @[76rem]:gap-x-24 [--sf-danger-soft:var(--sf-figure-fall-bg,var(--sf-surface-2))]">
     {items.map((f) => (
-      <li key={f.label} className="flex items-end gap-2">
+      <li key={f.label} className="flex items-end gap-3">
         <DotFigure>{f.value}</DotFigure>
-        <span className="flex flex-col items-start gap-0.5 text-xs">
+        <span className="text-fg-muted flex flex-col items-start gap-1 text-xs whitespace-nowrap">
           {f.change ? (
             <Badge variant={f.change > 0 ? "cta" : "soft"} tone={f.change > 0 ? "neutral" : "danger"}>
               {f.change > 0 ? `↑ ${f.change}` : `↓ ${-f.change}`}
@@ -44,6 +65,20 @@ export const Figures = ({ items }: { items: { value: number | string; label: str
   </ul>
 )
 
+/** The head of a page: its title, its figures and what can be done, spread over the width of the column. */
+export const PageHead = ({ title, figures, children }: { title: string; figures: Parameters<typeof Figures>[0]["items"]; children: ReactNode }) => (
+  <PageHeader
+    className="@container"
+    title={title}
+    actions={
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3 @[57rem]:gap-x-14 @[76rem]:gap-x-20">
+        <Figures items={figures} />
+        {children}
+      </div>
+    }
+  />
+)
+
 /** A state as a white pill with its mark; it can be read on every glow. */
 export const StatePill = ({ mark, children }: { mark: string; children: ReactNode }) => (
   <span className="rounded-pill flex shrink-0 items-center gap-1.5 [background:var(--sf-selected-bg,var(--sf-surface-2))] px-2 py-1 text-[10px] text-(color:--sf-selected-fg)">
@@ -52,12 +87,27 @@ export const StatePill = ({ mark, children }: { mark: string; children: ReactNod
   </span>
 )
 
-/** An icon in a ring, beside what a card is about. */
-export const IconDisc = ({ icon: Icon }: { icon: LucideIcon }) => (
-  <span className="border-border grid size-12 shrink-0 place-items-center rounded-full border bg-[var(--sf-outline-bg,transparent)]">
-    <Icon aria-hidden className="size-5" />
+/** A round pane of glass, beside what a card is about: `lg` for a drawing, `md` for an icon. */
+export const Disc = ({ size = "md", children }: { size?: "md" | "lg"; children: ReactNode }) => (
+  <span
+    className={`grid ${size === "lg" ? "size-[4.5rem]" : "size-14"} shrink-0 place-items-center rounded-full border [border-color:var(--sf-disc-border,var(--sf-border))] [background:var(--sf-disc-bg,var(--sf-outline-bg,transparent))] [box-shadow:var(--sf-disc-shadow,none)]`}
+  >
+    {children}
   </span>
 )
+export const IconDisc = ({ icon: Icon }: { icon: LucideIcon }) => (
+  <Disc>
+    <Icon aria-hidden className="size-6" />
+  </Disc>
+)
+
+/** The icon of a state in the chips: shapes that can be told apart when they are solid. */
+const CHIP_ICON: Record<string, LucideIcon> = {
+  hot: Flame, high: Zap, medium: Star, low: Droplet, none: Moon,
+  live: Phone, due: Bell, overdue: Hourglass, scheduled: Calendar, completed: Flag,
+  active: Play, pending: Hourglass, archived: Folder, inactive: Moon, failed: TriangleAlert,
+  doing: Wrench, review: MessageCircle,
+}
 
 /** A title with its count, and the chips that filter what is below. */
 export function SectionHead({
@@ -81,20 +131,21 @@ export function SectionHead({
       <h2 className="flex items-baseline gap-3 text-xl">
         {title} <span className="text-fg-muted text-xs">{count}</span>
       </h2>
-      <div className="flex items-start gap-2">
-        <ToggleGroup
-          appearance="chips"
-          size="sm"
+      <div className="flex items-start gap-1.5">
+        <FilterChips
           label={`Filter: ${title}`}
           value={value}
           onValueChange={onValueChange}
           items={[
-            { value: "all", label: "All" },
-            ...marks.map((m) => ({ value: m.id, label: m.label, icon: <Mark className={m.mark} /> })),
+            { value: "all", label: "All", icon: <LayoutGrid /> },
+            ...marks.map((m) => {
+              const Icon = CHIP_ICON[m.id.toLowerCase()] ?? Bookmark
+              return { value: m.id, label: m.label, mark: m.mark, icon: <Icon /> }
+            }),
           ]}
         />
         {children ?? (
-          <IconButton label={`More filters: ${title}`} size="sm" shape="pill" variant="outline" onClick={example}>
+          <IconButton label={`More filters: ${title}`} shape="pill" variant="outline" onClick={example}>
             <SlidersHorizontal aria-hidden className="size-4" />
           </IconButton>
         )}
@@ -108,17 +159,19 @@ export const Person = ({
   name,
   about,
   as: Name = "h3",
+  size = "md",
   children,
 }: {
   name: string
   about: string
   as?: "h3" | "p"
+  size?: "md" | "lg"
   children?: ReactNode
 }) => (
   <div className="flex items-center gap-2">
-    <Avatar name={name} size="md" tone="neutral" decorative />
+    <Avatar name={name} size={size} tone="neutral" decorative />
     <div className="min-w-0 flex-1">
-      <Name className="truncate text-sm">{name}</Name>
+      <Name className={`truncate ${size === "lg" ? "text-[15px]" : "text-sm"}`}>{name}</Name>
       <p className="text-fg-muted truncate text-[11px]">{about}</p>
     </div>
     {children}

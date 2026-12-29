@@ -1,15 +1,17 @@
 "use client"
-import { Avatar, Button, DataTable, PageHeader, Progress, type ColumnDef } from "@solonomous/solonomous-supr-ui"
+import { Avatar, Progress, type ColumnDef } from "@solonomous/solonomous-supr-ui"
 import { Plus } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 
 import { AuroraCard } from "@/components/aurora-card"
 import { DotFigure } from "@/components/dot-figure"
+import { KeyedDataTable } from "@/components/keyed-data-table"
+import { GlassButton } from "@/components/glass-button"
 import { STAGES, TICKETS, type Ticket, type TicketStage } from "@/data/example-data"
 import { PRIORITIES, STAGE_MARKS } from "@/data/pages"
 
-import { Figures, Mark, PAGE_GRID, SectionHead, StatePill } from "./workspace-parts"
+import { PageHead, Mark, PAGE_GRID, SectionHead, StatePill } from "./workspace-parts"
 
 const COLUMNS: ColumnDef<Ticket>[] = [
   { accessorKey: "id", header: "Number", cellClassName: "whitespace-nowrap" },
@@ -59,23 +61,17 @@ export function TicketsListPage() {
   return (
     <div className={PAGE_GRID}>
       <div className="flex min-w-0 flex-col gap-7">
-        <PageHeader
+        <PageHead
           title="All tickets"
-          actions={
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Figures
-                items={[
-                  { value: TICKETS.length, label: "Tickets", change: 3 },
-                  { value: TICKETS.filter((t) => t.priority === "High").length, label: "Urgent" },
-                ]}
-              />
-              <Button variant="outline" size="lg" render={<Link href="/tickets?new=1" />}>
-                <Plus aria-hidden className="size-4" />
-                New ticket
-              </Button>
-            </div>
-          }
-        />
+          figures={[
+            { value: TICKETS.length, label: "Tickets", change: 3 },
+            { value: TICKETS.filter((t) => t.priority === "High").length, label: "Urgent" },
+          ]}
+        >
+          <GlassButton icon={<Plus aria-hidden />} render={<Link href="/tickets?new=1" />}>
+            New ticket
+          </GlassButton>
+        </PageHead>
         <section aria-label="List" className="flex flex-col gap-3">
           <SectionHead
             title="List"
@@ -84,7 +80,7 @@ export function TicketsListPage() {
             value={stage}
             onValueChange={setStage}
           />
-          <DataTable<Ticket>
+          <KeyedDataTable<Ticket>
             columns={COLUMNS}
             data={shown}
             getRowId={(t) => t.id}

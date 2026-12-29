@@ -5,7 +5,6 @@ import {
   Button,
   Dialog,
   Input,
-  PageHeader,
   ScrollRow,
   Select,
   Textarea,
@@ -16,10 +15,11 @@ import { Bug, Plus } from "lucide-react"
 import { useState } from "react"
 
 import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
+import { GlassButton } from "@/components/glass-button"
 import { STAGES, TICKETS, type Ticket, type TicketStage } from "@/data/example-data"
 import { PRIORITIES } from "@/data/pages"
 
-import { Figures, IconDisc, Mark, Person, SectionHead, StatePill } from "./workspace-parts"
+import { PageHead, IconDisc, Mark, Person, SectionHead, StatePill } from "./workspace-parts"
 
 const STAGE_TONE: Record<TicketStage, AuroraTone> = { pending: "rose", doing: "sky", review: "amber", completed: "meadow" }
 const markOf = (t: Ticket) => PRIORITIES.find((p) => p.id === t.priority)!.mark
@@ -81,24 +81,18 @@ export function TicketsBoardPage({ openNew }: { openNew: boolean }) {
   }
   return (
     <div className="flex flex-col gap-7">
-      <PageHeader
+      <PageHead
         title="Tickets"
-        actions={
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <Figures
-              items={[
-                { value: inStage("pending"), label: "Pending" },
-                { value: inStage("doing") + inStage("review"), label: "In work" },
-                { value: inStage("completed"), label: "Completed" },
-              ]}
-            />
-            <Button variant="outline" size="lg" onClick={() => setOpen(true)}>
-              <Plus aria-hidden className="size-4" />
-              New ticket
-            </Button>
-          </div>
-        }
-      />
+        figures={[
+          { value: inStage("pending"), label: "Pending" },
+          { value: inStage("doing") + inStage("review"), label: "In work" },
+          { value: inStage("completed"), label: "Completed" },
+        ]}
+      >
+        <GlassButton icon={<Plus aria-hidden />} onClick={() => setOpen(true)}>
+          New ticket
+        </GlassButton>
+      </PageHead>
       <section aria-label="Urgent" className="flex flex-col gap-3">
         <h2 className="flex items-baseline gap-3 text-xl">
           Urgent <span className="text-fg-muted text-xs">{urgent.length} tickets</span>

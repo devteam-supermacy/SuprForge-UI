@@ -9,16 +9,11 @@ import {
   Tabs,
 } from "@solonomous/solonomous-supr-ui"
 import {
-  Calendar1,
-  CalendarDays,
-  CalendarRange,
-  ChartPie,
   ChevronLeft,
   ChevronRight,
   Expand,
   Settings2,
   X,
-  type LucideIcon,
 } from "lucide-react"
 import { useId, useRef, useState, type ReactNode } from "react"
 
@@ -26,7 +21,7 @@ import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { BarLineChart } from "@/components/bar-line-chart"
 import { DotFigure } from "@/components/dot-figure"
 import { GlassBar } from "@/components/glass-bar"
-import type { Period } from "@/data/accounting"
+import { PERIODS, type Period } from "@/data/accounting"
 import { PEOPLE } from "@/data/example-data"
 
 import { example } from "./workspace-parts"
@@ -101,21 +96,9 @@ export function useNote() {
   }
 }
 
-interface CardTab<T extends string> {
-  value: T
-  icon: LucideIcon
-}
-
-const PERIOD_TABS: CardTab<Period>[] = [
-  { value: "Week", icon: CalendarRange },
-  { value: "Month", icon: CalendarDays },
-  { value: "Quarter", icon: ChartPie },
-  { value: "Year", icon: Calendar1 },
-]
-
 interface TabCardProps<T extends string> {
   title: string
-  tabs: CardTab<T>[]
+  tabs: readonly T[]
   /** The tab that is open at first. */
   start: T
   /** What the tabs choose, for a screen reader. */
@@ -145,24 +128,20 @@ function TabCard<T extends string>({
   const panel = useId()
   const { figure, label } = head(tab)
   const tabs = (
-    <GlassBar>
+    <GlassBar
+      end={
+        <IconButton label={`Settings of ${title}`} size="sm" shape="pill" variant="ghost" onClick={example}>
+          <Settings2 aria-hidden />
+        </IconButton>
+      }
+    >
       <Tabs
         variant="pill"
         aria-label={`${title}: ${choice}`}
         panelId={panel}
         value={tab}
         onValueChange={(v) => setTab(v as T)}
-        items={choices.map(({ value, icon: Icon }) => {
-          return {
-            value,
-            label: (
-              <span className="flex items-center gap-1.5">
-                <Icon aria-hidden className="size-3.5 max-[440px]:hidden" />
-                {value}
-              </span>
-            ),
-          }
-        })}
+        items={choices.map((value) => ({ value, label: <span className="px-1.5 max-[440px]:px-0">{value}</span> }))}
       />
     </GlassBar>
   )
@@ -172,9 +151,6 @@ function TabCard<T extends string>({
       className={`flex min-w-0 flex-col px-5 pt-4 pb-6 ${className} ${full ? "lg:col-span-full" : ""}`}
     >
       <CardHead title={title}>
-        <IconButton label={`Settings of ${title}`} size="sm" shape="pill" onClick={example}>
-          <Settings2 aria-hidden />
-        </IconButton>
         <IconButton
           label={full ? `Make ${title} smaller` : `Make ${title} larger`}
           size="sm"
@@ -222,7 +198,7 @@ export function PeriodCard({
   start = "Month",
   ...card
 }: Omit<TabCardProps<Period>, "tabs" | "start" | "choice"> & { start?: Period }) {
-  return <TabCard {...card} tabs={PERIOD_TABS} start={start} choice="period" />
+  return <TabCard {...card} tabs={PERIODS} start={start} choice="period" />
 }
 
 export interface Insight {

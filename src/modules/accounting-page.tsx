@@ -2,7 +2,6 @@
 import {
   Button,
   IconButton,
-  PageHeader,
 } from "@solonomous/solonomous-supr-ui"
 import { BarChart } from "@solonomous/solonomous-supr-ui/components/charts"
 import { Info } from "lucide-react"
@@ -24,7 +23,7 @@ import {
 } from "@/data/accounting"
 
 import { InsightCard, Key, Legend, Note, PeriodCard, Team, useNote } from "./dash-cards"
-import { example, Figures } from "./workspace-parts"
+import { example, PageHead } from "./workspace-parts"
 
 function IncomeChart({ period }: { period: Period }) {
   const note = useNote()
@@ -99,24 +98,19 @@ const EXPENSE_TONES = [5, 2, 1, 3] as const
 export function AccountingPage() {
   return (
     <div className="flex flex-col">
-      <PageHeader
+      <PageHead
         title="Accounting"
-        actions={
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <Figures
-              items={[
-                { value: "12", label: "Paid", change: 4 },
-                { value: "5", label: "Waiting" },
-                { value: "2", label: "Late", change: -1 },
-              ]}
-            />
-            <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={example}>
-              <Team />
-              Share
-            </Button>
-          </div>
-        }
-      />
+        figures={[
+          { value: "12", label: "Paid", change: 4 },
+          { value: "5", label: "Waiting" },
+          { value: "2", label: "Late", change: -1 },
+        ]}
+      >
+        <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={example}>
+          <Team />
+          Share
+        </Button>
+      </PageHead>
       <div className="mt-7 grid gap-2 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
         <PeriodCard
           wide

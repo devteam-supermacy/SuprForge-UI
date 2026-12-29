@@ -1,5 +1,5 @@
 "use client"
-import { Badge, Button, EmptyState, IconButton, Input, PageHeader, Progress } from "@solonomous/solonomous-supr-ui"
+import { Badge, Button, EmptyState, IconButton, Progress } from "@solonomous/solonomous-supr-ui"
 import { ArrowUpRight, FolderKanban, Mail, Pencil, Plus } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
@@ -7,10 +7,12 @@ import { useState } from "react"
 import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { DotBars } from "@/components/dot-bars"
 import { DotFigure } from "@/components/dot-figure"
+import { GlassButton } from "@/components/glass-button"
+import { SearchField } from "@/components/search-field"
 import { ACTIVITY, PROJECTS, STAGES, TICKETS } from "@/data/example-data"
 import { daysOf, STAGE_MARKS, stateOf, STATES, sum } from "@/data/pages"
 
-import { example, Figures, Mark, PAGE_GRID, Person, SectionHead, StatePill, Step, usePanel } from "./workspace-parts"
+import { example, PageHead, Mark, PAGE_GRID, Person, SectionHead, StatePill, Step, usePanel } from "./workspace-parts"
 
 type Project = (typeof PROJECTS)[number]
 
@@ -127,24 +129,18 @@ export function ProjectsPage() {
   return (
     <div className={PAGE_GRID}>
       <div className="flex min-w-0 flex-col gap-7">
-        <PageHeader
+        <PageHead
           title="Projects"
-          actions={
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Figures
-                items={[
-                  { value: PROJECTS.filter((p) => p.status === "active").length, label: "Active", change: 1 },
-                  { value: PROJECTS.filter((p) => p.done === 100).length, label: "Done" },
-                  { value: sum(PROJECTS.map((p) => p.open)), label: "Open tickets" },
-                ]}
-              />
-              <Button variant="outline" size="lg" onClick={example}>
-                <Plus aria-hidden className="size-4" />
-                New project
-              </Button>
-            </div>
-          }
-        />
+          figures={[
+            { value: PROJECTS.filter((p) => p.status === "active").length, label: "Active", change: 1 },
+            { value: PROJECTS.filter((p) => p.done === 100).length, label: "Done" },
+            { value: sum(PROJECTS.map((p) => p.open)), label: "Open tickets" },
+          ]}
+        >
+          <GlassButton icon={<Plus aria-hidden />} onClick={example}>
+            New project
+          </GlassButton>
+        </PageHead>
         <section aria-label="All projects" className="flex flex-col gap-3">
           <SectionHead
             title="All projects"
@@ -153,7 +149,7 @@ export function ProjectsPage() {
             value={status}
             onValueChange={setStatus}
           />
-          <Input type="search" aria-label="Search projects" placeholder="Search projects" value={text} onChange={(e) => setText(e.target.value)} />
+          <SearchField className="sm:max-w-xs" label="Search projects" value={text} onValueChange={setText} />
           {shown.length > 0 ? (
             <div className="grid gap-2 md:grid-cols-2 2xl:grid-cols-3">
               {shown.map((p) => (

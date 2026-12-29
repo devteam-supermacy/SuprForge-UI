@@ -4,7 +4,7 @@
  * Grounds: pale grey page, frosted white panes; in dark near-black with smoked panes. Everything else stays grey.
  * Colour has two jobs. Neon yellow (`sf-cta-*`) marks what is new or happening now. The aurora gradients
  * (`sf-aurora-*`) are for the few cards that need attention, never for a whole row and never for the page.
- * Selected is a white pill. Main buttons are near-black in light and neon in dark. Text on an aurora is white.
+ * Selected is a white pill; only the chosen filter above a list (`sf-filter-chip-*`) and a question that waits for yes or no (`sf-question-*`) are blue. Main buttons are near-black in light and neon in dark. Text on an aurora is white, over light glass.
  * Type: a wide grotesque, light in titles; big figures are made of dots (`sf-font-figure`).
  * Shape: round controls, large soft corners. Depth: blur and a light edge, hardly any shadow.
  * Never: neon as text on a light ground, a gradient behind small print of another colour, hard lines.
@@ -193,7 +193,7 @@ const shape: Record<string, Value> = {
   "sf-control-h-sm": "32px",
   "sf-control-h-md": "38px",
   "sf-control-h-lg": "44px",
-  "sf-field-h-md": "var(--sf-control-h-md)",
+  "sf-field-h-md": "var(--sf-control-h-lg)", // fields are as high as the large buttons beside them
   "sf-density": "1",
   // motion
   "sf-duration-fast": "150ms",
@@ -225,19 +225,38 @@ const look: Record<string, Value> = {
   "sf-selected-fg": "#161616",
   "sf-selected-shadow": "0 2px 10px rgba(0, 0, 0, 0.08)",
   "sf-selected-border": "transparent",
-  // the bar that tabs and segments lie in: one pane of glass, seen on a card and on the page
+  // the bar that tabs and segments lie in: clear glass, drawn by its bright rim alone; only the chosen one is filled
   "sf-segment-track": "rgba(168, 168, 168, 0.24)",
-  "sf-glass-bar-bg": "var(--sf-segment-track)",
+  "sf-glass-bar-bg": "transparent",
+  "sf-glass-bar-font": "var(--font-urbanist), var(--sf-font-sans)", // round and light, unlike the wide words of the page
+  "sf-glass-bar-weight": "500",
+  "sf-glass-bar-text": "15px",
+  "sf-glass-bar-pill-shadow": "0 0 0 1px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.13)",
   "sf-glass-bar-radius": "999px",
-  "sf-glass-bar-shadow": "0 4px 30px rgba(0, 0, 0, 0.05)",
-  "sf-glass-bar-backdrop": "blur(18px)",
-  "sf-glass-bar-border": "rgba(255, 255, 255, 0.35)",
+  // a hair of shade on both sides of the rim, or white could not be seen on a light card
+  "sf-glass-bar-shadow":
+    "0 0 0 1px rgba(0, 0, 0, 0.13), inset 0 0 0 1px rgba(0, 0, 0, 0.05)",
+  "sf-glass-bar-backdrop": "none",
+  "sf-glass-bar-border": "#FFFFFF",
   "sf-segment-fg": "var(--sf-fg)",
   // the others of a row of chips: round panes of glass
   "sf-chip-fill": "var(--wa-control-bg)",
   "sf-chip-fg": "var(--sf-fg)",
   "sf-chip-backdrop": "var(--sf-glass-backdrop)",
   "sf-radius-chip": "var(--sf-radius-pill)",
+  // the menu at the side: clear round panes, bright at the top left and the bottom right where the light falls across them
+  "sf-rail-pane-bg": "rgba(255, 255, 255, 0.1)",
+  "sf-rail-pane-hover": "rgba(255, 255, 255, 0.4)",
+  "sf-rail-pane-line": "rgba(255, 255, 255, 0.12)",
+  "sf-rail-pane-shadow": "inset 1px 1px 0 rgba(255, 255, 255, 0.55), inset -1px -1px 0 rgba(255, 255, 255, 0.55)",
+  // the filters above a list: soft pills, pressed a little into the ground; the chosen one is a glossy blue
+  "sf-filter-chip-bg": "rgba(248, 248, 248, 0.72)",
+  "sf-filter-chip-hover": "rgba(255, 255, 255, 0.95)",
+  "sf-filter-chip-shadow":
+    "inset 2px 2px 5px rgba(0, 0, 0, 0.045), inset -2px -2px 5px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(0, 0, 0, 0.03)",
+  "sf-filter-chip-fill": "linear-gradient(200deg, #1F8FEE, #1F70E2 45%, #3E60EA)",
+  "sf-filter-chip-on-fill": "#FFFFFF",
+  "sf-filter-chip-fill-shadow": "inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 14px rgba(31, 112, 226, 0.32)",
   // tabs: "0px" lines and a corner make them pills
   "sf-tab-radius": "var(--sf-radius-pill)",
   "sf-tab-line": "0px",
@@ -248,11 +267,43 @@ const look: Record<string, Value> = {
   "sf-outline-shadow": "0 4px 24px rgba(0, 0, 0, 0.05)",
   "sf-button-shadow": "0 0 #0000",
   "sf-button-secondary-hover": "var(--sf-surface-3)",
+  // the button that makes something new: clear glass, lit from above and again along its lower edge, as thick glass is; its icon on a white drop. The page behind is flat, so light and depth show the glass, not the blur
+  "sf-glass-button-bg":
+    "radial-gradient(70% 55% at 55% 0%, rgba(255, 255, 255, 0.85), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.55))",
+  "sf-glass-button-hover":
+    "radial-gradient(80% 70% at 55% 0%, #FFFFFF, transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.36) 55%, rgba(255, 255, 255, 0.75))",
+  "sf-glass-button-rim":
+    "linear-gradient(to bottom right, #FFFFFF 30%, rgba(255, 255, 255, 0.12) 50%, #FFFFFF 70%)",
+  "sf-glass-button-rim-width": "1px",
+  "sf-glass-button-shadow":
+    "inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -5px 8px -3px rgba(255, 255, 255, 0.85), inset 0 -1px 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 22px -6px rgba(0, 0, 0, 0.2)",
+  "sf-glass-button-orb": "linear-gradient(160deg, #FFFFFF 35%, rgba(255, 255, 255, 0.6))",
+  "sf-glass-button-orb-shadow": "inset 0 1px 1px #FFFFFF, inset 0 -2px 4px rgba(0, 0, 0, 0.05), 0 2px 7px rgba(0, 0, 0, 0.16)",
+  "sf-glass-button-backdrop": "blur(12px) saturate(1.7)",
+  // the search above a list: the same clear glass and rim, its icon on the white light
+  "sf-search-bg": "rgba(255, 255, 255, 0.34)",
+  "sf-search-hover": "rgba(255, 255, 255, 0.6)",
+  "sf-search-rim": "var(--sf-glass-button-rim)",
+  "sf-search-rim-width": "1.25px",
+  "sf-search-shadow": "0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06)",
+  "sf-search-orb": "var(--sf-glass-button-orb)",
+  "sf-search-orb-shadow": "var(--sf-glass-button-orb-shadow)",
+  "sf-search-backdrop": "blur(10.5px)",
+  // the round ground of a person on a glowing card: cream, as a picture has, with dark initials
+  "sf-portrait-bg": "#F0E6D2",
+  "sf-portrait-fg": "#3A3226",
+  // the round pane an icon stands on, in a card
+  "sf-disc-bg": "linear-gradient(135deg, #FFFFFF, rgba(255, 255, 255, 0.35))",
+  "sf-disc-border": "rgba(255, 255, 255, 0.7)",
+  "sf-disc-shadow": "0 4px 20px rgba(0, 0, 0, 0.05)",
+  // a list opens downwards: one arrow
+  "sf-select-chevron-up-down": "none",
+  "sf-select-chevron-down": "block",
   // fields
   "sf-field-shadow": "initial",
   // cards, tables, notices
   "sf-surface-sheen": "initial", // a gradient over the surface
-  "sf-surface-shadow": "var(--sf-shadow-1)",
+  "sf-surface-shadow": "var(--sf-glass-shadow), inset 0 0 0 1px var(--sf-glass-border)", // tables have the edge of the glass cards
   "sf-border-subtle": "var(--sf-border)",
   "sf-chip": "var(--sf-surface-2)",
   "sf-panel": "var(--sf-surface)",
@@ -261,6 +312,21 @@ const look: Record<string, Value> = {
   "sf-shadow-dialog": "var(--sf-shadow-overlay)",
   "sf-dialog-bg": "var(--sf-surface)", // solid: the dimmed page would grey it,
   "sf-dialog-backdrop": "var(--sf-mat-backdrop)",
+  // the message in the corner: a pane of glass with a bright rim; the neon glows in its left end and under it, as it is news
+  "sf-toast-appearance": "dot",
+  "sf-radius-toast": "24px",
+  "sf-shadow-toast":
+    "inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(255, 255, 255, 0.6), inset 70px -8px 50px -46px rgba(221, 242, 10, 0.75), 0 10px 34px -6px rgba(200, 220, 10, 0.5), 0 6px 24px rgba(0, 0, 0, 0.1)",
+  // a message that asks yes or no: the question on blue that is lit from its edges, on a pane of glass; deep in the middle, so that white can be read
+  "sf-question-bg": "#1C72D8",
+  "sf-question-fg": "#FFFFFF",
+  "sf-question-shadow": "inset 0 0 16px rgba(104, 214, 255, 0.95), inset 0 0 4px rgba(150, 228, 255, 0.7), 0 4px 14px rgba(31, 112, 226, 0.25)",
+  "sf-question-tray": "rgba(248, 248, 248, 0.6)",
+  "sf-question-tray-shadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 10px 34px rgba(0, 0, 0, 0.14)",
+  "sf-question-tray-backdrop": "blur(16px)",
+  "sf-question-no-bg": "rgba(243, 243, 244, 0.85)",
+  "sf-question-no-hover": "#FFFFFF",
+  "sf-question-no-shadow": "inset 0 0 5px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.7)",
   // the blue "for your information" notice
   "sf-notice-info-bg": "initial",
   "sf-notice-info-border": "initial",
@@ -282,9 +348,10 @@ const look: Record<string, Value> = {
   "sf-glass-radius": "24px",
   "sf-glass-ground": "linear-gradient(135deg, #F2F2F2 5%, #F0F8A8 60%, #DDF20A)",
   "sf-page-title-leading": "1.1",
-  "sf-radius-field": "19px",
+  "sf-radius-field": "22px",
   "sf-glass-border": "rgba(255, 255, 255, 0.55)",
-  // big figures, made of dots
+  // big figures, made of dots; the pill of one that fell
+  "sf-figure-fall-bg": "rgba(250, 250, 250, 0.7)",
   "sf-font-figure": "var(--font-doto), var(--sf-font-mono)",
   "sf-figure-weight": "800",
   "sf-font-stretch": "118%",
@@ -292,29 +359,45 @@ const look: Record<string, Value> = {
   "sf-page-ground":
     "radial-gradient(50% 45% at 12% 0%, rgba(255, 255, 255, 0.75), transparent), radial-gradient(40% 40% at 100% 20%, rgba(255, 255, 255, 0.6), transparent), radial-gradient(45% 40% at 60% 100%, rgba(221, 242, 10, 0.1), transparent)",
   // the part of the day that is over, in the schedule
-  "sf-schedule-past": "linear-gradient(90deg, #E9F77A, #DDF20A)",
-  // the cards that glow: round lights behind glass. The glass is the colour of the card, never white: its edge, its
-  // buttons and its fields take the `-edge` tone. Only the words are white, and they are read on all of them.
-  "sf-glow-blur": "blur(8.4px)",
+  "sf-schedule-past": "linear-gradient(90deg, #E4F55A, #EAF88A 22%, #E3F550 55%, #DDF20A)",
+  // the bar it lies in: flat and without a line, a step lighter than the page; its track is white
+  "sf-schedule-bg": "rgba(255, 255, 255, 0.32)",
+  "sf-schedule-line": "transparent",
+  "sf-schedule-button-bg": "rgba(255, 255, 255, 0.55)",
+  "sf-schedule-track": "#FFFFFF",
+  "sf-schedule-live": "#CDE200", // the meeting that is running: a deeper neon
+  "sf-schedule-over": "linear-gradient(90deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4))", // a meeting that is over: milk glass
+  "sf-schedule-over-backdrop": "blur(3px)",
+  // the cards that glow: round lights behind glass, as light as glass in the sun. White words on them are a look, not
+  // a contrast that passes. The glass is the colour of the card, never white: its edge, its
+  // buttons and its fields take the `-edge` tone. Only the words are white.
+  "sf-glow-blur": "blur(11.3px)",
+  "sf-glow-sheen": "19%", // the shine of the glass, in the card's light tone
   "sf-glow-shadow": "0 4px 30px rgba(0, 0, 0, 0.1)",
-  "sf-glow-radius": "16px",
+  "sf-glow-radius": "38px",
+  "sf-glow-corner": "superellipse(1.5)", // fuller than a circle; a browser that does not know it draws the round corner
+  "sf-glow-rim": "70%", // the light rim of the glass
+  "sf-glow-pane": "15%", // the fill of the small panes on it: a little lighter than the card
+  "sf-glow-line": "8%", // and their thin edge, on which the light of the rim lies
+  "sf-glow-text-shadow": "0 1px 5px rgba(20, 30, 40, 0.3)", // keeps white words apart from a light ground
   "sf-mark-ring": "transparent", // the dot of a state needs no ring here
   "sf-on-aurora": "#FFFFFF",
-  "sf-aurora-rose-edge": "#F09A6C",
+  "sf-aurora-rose-edge": "#FFECEA",
   "sf-aurora-rose":
-    "radial-gradient(ellipse 32% 34% at 105% 48%, #E58A66 0 50%, transparent 100%), radial-gradient(ellipse 48% 38% at 4% 102%, #8E2A5B 0 50%, transparent 100%), linear-gradient(150deg, #BC3D53 0%, #B8364C 45%, #AC3448 100%)",
-  "sf-aurora-sky-edge": "#9BD0EE",
+    "radial-gradient(ellipse 50% 44% at 42% 46%, #C4395A 8%, transparent 100%), radial-gradient(ellipse 46% 34% at 84% 110%, #F4B080 20%, transparent 100%), radial-gradient(ellipse 40% 44% at 102% 8%, #FAD9D0 0%, transparent 100%), radial-gradient(ellipse 40% 60% at -4% 60%, #B5466F 0%, transparent 100%), linear-gradient(172deg, #EFAAA8 0%, #E3808F 50%, #EFA68C 100%)",
+  "sf-aurora-sky-edge": "#E8F7FF",
   "sf-aurora-sky":
-    "radial-gradient(ellipse 32% 34% at 105% 48%, #8CC4E6 0 50%, transparent 100%), radial-gradient(ellipse 26% 26% at 70% 104%, #9C5226 0 50%, transparent 100%), linear-gradient(165deg, #25628F 0%, #296B9A 45%, #1B666E 100%)",
-  "sf-aurora-amber-edge": "#F0BC58",
+    "radial-gradient(ellipse 50% 44% at 40% 44%, #2C8CA6 8%, transparent 100%), radial-gradient(ellipse 46% 34% at 80% 112%, #EBA273 20%, transparent 100%), radial-gradient(ellipse 40% 44% at 102% 8%, #D3EAF5 0%, transparent 100%), radial-gradient(ellipse 40% 60% at -4% 50%, #3F7FA6 0%, transparent 100%), linear-gradient(172deg, #9DCBE1 0%, #62ABC7 48%, #8FB4C2 100%)",
+  "sf-aurora-amber-edge": "#FFE6B4",
+  "sf-aurora-amber-pane": "rgba(255, 192, 154, 0.33)", // its small panes are peach, not only lighter
   "sf-aurora-amber":
-    "radial-gradient(ellipse 32% 34% at 105% 48%, #E6B04C 0 50%, transparent 100%), radial-gradient(ellipse 28% 36% at 46% 64%, #2F6E1A 0 50%, transparent 100%), linear-gradient(170deg, #9C5610 0%, #8A5A12 50%, #974A17 100%)",
-  "sf-aurora-meadow-edge": "#C9CF6A",
+    "radial-gradient(ellipse 33% 27% at 50% 48%, #47760A 12%, rgba(80, 123, 14, 0.75) 48%, transparent 100%), radial-gradient(ellipse 62% 74% at 50% 56%, transparent 44%, rgba(203, 170, 112, 0.95) 86%), linear-gradient(180deg, #D8BF84 6%, #DDC78E 24%, #BDB05E 38%, #A99A1E 52%, #B4860A 62%, #D07A14 71%, #E48346 81%, #F2977A 92%)",
+  "sf-aurora-meadow-edge": "#F6FFE0",
   "sf-aurora-meadow":
-    "radial-gradient(ellipse 32% 24% at 62% 2%, #8C6A18 0 50%, transparent 100%), linear-gradient(175deg, #7F5A16 0%, #50691A 42%, #1C7329 100%)",
-  "sf-aurora-mist-edge": "#A7AEB4",
+    "radial-gradient(ellipse 50% 44% at 44% 54%, #3F8A2E 8%, transparent 100%), radial-gradient(ellipse 46% 36% at 62% -6%, #CDB04A 10%, transparent 100%), radial-gradient(ellipse 40% 40% at 102% 96%, #C4E4A6 0%, transparent 100%), linear-gradient(175deg, #BFB45E 0%, #9BBB5E 50%, #8FC98A 100%)",
+  "sf-aurora-mist-edge": "#F4F8FB",
   "sf-aurora-mist":
-    "radial-gradient(ellipse 24% 30% at 84% 6%, #8E969D 0 50%, transparent 100%), linear-gradient(165deg, #646C72 0%, #4A5157 55%, #2B2F33 100%)",
+    "radial-gradient(ellipse 52% 46% at 46% 52%, #5C6871 8%, transparent 100%), radial-gradient(ellipse 40% 44% at 100% 4%, #E4E9ED 0%, transparent 100%), radial-gradient(ellipse 40% 50% at -2% 96%, #7C8790 0%, transparent 100%), linear-gradient(170deg, #C4CCD2 0%, #9CA6AE 50%, #AFB7BD 100%)",
   // tables: airy rows, a quiet head without a fill, no line around
   "sf-table-frame-border": "0px",
   "sf-table-head-bg": "transparent",
@@ -426,12 +509,46 @@ export default defineSkin({
       ...shadows(0.4),
       "sf-inverse": "#2A2A2A", // a step above the dark cards
       "sf-outline-shadow": "0 4px 30px rgba(0, 0, 0, 0.4)",
-      "sf-glass-bar-shadow": "0 4px 30px rgba(0, 0, 0, 0.4)",
+      "sf-glass-bar-shadow": "0 0 0 0 #0000",
+      "sf-shadow-toast":
+        "inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 70px -8px 50px -46px rgba(221, 242, 10, 0.34), 0 10px 34px -6px rgba(221, 242, 10, 0.26), 0 8px 28px rgba(0, 0, 0, 0.5)",
+      "sf-question-tray": "rgba(50, 50, 53, 0.6)",
+      "sf-question-tray-shadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 34px rgba(0, 0, 0, 0.5)",
+      "sf-question-no-bg": "rgba(60, 60, 64, 0.85)",
+      "sf-question-no-hover": "#55555A",
+      "sf-question-no-shadow": "inset 0 0 5px rgba(255, 255, 255, 0.22)",
+      "sf-disc-bg": "linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04))",
+      "sf-disc-border": "rgba(255, 255, 255, 0.12)",
+      "sf-disc-shadow": "0 4px 20px rgba(0, 0, 0, 0.3)",
+      "sf-glass-button-bg":
+        "radial-gradient(70% 55% at 55% 0%, rgba(255, 255, 255, 0.2), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.13))",
+      "sf-glass-button-hover":
+        "radial-gradient(80% 70% at 55% 0%, rgba(255, 255, 255, 0.28), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.09) 55%, rgba(255, 255, 255, 0.2))",
+      "sf-glass-button-rim":
+        "linear-gradient(to bottom right, rgba(255, 255, 255, 0.45) 30%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.45) 70%)",
+      "sf-glass-button-shadow":
+        "inset 0 1px 2px rgba(255, 255, 255, 0.2), inset 0 -5px 8px -3px rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -6px rgba(0, 0, 0, 0.6)",
+      "sf-glass-button-orb": "linear-gradient(160deg, #66666C, #434348)",
+      "sf-glass-button-orb-shadow": "inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 2px 7px rgba(0, 0, 0, 0.45)",
+      "sf-search-bg": "rgba(255, 255, 255, 0.07)",
+      "sf-search-hover": "rgba(255, 255, 255, 0.12)",
+      "sf-search-shadow": "0 4px 20px rgba(0, 0, 0, 0.25)",
+      "sf-schedule-bg": "rgba(255, 255, 255, 0.07)",
+      "sf-schedule-button-bg": "rgba(255, 255, 255, 0.09)",
+      "sf-schedule-track": "#29292B",
+      "sf-figure-fall-bg": "rgba(255, 255, 255, 0.09)",
+      "sf-rail-pane-bg": "rgba(255, 255, 255, 0.025)",
+      "sf-rail-pane-hover": "rgba(255, 255, 255, 0.1)",
+      "sf-rail-pane-line": "rgba(255, 255, 255, 0.03)",
+      "sf-rail-pane-shadow": "inset 1px 1px 0 rgba(255, 255, 255, 0.15), inset -1px -1px 0 rgba(255, 255, 255, 0.15)",
+      "sf-filter-chip-bg": "rgba(255, 255, 255, 0.07)",
+      "sf-filter-chip-hover": "rgba(255, 255, 255, 0.13)",
+      "sf-filter-chip-shadow": "inset 1px 1px 3px rgba(0, 0, 0, 0.35), inset -1px -1px 3px rgba(255, 255, 255, 0.05)",
       "sf-glass-bg": "rgba(255, 255, 255, 0.07)",
       "sf-glass-shadow": "0 2px 10px rgba(0, 0, 0, 0.25)",
       "sf-glass-ground": "linear-gradient(135deg, #131314 10%, #3A4007)",
       "sf-glass-border": "rgba(255, 255, 255, 0.1)",
-      "sf-glass-bar-border": "rgba(255, 255, 255, 0.08)",
+      "sf-glass-bar-border": "rgba(255, 255, 255, 0.38)",
       "sf-page-ground":
         "radial-gradient(50% 45% at 12% 0%, rgba(255, 255, 255, 0.07), transparent), radial-gradient(45% 40% at 60% 100%, rgba(221, 242, 10, 0.05), transparent)",
     },

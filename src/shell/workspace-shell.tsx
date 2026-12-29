@@ -12,7 +12,6 @@ import {
   Bell,
   Blocks,
   CalendarDays,
-  ChartLine,
   ClipboardCheck,
   Folder,
   LayoutGrid,
@@ -48,11 +47,15 @@ const BUTTONS: { label: string; href: string; icon: LucideIcon; group: string; i
   { label: "Tickets", href: "/tickets", icon: ClipboardCheck, group: "tickets" },
   { label: "Projects", href: "/projects", icon: Folder, group: "projects" },
   { label: "Deployments", href: "/deployments", icon: Rocket, group: "deployments" },
-  { label: "Components", href: "/components", icon: ChartLine, group: "components" },
   { label: "Settings", href: "/settings", icon: Settings, group: "settings" },
 ]
 /** The icons of the tabs over a page, by the id of the page in `NAV`. */
 const PAGE_ICONS: Record<string, LucideIcon> = { board: SquareKanban, list: List, components: LayoutGrid, compositions: Blocks }
+
+/** The buttons of the menu are clear panes of glass: here the kit's outlined button reads the tokens of the menu. */
+const RAIL =
+  "[--sf-outline-bg:var(--sf-rail-pane-bg,var(--wa-control-bg))] [--sf-outline-shadow:var(--sf-rail-pane-shadow,none)] " +
+  "[--sf-border:var(--sf-rail-pane-line,transparent)] [--sf-surface-2:var(--sf-rail-pane-hover,var(--sf-surface-3))]"
 
 const example = () => toast("This is example data")
 
@@ -93,14 +96,14 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
         </Link>
         <ScheduleBar
           className="max-lg:order-last max-lg:col-span-full"
-          title="Your schedule"
+          title="Your Schedule"
           events={EVENTS}
           from={DAY.from}
           to={DAY.to}
           now={DAY.now}
           onEventClick={example}
           day={
-            <Button variant="outline" onClick={example} className="max-sm:hidden">
+            <Button variant="outline" size="lg" onClick={example} className="max-sm:hidden">
               <CalendarDays aria-hidden className="size-4" />
               {DAY.label}
             </Button>
@@ -154,22 +157,25 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             </IconButton>
           </div>
           <nav aria-label="Main">
-            <ul className="flex flex-wrap gap-1 max-sm:gap-0.5 lg:flex-col">
-              {BUTTONS.map(({ label, href, icon: Icon, group: of, item }) => (
+            <ul className={`flex flex-wrap gap-0.5 lg:flex-col ${RAIL}`}>
+              {BUTTONS.map(({ label, href, icon: Icon, group: of, item }) => {
+                const here = of === groupId && (item === undefined || item === itemId)
+                return (
                 <li key={href} className={href === "/settings" ? "max-sm:hidden" : undefined}>
                   <IconButton
                     label={label}
                     title={label}
                     size="lg"
                     shape="pill"
-                    variant="rail"
-                    aria-current={of === groupId && (item === undefined || item === itemId) ? "page" : undefined}
+                    variant={here ? "rail" : "outline"}
+                    aria-current={here ? "page" : undefined}
                     render={<Link href={href} />}
                   >
                     <Icon aria-hidden className="size-4" />
                   </IconButton>
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </nav>
         </div>
