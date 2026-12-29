@@ -65,7 +65,7 @@ Name, what it does, optional tokens it reads:
   edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`, `-pill-shadow`, `-font`, `-weight`, `-text`. `end` holds one round button after the row.
 
 - For Aurora glass: `AuroraCard`, `DotFigure`, `DotBars`, `Waveform`, `ScheduleBar`. The optional tokens of each are in its
-  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…` (blur, sheen, shadow, radius), `sf-aurora-…-edge`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-…` (past, bg, line, button-bg, track, live, over, over-backdrop), `sf-glass-border`.
+  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…` (blur, sheen, shadow, radius), `sf-aurora-…-edge`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-…` (past, bg, line, button-bg, track, next, live, over, over-backdrop, rim, shadow, button-shadow, track-shadow, pill-shadow), `sf-glass-border`.
   The pages read `sf-mark-ring`, the ring of the dot in a state pill (`src/modules/workspace-parts.tsx`).
 
 - `GlassButton` (`glass-button.tsx`): a glass pill, its icon on a round light, for "New task", "New ticket", "New project" and "New user". The kit's
@@ -112,7 +112,7 @@ File, what, why:
 - `src/modules/home-page.tsx`, `src/data/workspace.ts`: Home is now the Workspace: leads, the day's tasks and the panel of a
   call. The filters and the status of a task work; all people and companies are invented.
 - `src/shell/workspace-shell.tsx`: the frame on `home1`: the day on top, the menu as a column of round buttons. It reads the
-  optional tokens `sf-page-ground` and `sf-rail-pane-bg`, `-hover`, `-line`, `-shadow`: the round glass buttons of the menu. `top-bar-shell.tsx` is no longer used; to go back, name it in the layout again.
+  optional tokens `sf-page-ground` and `sf-rail-pane-bg`, `-hover`, `-line`, `-shadow`: the round glass buttons of the menu, and `sf-top-pane-bg`, `-hover`, `-shadow`: those of the top bar. `top-bar-shell.tsx` is no longer used; to go back, name it in the layout again.
 - `src/shell/workspace-shell.tsx`: Components and Compositions have no button in the menu, as they are for checking the design. They
   open at `/components` and through the search (Ctrl K).
 - All other pages follow the layout of the Workspace: figures in the head, chips that filter, cards of which only a few glow,

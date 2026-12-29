@@ -30,6 +30,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState, type ReactNode } from "react"
 
 import { GlassBar } from "@/components/glass-bar"
+import { GlassButton } from "@/components/glass-button"
 import { ScheduleBar } from "@/components/schedule-bar"
 import { PEOPLE } from "@/data/example-data"
 import { DAY, EVENTS } from "@/data/workspace"
@@ -56,6 +57,11 @@ const PAGE_ICONS: Record<string, LucideIcon> = { board: SquareKanban, list: List
 const RAIL =
   "[--sf-outline-bg:var(--sf-rail-pane-bg,var(--wa-control-bg))] [--sf-outline-shadow:var(--sf-rail-pane-shadow,none)] " +
   "[--sf-border:var(--sf-rail-pane-line,transparent)] [--sf-surface-2:var(--sf-rail-pane-hover,var(--sf-surface-3))]"
+
+/** The round buttons at the end of the top bar, and the user's initials: clear panes of glass, as the bar beside them. */
+const TOP =
+  "[--sf-outline-bg:var(--sf-top-pane-bg,var(--wa-control-bg))] [--sf-outline-shadow:var(--sf-top-pane-shadow,none)] " +
+  "[--sf-surface-2:var(--sf-top-pane-hover,var(--sf-surface-3))]"
 
 const example = () => toast("This is example data")
 
@@ -103,10 +109,9 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           now={DAY.now}
           onEventClick={example}
           day={
-            <Button variant="outline" size="lg" onClick={example} className="max-sm:hidden">
-              <CalendarDays aria-hidden className="size-4" />
+            <GlassButton size="lg" icon={<CalendarDays aria-hidden />} onClick={example} className="max-sm:hidden">
               {DAY.label}
-            </Button>
+            </GlassButton>
           }
           actions={
             <IconButton label="Open the schedule" size="lg" shape="pill" variant="outline" className="max-sm:hidden" onClick={example}>
@@ -114,7 +119,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             </IconButton>
           }
         />
-        <div className="flex items-center gap-1.5 max-lg:col-start-3">
+        <div className={`flex items-center gap-1.5 max-lg:col-start-3 ${TOP}`}>
           <IconButton label="Search" size="lg" shape="pill" variant="outline" onClick={() => setSearching(true)}>
             <Search aria-hidden className="size-4" />
           </IconButton>
@@ -130,7 +135,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               <Button
                 variant="unstyled"
                 aria-label={`${me.name}, open user menu`}
-                className="focus-visible:ring-ring cursor-pointer rounded-full outline-none focus-visible:ring-2"
+                className="cursor-pointer rounded-full outline-none [box-shadow:var(--sf-top-pane-shadow,none)] focus-visible:[box-shadow:0_0_0_2px_var(--sf-ring)]"
               >
                 <Avatar name={me.name} size="xl" tone="neutral" decorative />
               </Button>

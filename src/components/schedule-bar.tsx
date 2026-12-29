@@ -28,10 +28,16 @@ export interface ScheduleBarProps {
   className?: string
 }
 
-/** The buttons in the bar are as flat as the bar: here the kit's outlined button reads the bar's tokens. */
+/** The buttons in the bar are of the same make as the bar: here the kit's outlined button reads the bar's tokens. */
 const BUTTONS =
   "[--sf-outline-bg:var(--sf-schedule-button-bg,var(--sf-surface))] " +
-  "[--sf-outline-shadow:none] [--sf-border:var(--sf-schedule-line,var(--sf-border-subtle))]"
+  "[--sf-outline-shadow:var(--sf-schedule-button-shadow,none)] [--sf-glass-button-shadow:var(--sf-schedule-button-shadow,none)] [--sf-glass-button-orb-shadow:none] [--sf-border:var(--sf-schedule-line,var(--sf-border-subtle))]"
+
+/** The rim may be a gradient, which a border cannot be: a filled layer, of which the mask leaves only the edge. */
+const RIM =
+  "relative before:pointer-events-none before:absolute before:-inset-px before:rounded-[inherit] before:p-px " +
+  "before:[background:var(--sf-schedule-rim,transparent)] " +
+  "before:[mask:linear-gradient(currentColor_0_0)_content-box_exclude,linear-gradient(currentColor_0_0)]"
 
 /** Room at both ends, so that the first and the last hour are clear of the round corners. */
 const END = 20
@@ -74,7 +80,7 @@ export function ScheduleBar({ title, day, events, from, to, now, onEventClick, a
   const past = (
     <span
       aria-hidden="true"
-      className="rounded-pill absolute inset-0 overflow-hidden [background:var(--sf-schedule-past,var(--sf-cta-bg))]"
+      className="rounded-pill absolute inset-0 overflow-hidden [background:var(--sf-schedule-past,var(--sf-cta-bg))] [box-shadow:var(--sf-schedule-track-shadow,none)]"
     >
       <Scale from={from} to={to} className="text-(color:--sf-cta-fg)" />
     </span>
@@ -83,12 +89,12 @@ export function ScheduleBar({ title, day, events, from, to, now, onEventClick, a
     <section
       data-slot="schedule-bar"
       aria-label={title}
-      className={`rounded-pill flex min-w-0 items-center gap-2 border border-[color:var(--sf-schedule-line,var(--sf-border))] bg-[var(--sf-schedule-bg,var(--sf-surface-2))] p-1.5 md:ps-6 [backdrop-filter:var(--sf-glass-backdrop,none)] ${BUTTONS} ${className}`}
+      className={`rounded-pill flex min-w-0 items-center gap-2 border border-[color:var(--sf-schedule-line,var(--sf-border))] [background:var(--sf-schedule-bg,var(--sf-surface-2))] p-1.5 [box-shadow:var(--sf-schedule-shadow,none)] md:ps-6 [backdrop-filter:var(--sf-glass-backdrop,none)] ${RIM} ${BUTTONS} ${className}`}
     >
       <p className="me-3 text-lg whitespace-nowrap max-md:hidden">{title}</p>
       {day}
       <div className="rounded-pill min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
-        <div className="rounded-pill @container relative isolate h-11 min-w-[760px] overflow-hidden bg-[var(--sf-schedule-track,var(--sf-surface))]">
+        <div className="rounded-pill @container relative isolate h-11 min-w-[760px] overflow-hidden bg-[var(--sf-schedule-track,var(--sf-surface))] [box-shadow:var(--sf-schedule-track-shadow,none)]">
           <Scale from={from} to={to} className="text-fg-muted" />
           {running ? null : (
             <div className="absolute inset-y-0 start-0" style={{ width: place(now) }}>
@@ -107,12 +113,12 @@ export function ScheduleBar({ title, day, events, from, to, now, onEventClick, a
                 <Button
                   variant="unstyled"
                   onClick={() => onEventClick?.(event)}
-                  className={`rounded-pill focus-visible:ring-ring relative flex h-[26px] cursor-pointer items-center gap-1 ps-px pe-2 text-xs whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-inset ${
+                  className={`rounded-pill relative flex h-[26px] cursor-pointer items-center gap-1 ps-px pe-2 text-xs whitespace-nowrap outline-none [box-shadow:var(--sf-schedule-pill-shadow,none)] focus-visible:[box-shadow:inset_0_0_0_2px_var(--sf-ring)] ${
                     event.live
                       ? "[background:var(--sf-schedule-live,var(--sf-cta-bg-hover))] text-(color:--sf-cta-fg)"
                       : event.at <= now
                         ? "[background:var(--sf-schedule-over,var(--sf-cta-bg))] text-(color:--sf-cta-fg) [backdrop-filter:var(--sf-schedule-over-backdrop,none)]"
-                        : "text-fg bg-[var(--sf-schedule-track,var(--sf-surface))]"
+                        : "text-fg bg-[var(--sf-schedule-next,var(--sf-surface))] [backdrop-filter:var(--sf-schedule-over-backdrop,none)]"
                   }`}
                 >
                   <span className="flex -space-x-1">
