@@ -2,7 +2,6 @@
 
 /* The cards of the Home, Accounting and Sites pages. All use the same ones, so that they look alike. */
 import {
-  Avatar,
   Badge,
   Card,
   IconButton,
@@ -17,60 +16,23 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
-  Folder,
-  LayoutGrid,
-  Settings,
   Settings2,
-  Star,
   X,
-  Zap,
   type LucideIcon,
 } from "lucide-react"
-import Link from "next/link"
 import { useId, useRef, useState, type ReactNode } from "react"
 
 import { BarLineChart } from "@/components/bar-line-chart"
 import { GlassBar } from "@/components/glass-bar"
+import { NotchCard, type NotchCardTone } from "@/components/notch-card"
 import type { Period } from "@/data/accounting"
-import { PEOPLE } from "@/data/example-data"
 
 export const example = () => toast("This is example data")
 
-/** The round buttons in a page's head, with the page's main button after them. */
-export function PageActions({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-center gap-1">
-      <IconButton label="Quick actions" size="lg" shape="pill" variant="outline" onClick={example}>
-        <Zap aria-hidden className="fill-current" />
-      </IconButton>
-      <IconButton label="Add to favourites" size="lg" shape="pill" variant="outline" onClick={example}>
-        <Star aria-hidden className="fill-current" />
-      </IconButton>
-      <IconButton label="Page settings" size="lg" shape="pill" variant="outline" onClick={example}>
-        <Settings aria-hidden />
-      </IconButton>
-      {children}
-    </div>
-  )
-}
-
-/** Three faces, inside the main button. */
-export const Team = () => (
-  <span className="flex -space-x-1.5">
-    {PEOPLE.slice(1, 4).map((p) => (
-      <Avatar key={p.id} name={p.name} size="md" tone="neutral" decorative />
-    ))}
-  </span>
+/** The small title of a card, beside the cut with its buttons. */
+const CardHead = ({ title }: { title: string }) => (
+  <h2 className="text-fg-muted truncate pt-1 text-sm leading-tight">{title}</h2>
 )
-
-function CardHead({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-2">
-      <h2 className="text-fg-muted text-[10px] leading-none uppercase">{title}</h2>
-      <div className="flex gap-1">{children}</div>
-    </div>
-  )
-}
 
 export function Key({ mark, children }: { mark: string; children: ReactNode }) {
   return (
@@ -101,7 +63,7 @@ export function Note({
       <div className="flex items-center gap-2">
         <span className="text-lg leading-tight font-medium">{figure}</span>
         {change ? <Badge variant="cta">{change}</Badge> : null}
-        <IconButton label="Close the note" size="xs" shape="pill" className="-me-2 ms-auto" onClick={onClose}>
+        <IconButton label="Close the note" size="xs" className="-me-2 ms-auto" onClick={onClose}>
           <X aria-hidden className="size-3" />
         </IconButton>
       </div>
@@ -147,13 +109,15 @@ interface TabCardProps<T extends string> {
   wide?: boolean
   /** Shows the button that makes the card as wide as the page. Default true. */
   growable?: boolean
+  /** `inverse` for the one dark card of a page. */
+  tone?: NotchCardTone
   className?: string
   head: (tab: T) => { figure: string; label: string }
   legend?: ReactNode
   children: (tab: T) => ReactNode
 }
 
-/** A flat card: a small label, a figure, tabs, and what belongs to the chosen tab. */
+/** A card: a small label with the buttons in the cut beside it, a figure, tabs, and what belongs to the chosen tab. */
 export function TabCard<T extends string>({
   title,
   tabs: choices,
@@ -161,6 +125,7 @@ export function TabCard<T extends string>({
   choice,
   wide = false,
   growable = true,
+  tone,
   className = "",
   head,
   legend,
@@ -193,28 +158,31 @@ export function TabCard<T extends string>({
     </GlassBar>
   )
   return (
-    <Card
-      variant="surface"
-      className={`flex min-w-0 flex-col px-5 pt-4 pb-6 ${className} ${full ? "lg:col-span-full" : ""}`}
-    >
-      <CardHead title={title}>
-        <IconButton label={`Settings of ${title}`} size="sm" shape="pill" onClick={example}>
-          <Settings2 aria-hidden />
-        </IconButton>
-        {growable ? (
-          <IconButton
-            label={full ? `Make ${title} smaller` : `Make ${title} larger`}
-            size="sm"
-            shape="pill"
-            aria-pressed={full}
-            onClick={() => setFull((v) => !v)}
-          >
-            <Expand aria-hidden />
+    <NotchCard
+      tone={tone}
+      className={`${className} ${full ? "lg:col-span-full" : ""}`}
+      header={<CardHead title={title} />}
+      actions={
+        <>
+          <IconButton label={`Settings of ${title}`} size="lg" variant="outline" onClick={example}>
+            <Settings2 aria-hidden />
           </IconButton>
-        ) : null}
-      </CardHead>
+          {growable ? (
+            <IconButton
+              label={full ? `Make ${title} smaller` : `Make ${title} larger`}
+              size="lg"
+              variant="outline"
+              aria-pressed={full}
+              onClick={() => setFull((v) => !v)}
+            >
+              <Expand aria-hidden />
+            </IconButton>
+          ) : null}
+        </>
+      }
+    >
       {wide ? (
-        <div className="mt-8 grid gap-4 sm:px-3 md:grid-cols-[1fr_auto_1fr]">
+        <div className="mt-4 grid gap-4 sm:px-3 md:grid-cols-[1fr_auto_1fr]">
           <div className="pt-1.5">{legend}</div>
           <div className="md:pt-2 md:text-center">
             <p className="font-display text-5xl leading-none">{figure}</p>
@@ -223,9 +191,9 @@ export function TabCard<T extends string>({
           <div className="md:justify-self-end">{tabs}</div>
         </div>
       ) : (
-        <div className="mt-5 flex flex-wrap justify-between gap-x-4 gap-y-3 sm:px-3">
+        <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-3 sm:px-3">
           <div>
-            <p className="font-display text-[24px] leading-tight font-medium">{figure}</p>
+            <p className="font-display text-[32px] leading-tight">{figure}</p>
             <p className="text-fg-muted text-xs">{label}</p>
           </div>
           {legend ? <div className="max-w-60 pt-1.5">{legend}</div> : null}
@@ -241,7 +209,7 @@ export function TabCard<T extends string>({
       >
         {children(tab)}
       </div>
-    </Card>
+    </NotchCard>
   )
 }
 
@@ -253,12 +221,6 @@ export function PeriodCard({
   return <TabCard {...card} tabs={PERIOD_TABS} start={start} choice="period" />
 }
 
-/** A pane of glass over a coloured ground; the skin sets both (`sf-glass-…`). */
-const GLASS_GROUND =
-  "relative isolate flex min-w-0 rounded-[var(--sf-glass-radius,var(--sf-radius-card))] [background:var(--sf-glass-ground,linear-gradient(to_bottom_right,var(--sf-surface),var(--sf-accent-soft)))]"
-const GLASS_PANE =
-  "[--sf-fg-muted:color-mix(in_oklab,var(--sf-fg)_72%,transparent)] rounded-[inherit] bg-[var(--sf-glass-bg,transparent)] [box-shadow:var(--sf-glass-shadow,none)] [backdrop-filter:var(--sf-glass-backdrop,none)]"
-
 export interface Insight {
   id: string
   start: string
@@ -269,7 +231,7 @@ export interface Insight {
   to: { figure: string; when: string }
 }
 
-/** The green glass card: one finding at a time, with its curve and the figures before and after. */
+/** The lime card: one finding at a time, with its curve and the figures before and after. */
 export function InsightCard({
   insights,
   name,
@@ -289,67 +251,48 @@ export function InsightCard({
   const low = insight.values[0] ?? 0
   const high = insight.values.at(-1) ?? 1
   return (
-    <div className={GLASS_GROUND}>
-      <section
-        aria-label="Insight"
-        className={`flex min-w-0 flex-1 flex-col px-5 pt-4 pb-6 ${GLASS_PANE}`}
-      >
-        <CardHead title="Insight">
-          <IconButton label="Previous insight" size="sm" shape="pill" onClick={() => move(-1)}>
+    <NotchCard
+      as="section"
+      label="Insight"
+      tone="accent"
+      header={<CardHead title="Insight" />}
+      actions={
+        <>
+          <IconButton label="Previous insight" size="lg" variant="outline" onClick={() => move(-1)}>
             <ChevronLeft aria-hidden />
           </IconButton>
-          <IconButton label="Next insight" size="sm" shape="pill" onClick={() => move(1)}>
+          <IconButton label="Next insight" size="lg" variant="outline" onClick={() => move(1)}>
             <ChevronRight aria-hidden />
           </IconButton>
-        </CardHead>
-        <p aria-live="polite" className="mx-auto mt-7 max-w-64 text-center text-[17px] leading-tight">
-          {insight.start} <strong className="font-semibold">{insight.strong}</strong>
-        </p>
-        <BarLineChart
-          key={insight.id}
-          className="mt-6 px-5"
-          label={`${insight.start} ${insight.strong}: ${name.toLowerCase()} from ${insight.from.figure} to ${insight.to.figure}`}
-          bars={{ name, data: insight.values, tone: 3 }}
-          line={{ name: "Trend", data: insight.values }}
-          labels={insight.values.map((_, i) => `Day ${i + 1}`)}
-          scale={[low - (high - low) * 0.58, high]}
-          formatValue={formatValue}
-          axis={false}
-          height={136}
-        />
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-          <div className="text-center">
-            <p className="font-display text-[27px] leading-tight font-medium">{insight.from.figure}</p>
-            <p className="text-fg-muted text-xs">{insight.from.when}</p>
-          </div>
-          {action}
-          <div className="text-center">
-            <p className="font-display text-[27px] leading-tight font-medium">{insight.to.figure}</p>
-            <p className="text-fg-muted text-xs">{insight.to.when}</p>
-          </div>
+        </>
+      }
+    >
+      <p aria-live="polite" className="mx-auto mt-3 max-w-64 text-center text-lg leading-tight">
+        {insight.start} <strong className="font-semibold">{insight.strong}</strong>
+      </p>
+      <BarLineChart
+        key={insight.id}
+        className="mt-6 px-5"
+        label={`${insight.start} ${insight.strong}: ${name.toLowerCase()} from ${insight.from.figure} to ${insight.to.figure}`}
+        bars={{ name, data: insight.values, tone: 3 }}
+        line={{ name: "Trend", data: insight.values }}
+        labels={insight.values.map((_, i) => `Day ${i + 1}`)}
+        scale={[low - (high - low) * 0.58, high]}
+        formatValue={formatValue}
+        axis={false}
+        height={136}
+      />
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
+        <div className="text-center">
+          <p className="font-display text-[32px] leading-tight">{insight.from.figure}</p>
+          <p className="text-fg-muted text-xs">{insight.from.when}</p>
         </div>
-      </section>
-    </div>
-  )
-}
-
-/** Where the page stands: the workspace, then the page. */
-export function Trail({ page }: { page: string }) {
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol className="text-fg-subtle flex items-center gap-2.5 text-xs">
-        <li>
-          <Link href="/projects" className="hover:text-fg focus-visible:ring-ring rounded-control flex items-center gap-1.5 outline-none focus-visible:ring-2">
-            <Folder aria-hidden className="size-3.5 fill-current" />
-            Workspaces
-          </Link>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li className="flex items-center gap-1.5">
-          <LayoutGrid aria-hidden className="size-3.5 fill-current" />
-          {page}
-        </li>
-      </ol>
-    </nav>
+        {action}
+        <div className="text-center">
+          <p className="font-display text-[32px] leading-tight">{insight.to.figure}</p>
+          <p className="text-fg-muted text-xs">{insight.to.when}</p>
+        </div>
+      </div>
+    </NotchCard>
   )
 }

@@ -2,11 +2,13 @@
 import {
   Badge,
   DataTable,
-  PageHeader,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
 
 import { STAGES, TICKETS, type Ticket } from "@/data/example-data"
+import { FIGURES } from "@/data/figures"
+
+import { PageTop } from "./page-top"
 
 const COLUMNS: ColumnDef<Ticket>[] = [
   { accessorKey: "id", header: "Number" },
@@ -27,7 +29,7 @@ const COLUMNS: ColumnDef<Ticket>[] = [
 export function TicketsListPage() {
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="All tickets" description="Sort, filter and choose rows." />
+      <PageTop title="All tickets" description="Sort, filter and choose rows." figures={FIGURES.tickets} />
       <DataTable<Ticket>
         columns={COLUMNS}
         data={TICKETS}

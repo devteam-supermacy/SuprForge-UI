@@ -1,11 +1,7 @@
 "use client"
-import {
-  Button,
-  IconButton,
-  PageHeader,
-} from "@solonomous/solonomous-supr-ui"
+import { IconButton } from "@solonomous/solonomous-supr-ui"
 import { BarChart } from "@solonomous/solonomous-supr-ui/components/charts"
-import { Info } from "lucide-react"
+import { Info, Share2 } from "lucide-react"
 
 import { BarLineChart } from "@/components/bar-line-chart"
 import { RangeChart } from "@/components/range-chart"
@@ -22,8 +18,10 @@ import {
   thousands,
   type Period,
 } from "@/data/accounting"
+import { FIGURES } from "@/data/figures"
 
-import { example, InsightCard, Key, Legend, Note, PageActions, PeriodCard, Team, Trail, useNote } from "./dash-cards"
+import { example, InsightCard, Key, Legend, Note, PeriodCard, useNote } from "./dash-cards"
+import { MainButton, PageTop } from "./page-top"
 
 function IncomeChart({ period }: { period: Period }) {
   const note = useNote()
@@ -98,20 +96,15 @@ const EXPENSE_TONES = [5, 2, 1, 3] as const
 export function AccountingPage() {
   return (
     <div className="flex flex-col">
-      <Trail page="Sales" />
-      <div className="mt-2">
-        <PageHeader
-          title="Accounting"
-          actions={
-            <PageActions>
-              <Button size="lg" className="gap-4 ps-1.5 pe-6" onClick={example}>
-                <Team />
-                Share
-              </Button>
-            </PageActions>
-          }
-        />
-      </div>
+      <PageTop
+        title="Accounting"
+        action={
+          <MainButton icon={Share2} onClick={example}>
+            Share
+          </MainButton>
+        }
+        figures={FIGURES.accounting}
+      />
       <div className="mt-9 grid gap-1.5 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
         <PeriodCard
           wide
@@ -123,7 +116,7 @@ export function AccountingPage() {
               <Key mark="bg-(--sf-chart-2)">Income</Key>
               <Key mark="bg-(--sf-chart-3)">New Profit</Key>
               <Key mark="bg-(--sf-chart-5)">COGS</Key>
-              <Key mark="bg-bg">Expenses</Key>
+              <Key mark="bg-(--sf-chart-6)">Expenses</Key>
             </Legend>
           }
         >
@@ -138,7 +131,7 @@ export function AccountingPage() {
             to: { figure: `$${thousands(to)}`, when: `After ${when}` },
           }))}
           action={
-            <IconButton label="About this insight" variant="ghost" size="lg" shape="pill" onClick={example}>
+            <IconButton label="About this insight" variant="ghost" size="lg" onClick={example}>
               <Info aria-hidden />
             </IconButton>
           }

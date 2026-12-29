@@ -2,13 +2,14 @@
 
 The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 PM IST. Fill this in when it is ready, with date and time, such as 28 Dec 2026, 1:20 PM IST.
 
-- Skin name and file (`theme-engine/definitions/….ts`): Lime glass, `theme-engine/definitions/lime-glass.ts` (it takes the place of `my-skin.ts`)
-- Finished on: 28 Dec 2026, 4:15 PM IST
+- Skin name and file (`theme-engine/definitions/….ts`): **Lime workspace**, `theme-engine/definitions/lime-workspace.ts`, the default.
+  The skin before it, Lime glass (`lime-glass.ts`), is unchanged and still in the switch.
+- Finished on: 29 Dec 2026
 - [x] `pnpm check` passes
 - [x] `pnpm build` passes
 - [ ] Looked at every page and at Components and Compositions, in light, in dark, and at phone width.
-  Every page of the menu: yes, the first screen of each. Of the single part pages (`/components/…`) only Button; the
-  long Components and Compositions lists were not scrolled to the end.
+  Every page of the menu: yes. On a phone in light: all of them but the ticket list; in dark: Home, Accounting, Sites, Users and the ticket list.
+  Components and Compositions: the first half of each list, on a wide screen. Of the single part pages only Button.
 - [ ] Every point of "The theme is finished when" in AGENTS.md holds
 - [ ] The design's rules stand at the top of the theme file
 
@@ -23,6 +24,11 @@ Name, where it comes from, licence:
 
 Part, state, what it should look like:
 
+- Lime workspace: `Checkbox`, ticked: no token for a shadow or for the corner (fixed at 4 px). Wanted: a larger soft square with the shadow
+  of the main button. `Switch` has no shadow token either.
+- Lime workspace: `sf-page-ground`, optional, read by the frame `WorkspaceShell`: a gradient as the ground of the page. `sf-bg` can
+  only be one colour.
+- Lime workspace: `PageHeader` has no token for capitals. The titles are set in capitals in `src/modules/page-top.tsx`.
 - Side menu, `selected="cta"`: the selected entry should be black in light while the call-to-action is lime. Both read
   `--sf-cta-*`, so the entry is lime. A highlight role of its own would be clearer.
 - `Button` and `IconButton`, `variant="outline"`: no token for a blur behind the fill. Wanted: `blur(10.5px)`, as the glass of the
@@ -43,15 +49,33 @@ Part, state, what it should look like:
 
 Name, what it does, optional tokens it reads:
 
+- `NotchCard` (`notch-card.tsx`): a card with a cut in its corner, where its round buttons lie. Optional tokens: `--sf-notch-raised`, `--sf-notch-accent`,
+  `--sf-notch-on-accent`; it also reads `--sf-inverse` and `--sf-on-inverse`.
+- `ScheduleBar` (`schedule-bar.tsx`): the day in one dark bar, with a mark at the time now. Reads `--sf-inverse`, `--sf-on-inverse`,
+  `--sf-cta-bg`, `--sf-cta-fg`, and the optional `--sf-schedule-now-bg`, `--sf-schedule-now-fg`.
+- `LevelDots` (`level-dots.tsx`): five dots from low to high. Optional tokens: `--sf-level-1` to `--sf-level-5`.
 - `ChartPlot` (`chart-plot.tsx`): the frame of a small chart: axis, names, read-out by pointer and keyboard, a note.
 - `BarLineChart` (`bar-line-chart.tsx`): many thin bars with a line over them and a stretch that stands out.
 - `RangeChart` (`range-chart.tsx`): the room between two values, as a hatched band or as stems.
 - `AskBar` (`ask-bar.tsx`): a dark glass prompt, dark in both modes. Optional tokens: `--sf-ask-tray`, `--sf-ask-chip`,
   `--sf-ask-backdrop`; it also reads `--sf-inverse` and `--sf-on-inverse`.
 - `GlassBar` (`glass-bar.tsx`): a pane of glass around a row of `pill` tabs, because `Tabs` has no token for the blur, shadow,
-  edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`.
+  edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-tab-radius`, `-border`, `-shadow`, `-backdrop`;
+  for `variant="raised"` (a bar on the page): `-raised-bg`, `-raised-shadow`, `-raised-tab-h`.
 
 ## Changes to pages
+
+29 Dec 2026, for Lime workspace. Where this differs from the list below it, this holds:
+
+- `src/shell/workspace-shell.tsx`: the new frame: `ScheduleBar` on top, a rail of round buttons at the side. The layout uses it;
+  `top-bar-shell.tsx` is unchanged and no longer used. To go back, name it in the layout again.
+- `src/modules/page-top.tsx`: the head of every page (title, main button, figures) and of a section (title, count, chips). It takes
+  the place of the breadcrumb and of the three round example buttons.
+- `src/modules/work-cards.tsx`: a project and a ticket as a `NotchCard`. Home shows both in rows above its charts; Projects uses
+  the project card in its grid, and chips in place of the status list.
+- `src/modules/dash-cards.tsx`: the chart cards are `NotchCard`s, Insight is the lime one, Latest activity the dark one.
+- `src/modules/tickets-board-page.tsx`: a card names its owner.
+- `src/data/figures.ts`, `src/data/schedule.ts`: example data. The changes beside the figures and the appointments are invented.
 
 File, what, why:
 
@@ -67,8 +91,8 @@ File, what, why:
 - `src/app/(dashboard)/accounting/page.tsx`, `src/modules/accounting-page.tsx`: new demo page, Accounting.
 - `src/modules/home-page.tsx`: the Home page in the layout of the Accounting page: a large ticket chart, the green Insight card
   and three cards. What it told before is still there, except the small trends beside the four key figures.
-- `src/modules/deployments-page.tsx`: the Sites page in the same layout, with its table in a card: production and staging
-  are tabs, and each row has an action. `src/data/sites.ts`: its example data, all invented.
+- `src/modules/deployments-page.tsx`: the Sites page in the same layout. Its table is now a list of wide cards (`NotchCard`)
+  under a search and a choice of the place; the version that waits to go live is the lime one. Sorting by column is gone. `src/data/sites.ts`: its example data, all invented.
 - `src/modules/dash-cards.tsx`: the cards these pages share. `src/data/home.ts`: the example data of Home, all invented.
 - `src/gallery/gallery-index.tsx`: one column on a phone no longer grows wider than the screen (`grid-cols-1`).
 - `src/data/accounting.ts`: its example data, all invented.
@@ -79,6 +103,8 @@ File, what, why:
 
 What was looked for in the kit and in open source, and what was written by hand:
 
+- For `NotchCard`, `ScheduleBar` and `LevelDots` only the kit was searched, not open source. `Card` has no cut, `EventCalendar` and
+  `Timeline` are whole views and not one bar, `Rating` is a control and `Progress` a line.
 - Kit: `PageHeader`, `Card`, `Tabs`, `Badge`, `Avatar`, `Button`, `IconButton`, `Input`, `DropdownMenu` and `BarChart` are
   used as they are. `KpiCard`, `HeroCard` and `PromoCard` were looked at: none holds tabs with a chart.
 - `PromptComposer` was tried first; it cannot be dark on a light page, so `AskBar` was written.

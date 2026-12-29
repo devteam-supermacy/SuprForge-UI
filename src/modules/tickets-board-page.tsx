@@ -1,11 +1,11 @@
 "use client"
 import {
+  Avatar,
   Badge,
   Board,
   Button,
   Dialog,
   Input,
-  PageHeader,
   Textarea,
   toast,
   type BoardMove,
@@ -13,6 +13,9 @@ import {
 import { useState } from "react"
 
 import { STAGES, TICKETS, type Ticket, type TicketStage } from "@/data/example-data"
+import { FIGURES } from "@/data/figures"
+
+import { MainButton, PageTop } from "./page-top"
 
 const TONE = { High: "danger", Medium: "warning", Low: "neutral" } as const
 
@@ -41,10 +44,11 @@ export function TicketsBoardPage({ openNew }: { openNew: boolean }) {
   }
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
+      <PageTop
         title="Tickets"
         description="Drag a card to another column."
-        actions={<Button onClick={() => setOpen(true)}>New ticket</Button>}
+        action={<MainButton onClick={() => setOpen(true)}>New ticket</MainButton>}
+        figures={FIGURES.tickets}
       />
       <Board
         aria-label="Tickets"
@@ -60,6 +64,10 @@ export function TicketsBoardPage({ openNew }: { openNew: boolean }) {
             <span className="text-fg-muted flex items-center gap-2 text-xs">
               {t.id}
               <Badge tone={TONE[t.priority]}>{t.priority}</Badge>
+            </span>
+            <span className="text-fg-muted flex items-center gap-2 pt-1 text-xs">
+              <Avatar name={t.owner} size="sm" tone="neutral" decorative />
+              {t.owner}
             </span>
           </div>
         )}

@@ -1,14 +1,15 @@
 "use client"
 import {
   Avatar,
-  Button,
   DataTable,
-  PageHeader,
   StatusBadge,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
 
 import { PEOPLE } from "@/data/example-data"
+import { FIGURES } from "@/data/figures"
+
+import { MainButton, PageTop } from "./page-top"
 
 type Person = (typeof PEOPLE)[number]
 
@@ -35,10 +36,11 @@ const COLUMNS: ColumnDef<Person>[] = [
 export function PeoplePage() {
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
+      <PageTop
         title="Users"
         description="Who works here, and what they may do."
-        actions={<Button>New user</Button>}
+        action={<MainButton>New user</MainButton>}
+        figures={FIGURES.people}
       />
       <DataTable<Person>
         columns={COLUMNS}

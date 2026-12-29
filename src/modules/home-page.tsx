@@ -2,9 +2,8 @@
 import {
   ActivityFeed,
   Badge,
-  Button,
   IconButton,
-  PageHeader,
+  ScrollRow,
 } from "@solonomous/solonomous-supr-ui"
 import { BarChart } from "@solonomous/solonomous-supr-ui/components/charts"
 import {
@@ -18,11 +17,13 @@ import {
   List,
 } from "lucide-react"
 import Link from "next/link"
+import { useState, type ReactNode } from "react"
 
 import { BarLineChart } from "@/components/bar-line-chart"
 import { RangeChart } from "@/components/range-chart"
 import type { Period } from "@/data/accounting"
-import { NOW } from "@/data/example-data"
+import { NOW, PROJECTS, TICKETS, type TicketStage } from "@/data/example-data"
+import { FIGURES } from "@/data/figures"
 import {
   ACTIVITY_BY_DAY,
   BEHIND_PLAN,
@@ -45,14 +46,13 @@ import {
   Key,
   Legend,
   Note,
-  PageActions,
   PeriodCard,
   TabCard,
-  Team,
-  Trail,
   useNote,
   type CardTab,
 } from "./dash-cards"
+import { MainButton, PageTop, SectionTop } from "./page-top"
+import { ProjectCard, STATUS_CHIPS, TicketCard } from "./work-cards"
 
 const percent = (v: number) => `${Math.round(v)}%`
 
@@ -115,24 +115,70 @@ const ACTIVITY_TABS: CardTab<ActivityTab>[] = [
 const PROJECT_TONES = [5, 2, 1, 3] as const
 const PROJECT_NAMES = OPEN_PROJECTS.map((p) => p.name)
 
+const PRIORITY_CHIPS = [
+  { value: "All", label: "All" },
+  { value: "High", label: "High" },
+  { value: "Medium", label: "Medium" },
+  { value: "Low", label: "Low" },
+]
+
+/** Cards side by side; the row runs on past the edge of the page and scrolls. */
+const CardRow = ({ label, children }: { label: string; children: ReactNode[] }) => (
+  <ScrollRow aria-label={label} controls={false} className="mt-5" rowClassName="items-stretch gap-1.5">
+    {children.map((card, i) => (
+      <div key={i} className="w-[310px] shrink-0 max-sm:w-[280px]">
+        {card}
+      </div>
+    ))}
+  </ScrollRow>
+)
+
 export function HomePage() {
+  const [status, setStatus] = useState("all")
+  const [priority, setPriority] = useState("All")
+  const [tickets, setTickets] = useState(TICKETS)
+  const projects = PROJECTS.filter((p) => status === "all" || p.status === status)
+  const shown = tickets.filter((t) => priority === "All" || t.priority === priority)
+  const move = (id: string, stage: TicketStage) =>
+    setTickets((all) => all.map((t) => (t.id === id ? { ...t, stage } : t)))
   return (
     <div className="flex flex-col">
-      <Trail page="Overview" />
-      <div className="mt-2">
-        <PageHeader
-          title="Welcome back, Ananya"
-          status={<Badge variant="dashed">Example data</Badge>}
-          actions={
-            <PageActions>
-              <Button size="lg" className="gap-4 ps-1.5 pe-6" render={<Link href="/tickets?new=1" />}>
-                <Team />
-                New ticket
-              </Button>
-            </PageActions>
-          }
+      <PageTop
+        title="Workspace"
+        action={
+          <>
+            <MainButton render={<Link href="/tickets?new=1" />}>New ticket</MainButton>
+            <Badge variant="dashed">Example data</Badge>
+          </>
+        }
+        figures={FIGURES.home}
+      />
+      <section aria-label="Projects" className="mt-10">
+        <SectionTop
+          title="Projects"
+          count={projects.length}
+          unit="projects"
+          chips={{ label: "Status", value: status, onChange: setStatus, items: STATUS_CHIPS }}
         />
-      </div>
+        <CardRow label="Projects">
+          {projects.map((p) => (
+            <ProjectCard key={p.id} project={p} />
+          ))}
+        </CardRow>
+      </section>
+      <section aria-label="Your tickets" className="mt-9">
+        <SectionTop
+          title="Your tickets"
+          count={shown.length}
+          unit="tickets"
+          chips={{ label: "Priority", value: priority, onChange: setPriority, items: PRIORITY_CHIPS }}
+        />
+        <CardRow label="Your tickets">
+          {shown.map((t, i) => (
+            <TicketCard key={t.id} ticket={t} next={i === 0} onStage={(stage) => move(t.id, stage)} />
+          ))}
+        </CardRow>
+      </section>
       <div className="mt-9 grid gap-1.5 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
         <PeriodCard
           wide
@@ -166,7 +212,7 @@ export function HomePage() {
           formatValue={percent}
           insights={HOME_INSIGHTS}
           action={
-            <IconButton label="Open deployments" variant="ghost" size="lg" shape="pill" render={<Link href="/deployments" />}>
+            <IconButton label="Open deployments" variant="ghost" size="lg" render={<Link href="/deployments" />}>
               <ArrowRight aria-hidden />
             </IconButton>
           }
@@ -215,6 +261,7 @@ export function HomePage() {
         </TabCard>
         <TabCard
           title="Latest activity"
+          tone="inverse"
           choice="day"
           tabs={ACTIVITY_TABS}
           start="All"

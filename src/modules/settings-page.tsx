@@ -3,7 +3,6 @@ import {
   Button,
   Checkbox,
   Input,
-  PageHeader,
   Panel,
   RadioGroup,
   Slider,
@@ -12,10 +11,12 @@ import {
   toast,
 } from "@solonomous/solonomous-supr-ui"
 
+import { PageTop } from "./page-top"
+
 export function SettingsPage() {
   return (
     <div className="flex max-w-3xl flex-col gap-6">
-      <PageHeader title="Settings" description="Every kind of field on one page." />
+      <PageTop title="Settings" description="Every kind of field on one page." />
       <Panel title="Profile">
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Name" defaultValue="Ananya Rao" />

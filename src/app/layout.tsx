@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "The SuprForge dashboard with example data, for making skins.",
 }
 
-// the font of the skin "Lime glass" (theme-engine/definitions/lime-glass.ts)
+// the font of the skins "Lime workspace" and "Lime glass" (theme-engine/definitions)
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist" })
 
 // runs before the first paint, so the page never flashes in another skin
