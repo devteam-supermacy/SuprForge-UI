@@ -31,7 +31,8 @@ export interface ScheduleBarProps {
 /** The buttons in the bar are of the same make as the bar: here the kit's outlined button reads the bar's tokens. */
 const BUTTONS =
   "[--sf-outline-bg:var(--sf-schedule-button-bg,var(--sf-surface))] " +
-  "[--sf-outline-shadow:var(--sf-schedule-button-shadow,none)] [--sf-glass-button-shadow:var(--sf-schedule-button-shadow,none)] [--sf-glass-button-orb-shadow:none] [--sf-border:var(--sf-schedule-line,var(--sf-border-subtle))]"
+  "[--sf-outline-shadow:var(--sf-schedule-button-shadow,none)] [--sf-glass-button-shadow:var(--sf-schedule-button-shadow,none)] [--sf-glass-button-orb-shadow:none] [--sf-glass-button-bg:var(--sf-schedule-button-bg,var(--sf-surface))] " +
+  "[--sf-glass-button-orb:var(--sf-schedule-button-orb,transparent)] [--sf-glass-button-rim:var(--sf-schedule-rim,transparent)] [--sf-weight-control:400] [--sf-border:var(--sf-schedule-line,var(--sf-border-subtle))]"
 
 /** The rim may be a gradient, which a border cannot be: a filled layer, of which the mask leaves only the edge. */
 const RIM =
@@ -127,7 +128,7 @@ export function ScheduleBar({ title, day, events, from, to, now, onEventClick, a
                     ))}
                   </span>
                   <span className="font-medium">{event.time}</span>
-                  <span className="text-[10px] opacity-75">{event.note}</span>
+                  <span className="text-[10px] opacity-65">{event.note}</span>
                 </Button>
               </li>
             ))}

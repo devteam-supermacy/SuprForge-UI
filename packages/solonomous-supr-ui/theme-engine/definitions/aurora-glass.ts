@@ -359,30 +359,26 @@ const look: Record<string, Value> = {
   "sf-page-ground":
     "radial-gradient(50% 45% at 12% 0%, rgba(255, 255, 255, 0.75), transparent), radial-gradient(40% 40% at 100% 20%, rgba(255, 255, 255, 0.6), transparent), radial-gradient(45% 40% at 60% 100%, rgba(221, 242, 10, 0.1), transparent)",
   // the part of the day that is over, in the schedule
-  "sf-schedule-past":
-    "linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 42%, transparent 65%, rgba(255, 255, 255, 0.22)), linear-gradient(90deg, #E4F55A, #EAF88A 22%, #E3F550 55%, #DDF20A)",
-  // the bar it lies in: clear glass, thick and lit at its edges as the button that makes something new; its track is a paler pane in it.
-  // A breath of smoke keeps it apart from the pale page; light falls across it aslant, and the neon of the track shines into it. Nothing in the top bar casts a shadow
-  "sf-schedule-bg":
-    "linear-gradient(112deg, transparent 3%, rgba(255, 255, 255, 0.6) 6%, rgba(255, 255, 255, 0.15) 11%, transparent 11.5%, transparent 14%, rgba(255, 255, 255, 0.42) 15%, transparent 19%), radial-gradient(16% 130% at 31% 100%, rgba(221, 242, 10, 0.34), transparent), radial-gradient(12% 120% at 97% 0%, rgba(255, 255, 255, 0.6), transparent), linear-gradient(180deg, rgba(96, 104, 112, 0.17), rgba(96, 104, 112, 0.06))",
-  "sf-schedule-rim": "var(--sf-glass-button-rim)",
-  "sf-schedule-shadow":
-    "inset 0 2px 2px -1px rgba(255, 255, 255, 0.95), inset 0 -5px 6px -4px rgba(255, 255, 255, 0.95), inset 0 0 0 2px rgba(255, 255, 255, 0.28)",
-  "sf-schedule-button-shadow": "inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -4px 6px -3px rgba(255, 255, 255, 0.8)",
-  "sf-schedule-track-shadow":
-    "inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -5px 6px -4px rgba(255, 255, 255, 0.4), inset 0 -1px 1px rgba(0, 0, 0, 0.1)",
-  "sf-schedule-pill-shadow": "inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -1px 1px rgba(255, 255, 255, 0.35)",
+  "sf-schedule-past": "linear-gradient(90deg, #E3F668, #ECFA98 24%, #E6F872 48%, #E4F75C 66%, rgba(228, 247, 92, 0) 94%)",
+  // the bar it lies in: flat and soft, without a rim, a shine or a shadow; its track is white. The day that is over is a pale
+  // neon that fades out behind the running meeting, so that only that one is strong
+  "sf-schedule-bg": "rgba(255, 255, 255, 0.3)",
+  "sf-schedule-rim": "transparent",
+  "sf-schedule-shadow": "none",
+  "sf-schedule-button-shadow": "none",
+  "sf-schedule-track-shadow": "none",
+  "sf-schedule-pill-shadow": "none",
   "sf-schedule-line": "transparent",
-  "sf-schedule-button-bg": "rgba(255, 255, 255, 0.5)",
+  "sf-schedule-button-bg": "rgba(255, 255, 255, 0.55)",
+  "sf-schedule-button-orb": "rgba(255, 255, 255, 0.5)",
   // the round panes at the end of the top bar; plain colours, as the kit's button takes no gradient here
-  "sf-top-pane-bg": "rgba(255, 255, 255, 0.32)",
+  "sf-top-pane-bg": "rgba(255, 255, 255, 0.45)",
   "sf-top-pane-hover": "rgba(255, 255, 255, 0.7)",
-  "sf-top-pane-shadow":
-    "inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 7px 8px -6px rgba(255, 255, 255, 0.9), inset 0 -7px 8px -6px rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.5)",
-  "sf-schedule-track": "rgba(255, 255, 255, 0.42)",
-  "sf-schedule-next": "rgba(255, 255, 255, 0.88)",
-  "sf-schedule-live": "#CDE200", // the meeting that is running: a deeper neon
-  "sf-schedule-over": "linear-gradient(90deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4))", // a meeting that is over: milk glass
+  "sf-top-pane-shadow": "none",
+  "sf-schedule-track": "#FFFFFF",
+  "sf-schedule-next": "#FFFFFF",
+  "sf-schedule-live": "#DAF005", // the meeting that is running: a deeper neon
+  "sf-schedule-over": "linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0.22))", // a meeting that is over: milk glass
   "sf-schedule-over-backdrop": "blur(3px)",
   // the cards that glow: round lights behind glass, as light as glass in the sun. White words on them are a look, not
   // a contrast that passes. The glass is the colour of the card, never white: its edge, its
@@ -549,20 +545,15 @@ export default defineSkin({
       "sf-search-bg": "rgba(255, 255, 255, 0.07)",
       "sf-search-hover": "rgba(255, 255, 255, 0.12)",
       "sf-search-shadow": "0 4px 20px rgba(0, 0, 0, 0.25)",
-      "sf-schedule-bg":
-        "linear-gradient(112deg, transparent 3%, rgba(255, 255, 255, 0.12) 6%, rgba(255, 255, 255, 0.03) 11%, transparent 11.5%, transparent 14%, rgba(255, 255, 255, 0.08) 15%, transparent 19%), radial-gradient(16% 130% at 31% 100%, rgba(221, 242, 10, 0.16), transparent), radial-gradient(12% 120% at 97% 0%, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03))",
-      "sf-schedule-track-shadow": "inset 0 1px 2px rgba(255, 255, 255, 0.25), inset 0 -5px 8px -4px rgba(255, 255, 255, 0.2)",
-      "sf-schedule-pill-shadow": "inset 0 1px 1px rgba(255, 255, 255, 0.3)",
-      "sf-schedule-shadow":
-        "inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 7px 9px -7px rgba(255, 255, 255, 0.2), inset 0 -8px 10px -7px rgba(255, 255, 255, 0.16)",
-      "sf-schedule-track": "rgba(255, 255, 255, 0.05)",
-      "sf-schedule-next": "#3E3E42",
+      "sf-schedule-past": "linear-gradient(90deg, #E3F668, #ECFA98 24%, #E6F872 60%, #E0F53C)",
+      "sf-schedule-live": "#CDE200",
+      "sf-schedule-bg": "rgba(255, 255, 255, 0.07)",
+      "sf-schedule-track": "#29292B",
+      "sf-schedule-next": "#29292B",
       "sf-schedule-button-bg": "rgba(255, 255, 255, 0.1)",
-      "sf-schedule-button-shadow": "inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -4px 6px -3px rgba(255, 255, 255, 0.12)",
-      "sf-top-pane-bg": "rgba(255, 255, 255, 0.06)",
+      "sf-schedule-button-orb": "rgba(255, 255, 255, 0.07)",
+      "sf-top-pane-bg": "rgba(255, 255, 255, 0.09)",
       "sf-top-pane-hover": "rgba(255, 255, 255, 0.16)",
-      "sf-top-pane-shadow":
-        "inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 7px 8px -6px rgba(255, 255, 255, 0.2), inset 0 -7px 8px -6px rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.1)",
       "sf-figure-fall-bg": "rgba(255, 255, 255, 0.09)",
       "sf-rail-pane-bg": "rgba(255, 255, 255, 0.025)",
       "sf-rail-pane-hover": "rgba(255, 255, 255, 0.1)",

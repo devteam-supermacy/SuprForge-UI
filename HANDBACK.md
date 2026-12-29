@@ -65,7 +65,7 @@ Name, what it does, optional tokens it reads:
   edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-border`, `-shadow`, `-backdrop`, `-pill-shadow`, `-font`, `-weight`, `-text`. `end` holds one round button after the row.
 
 - For Aurora glass: `AuroraCard`, `DotFigure`, `DotBars`, `Waveform`, `ScheduleBar`. The optional tokens of each are in its
-  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…` (blur, sheen, shadow, radius), `sf-aurora-…-edge`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-…` (past, bg, line, button-bg, track, next, live, over, over-backdrop, rim, shadow, button-shadow, track-shadow, pill-shadow), `sf-glass-border`.
+  `.unit.md`: `sf-aurora-…`, `sf-on-aurora`, `sf-glow-…` (blur, sheen, shadow, radius), `sf-aurora-…-edge`, `sf-font-figure`, `sf-figure-weight`, `sf-schedule-…` (past, bg, line, button-bg, button-orb, track, next, live, over, over-backdrop, rim, shadow, button-shadow, track-shadow, pill-shadow), `sf-glass-border`.
   The pages read `sf-mark-ring`, the ring of the dot in a state pill (`src/modules/workspace-parts.tsx`).
 
 - `GlassButton` (`glass-button.tsx`): a glass pill, its icon on a round light, for "New task", "New ticket", "New project" and "New user". The kit's
