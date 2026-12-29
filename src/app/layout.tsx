@@ -9,6 +9,7 @@ import { Archivo, Doto, Urbanist } from "next/font/google"
 
 import "./globals.css"
 
+import { MessageToaster } from "@/components/message-toast"
 import { QuestionToastProvider } from "@/components/question-toast"
 import { APPEARANCE } from "@/shell/appearance"
 import { DEFAULT_SKIN } from "@/shell/skins"
@@ -53,6 +54,8 @@ export default function RootLayout({
             <QuestionToastProvider>{children}</QuestionToastProvider>
           </ConfirmProvider>
         </TooltipProvider>
+        <MessageToaster />
+        {/* for the messages that parts of the kit raise themselves */}
         <Toaster />
       </body>
     </html>

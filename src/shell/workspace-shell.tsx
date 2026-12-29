@@ -5,7 +5,8 @@
  * takes its look from the skin. `top-bar-shell.tsx` and `dashboard-shell.tsx` are the frames before it: the layout in
  * `src/app/(dashboard)` decides which one is used.
  */
-import { Avatar, Button, DropdownMenu, IconButton, Tabs, setAppearance, toast } from "@solonomous/solonomous-supr-ui"
+import { toast } from "@/components/message-toast"
+import { Avatar, Button, DropdownMenu, IconButton, Tabs, setAppearance } from "@solonomous/solonomous-supr-ui"
 import {
   ArrowLeft,
   ArrowUpRight,

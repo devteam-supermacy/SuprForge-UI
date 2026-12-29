@@ -1,6 +1,6 @@
 "use client"
 import { Avatar, Badge, IconButton, type ColumnDef } from "@solonomous/solonomous-supr-ui"
-import { ArrowUpRight, ClipboardList, Mail, Pencil, Phone, Plus, Video } from "lucide-react"
+import { ArrowUpRight, ClipboardList, Mail, Pencil, Phone, Plus, Trash2, Video } from "lucide-react"
 import { useState } from "react"
 
 import { AuroraCard } from "@/components/aurora-card"
@@ -8,16 +8,18 @@ import { DotBars } from "@/components/dot-bars"
 import { DotFigure } from "@/components/dot-figure"
 import { GlassButton } from "@/components/glass-button"
 import { KeyedDataTable } from "@/components/keyed-data-table"
+import { toast } from "@/components/message-toast"
+import { useQuestionToast } from "@/components/question-toast"
 import { PEOPLE, PROJECTS, STAGES, TICKETS } from "@/data/example-data"
 import { daysOf, STAGE_MARKS, stateOf, STATES, sum } from "@/data/pages"
 
+import { NewUserSheet, type NewUser } from "./new-user-sheet"
 import { example, PageHead, Mark, PAGE_GRID, SectionHead, Silhouette, StatePill, usePanel } from "./workspace-parts"
 
 type User = (typeof PEOPLE)[number]
-const count = (status: string) => PEOPLE.filter((p) => p.status === status).length
 
 /** The columns; the user whose details stand on the right has the filled arrow. */
-const columnsFor = (openId: string, onOpen: (user: User) => void): ColumnDef<User>[] => [
+const columnsFor = (openId: string | undefined, onOpen: (user: User) => void, onDelete: (user: User) => void): ColumnDef<User>[] => [
   {
     id: "user",
     header: "User",
@@ -73,8 +75,8 @@ const columnsFor = (openId: string, onOpen: (user: User) => void): ColumnDef<Use
     cell: ({ row: { original: u } }) => (
       <span className="flex justify-end gap-1.5">
         <span className="max-md:hidden">
-          <IconButton label={`Write to ${u.name}`} size="sm" shape="pill" variant="outline" onClick={example}>
-            <Mail aria-hidden className="size-3.5" />
+          <IconButton label={`Delete ${u.name}`} title="Delete" size="sm" shape="pill" variant="outline" onClick={() => onDelete(u)}>
+            <Trash2 aria-hidden className="size-3.5" />
           </IconButton>
         </span>
         <IconButton label={`Show ${u.name}`} size="sm" shape="pill" variant={u.id === openId ? "cta" : "outline"} aria-pressed={u.id === openId} onClick={() => onOpen(u)}>
@@ -147,12 +149,38 @@ function UserPanel({ user }: { user: User }) {
 
 export function PeoplePage() {
   const [status, setStatus] = useState("all")
-  const [openId, setOpenId] = useState(PEOPLE[0]!.id)
+  const [chosenId, setOpenId] = useState(PEOPLE[0]!.id)
+  const [added, setAdded] = useState<User[]>([])
+  const [adding, setAdding] = useState(false)
+  const [deleted, setDeleted] = useState<string[]>([])
+  const ask = useQuestionToast()
   const [panel, showPanel] = usePanel()
-  const shown = PEOPLE.filter((p) => status === "all" || p.status === status)
+  const users = [...added, ...PEOPLE].filter((p) => !deleted.includes(p.id))
+  // when the user on the right is deleted, the first one stands there
+  const openUser = users.find((p) => p.id === chosenId) ?? users[0]
+  const count = (state: string) => users.filter((p) => p.status === state).length
+  const shown = users.filter((p) => status === "all" || p.status === status)
   const open = (user: User) => {
     setOpenId(user.id)
     showPanel()
+  }
+  const add = (user: NewUser) => {
+    const id = `new-${added.length + 1}`
+    setAdded((all) => [{ ...user, id, status: "pending" }, ...all])
+    setStatus("all") // so that the new row is seen
+    setOpenId(id)
+    setAdding(false)
+    toast.success(`${user.name} is added`)
+  }
+  /** Asks first; the message afterwards can bring the user back. */
+  const remove = async (user: User) => {
+    const yes = await ask({ title: `Delete ${user.name}?`, icon: <Trash2 />, confirmLabel: "Delete" })
+    if (!yes) return
+    setDeleted((ids) => [...ids, user.id])
+    toast.success(`${user.name} is deleted`, {
+      duration: 8000,
+      action: { label: "Undo", onClick: () => setDeleted((ids) => ids.filter((id) => id !== user.id)) },
+    })
   }
   return (
     <div className={PAGE_GRID}>
@@ -165,7 +193,7 @@ export function PeoplePage() {
             { value: count("inactive"), label: "Inactive" },
           ]}
         >
-          <GlassButton icon={<Plus aria-hidden />} onClick={example}>
+          <GlassButton icon={<Plus aria-hidden />} aria-haspopup="dialog" onClick={() => setAdding(true)}>
             New user
           </GlassButton>
         </PageHead>
@@ -178,7 +206,7 @@ export function PeoplePage() {
             onValueChange={setStatus}
           />
           <KeyedDataTable<User>
-            columns={columnsFor(openId, open)}
+            columns={columnsFor(openUser?.id, open, remove)}
             data={shown}
             getRowId={(u) => u.id}
             caption="Users"
@@ -189,8 +217,9 @@ export function PeoplePage() {
         </section>
       </div>
       <div ref={panel} className="min-w-0 scroll-mt-4">
-        <UserPanel user={PEOPLE.find((p) => p.id === openId)!} />
+        {openUser ? <UserPanel user={openUser} /> : null}
       </div>
+      <NewUserSheet open={adding} onClose={() => setAdding(false)} taken={users.map((u) => u.email)} onAdd={add} />
     </div>
   )
 }

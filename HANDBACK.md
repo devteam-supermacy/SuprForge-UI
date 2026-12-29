@@ -84,12 +84,26 @@ Name, what it does, optional tokens it reads:
 - `SoftGlyph` (`soft-glyph.tsx`): paper plane, camera and telephone with light and shade, drawn by hand, for the large round
   panes. `lucide-react` has them only as lines; no other icon set was searched, as none may be added.
 
+- `GlassDrawer` (`glass-drawer.tsx`): the drawer of "New user", round on the side of the page. **Asked of the kit:** a token for the
+  corners of `Sheet` (for example `--sf-radius-sheet`, on the side of the page); with it this part can go. Optional tokens: `--sf-glass-drawer-…`.
+
+- `GlassQuestion` (`glass-question.tsx`): "Discard unsaved changes?" on clear glass inside the "New user" drawer. The kit's
+  `AlertDialog` shares its ground with every dialog and drawer (`--sf-dialog-bg`) and lies on a fixed black dim, on which so clear a
+  glass makes its quiet text unreadable. Optional tokens: `--sf-glass-question-…`.
+
+- `IconField` (`icon-field.tsx`), `IconPill` (`icon-pill.tsx`): a field of a form in the look of the search, used in "New user". The
+  kit's `Input` has no place for an icon. They read `--sf-search-…`.
+
 - `SearchField` (`search-field.tsx`): the search above lists, a glass pill with its icon on a round light, on Projects and, through
   `KeyedDataTable`, on Users and All tickets. The kit's `Input` has no place for an icon and no token for a blur or a rim that is a
   gradient; the search box of `DataTable` cannot be exchanged. Optional tokens: `--sf-search-…`. Looked for in the kit only.
 
-- `QuestionToast` (`question-toast.tsx`): a message in the corner that asks yes or no, used by "Put live" on Sites in place of
-  `useConfirm`. The kit's `Toaster` has one text button and a fixed cross, and says nothing when it is closed. Mounted in
+- `MessageToaster` and `toast` (`message-toast.tsx`), `PillToast` (`pill-toast.tsx`): every message of the pages, in the look and
+  movement of the question below. Called as the kit's `toast`, so only the import differs. The kit's `Toaster` has no token for
+  its place, its shape or its movement; it stays mounted for the messages that kit parts raise themselves, and for its own example.
+
+- `QuestionToast` (`question-toast.tsx`): a message at the bottom of the window, in the middle, that asks yes or no, used by "Put live" on Sites in place of
+  `useConfirm`, and by "Delete" on Users, whose message afterwards offers "Undo". The kit's `Toaster` has one text button and a fixed cross, and says nothing when it is closed. Mounted in
   `src/app/layout.tsx` (`QuestionToastProvider`). Optional tokens: `--sf-question-…`. Looked for in the kit only.
 
 - `FilterChips` (`filter-chips.tsx`): the filters above lists and cards, soft pills with solid icons. `ToggleGroup`,
@@ -105,6 +119,11 @@ File, what, why:
   New ticket is only on the Tickets page.
   The pages of a section (Board and List, Components and Compositions) are `Tabs`, `variant="pill"`, with an
   icon: one glass bar, the open page filled.
+- `src/modules/new-task-sheet.tsx`: "New task" on Home opens a form in the same drawer, and the task stands on Home; before, the
+  button went to the ticket form. `src/modules/form-sheet.tsx`: what the two forms share.
+- `src/modules/new-user-sheet.tsx`: "New user" on Users opens a form in a drawer (`GlassDrawer`, `useSuprForm`). Not `FormSheet`: its
+  narrow width is 60rem, too wide for three fields. The kit's own error list on top is left out: each
+  field says it itself. The user is kept in the page only, as the data is example data.
 - `src/shell/ask-dock.tsx`: not shown on `home1`; only `top-bar-shell.tsx` uses it. The ask bar, fixed at the bottom of the window on every page.
 - `src/app/(dashboard)/layout.tsx`: uses that frame. `src/shell/dashboard-shell.tsx` is unchanged and no longer used; to go
   back, name it in the layout again.

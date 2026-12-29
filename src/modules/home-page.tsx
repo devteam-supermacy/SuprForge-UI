@@ -25,15 +25,15 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react"
-import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
-import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
+import { AuroraCard } from "@/components/aurora-card"
 import { DotBars } from "@/components/dot-bars"
 import { DotFigure } from "@/components/dot-figure"
 import { GlassButton } from "@/components/glass-button"
 import { PersonSelect } from "@/components/person-select"
-import { SoftGlyph, type SoftGlyphName } from "@/components/soft-glyph"
+import { toast } from "@/components/message-toast"
+import { SoftGlyph } from "@/components/soft-glyph"
 import { Waveform } from "@/components/waveform"
 import {
   CALL,
@@ -48,6 +48,7 @@ import {
 } from "@/data/workspace"
 import { sum } from "@/data/pages"
 
+import { KIND_GLYPH, NewTaskSheet, STATE_TONE } from "./new-task-sheet"
 import { Disc, example, PageHead, Mark, PAGE_GRID, Person, SectionHead, Silhouette, StatePill, Step } from "./workspace-parts"
 
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`
@@ -76,9 +77,6 @@ function LeadCard({ lead }: { lead: Lead }) {
     </AuroraCard>
   )
 }
-
-const KIND_GLYPH: Record<Task["kind"], SoftGlyphName> = { video: "video", proposal: "plane", call: "phone" }
-const STATE_TONE: Partial<Record<TaskState, AuroraTone>> = { live: "sky", due: "amber" }
 
 function TaskCard({ task, state, onStateChange }: { task: Task; state: TaskState; onStateChange: (state: TaskState) => void }) {
   return (
@@ -244,10 +242,21 @@ function CallPanel() {
 export function HomePage() {
   const [heat, setHeat] = useState("all")
   const [filter, setFilter] = useState("all")
+  const [added, setAdded] = useState<Task[]>([])
+  const [adding, setAdding] = useState(false)
   const day = useRef<HTMLElement>(null)
   const [states, setStates] = useState<Record<string, TaskState>>(() => Object.fromEntries(TASKS.map((t) => [t.id, t.state])))
   const leads = LEADS.filter((l) => heat === "all" || l.heat === heat)
-  const tasks = TASKS.filter((t) => filter === "all" || states[t.id] === filter)
+  const tasks = [...added, ...TASKS].filter((t) => filter === "all" || states[t.id] === filter)
+  const add = (task: Omit<Task, "id">) => {
+    const id = `new-${added.length + 1}`
+    setAdded((all) => [{ ...task, id }, ...all])
+    setStates((all) => ({ ...all, [id]: task.state }))
+    setFilter("all") // so that the new card is seen
+    setAdding(false)
+    toast.success(`${task.title} is added`)
+    requestAnimationFrame(() => day.current?.scrollIntoView({ block: "nearest" }))
+  }
   return (
     <div className={PAGE_GRID}>
       <div className="flex min-w-0 flex-col gap-7">
@@ -255,7 +264,7 @@ export function HomePage() {
           title="Workspace"
           figures={FIGURES}
         >
-          <GlassButton icon={<Plus aria-hidden />} render={<Link href="/tickets?new=1" />}>
+          <GlassButton icon={<Plus aria-hidden />} aria-haspopup="dialog" onClick={() => setAdding(true)}>
             New task
           </GlassButton>
         </PageHead>
@@ -290,6 +299,7 @@ export function HomePage() {
         </section>
       </div>
       <CallPanel />
+      <NewTaskSheet open={adding} onClose={() => setAdding(false)} onAdd={add} />
     </div>
   )
 }

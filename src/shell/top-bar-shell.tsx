@@ -5,6 +5,7 @@
  * from the skin. `dashboard-shell.tsx`, SuprForge's own frame with the side menu, is kept beside it: the layout in
  * `src/app/(dashboard)` decides which of the two is used.
  */
+import { toast } from "@/components/message-toast"
 import {
   Avatar,
   Button,
@@ -12,7 +13,6 @@ import {
   IconButton,
   Tabs,
   setAppearance,
-  toast,
 } from "@solonomous/solonomous-supr-ui"
 import {
   Asterisk,

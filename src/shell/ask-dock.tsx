@@ -1,10 +1,11 @@
 "use client"
 
 /* The ask bar of the frame: it stays at the bottom of the window on every page. */
-import { Button, IconButton, toast } from "@solonomous/solonomous-supr-ui"
+import { Button, IconButton } from "@solonomous/solonomous-supr-ui"
 import { CircleQuestionMark, LayoutGrid, Plus, Star } from "lucide-react"
 import { useState } from "react"
 
+import { toast } from "@/components/message-toast"
 import { AskBar } from "@/components/ask-bar"
 import { QUESTIONS } from "@/data/accounting"
 

@@ -6,8 +6,7 @@ A glass pill to search in: a magnifying glass on a round light, then the words.
 
 - `label`, `value`, `onValueChange`, `placeholder`, `disabled`. Built on the kit's `Input`, `variant="bare"`, `type="search"`.
 - As high as the kit's large buttons and as wide as its place: set the width with `className`.
-- Optional tokens: `--sf-search-bg` (falls back to `--sf-field-fill`), `-hover` (the ground), `-shadow` (`--sf-field-shadow`),
-  `-backdrop` (none), `-rim` (`--sf-control-border`, may be a gradient), `-rim-width` (1px), `-orb` (`--sf-surface-2`), `-orb-shadow` (none).
+- Look and tokens: `icon-pill.unit.md`.
 
 ## Use it when / do not use it when
 

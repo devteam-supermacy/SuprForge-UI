@@ -38,5 +38,7 @@ const DAYS: Record<string, number[]> = {
   p4: [1, 2, 3, 2, 1, 0, 1, 3, 2, 3, 2, 2, 0, 3],
   p5: [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 }
-export const daysOf = (item: (typeof PEOPLE | typeof PROJECTS)[number]) => DAYS[item.id] ?? []
+/** Who or what is new has no days yet. */
+const NO_CHANGES = Array.from({ length: 14 }, () => 0)
+export const daysOf = (item: (typeof PEOPLE | typeof PROJECTS)[number]) => DAYS[item.id] ?? NO_CHANGES
 export const sum = (list: number[]) => list.reduce((a, b) => a + b, 0)

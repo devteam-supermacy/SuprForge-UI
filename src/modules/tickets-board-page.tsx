@@ -1,4 +1,5 @@
 "use client"
+import { toast } from "@/components/message-toast"
 import {
   Avatar,
   Board,
@@ -8,7 +9,6 @@ import {
   ScrollRow,
   Select,
   Textarea,
-  toast,
   type BoardMove,
 } from "@solonomous/solonomous-supr-ui"
 import { Bug, Plus } from "lucide-react"

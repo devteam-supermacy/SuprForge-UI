@@ -2,13 +2,13 @@
 import {
   Button,
   IconButton,
-  toast,
 } from "@solonomous/solonomous-supr-ui"
 import { ArrowUpRight, FlaskConical, Globe, Info, RotateCw, TriangleAlert, Upload, type LucideIcon } from "lucide-react"
 import { useState } from "react"
 
 import { AuroraCard, type AuroraTone } from "@/components/aurora-card"
 import { BarLineChart } from "@/components/bar-line-chart"
+import { toast } from "@/components/message-toast"
 import { useQuestionToast } from "@/components/question-toast"
 import { thousands, type Period } from "@/data/accounting"
 import { DEPLOYMENTS } from "@/data/example-data"

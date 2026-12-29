@@ -1,4 +1,5 @@
 "use client"
+import { toast } from "@/components/message-toast"
 import {
   Button,
   Checkbox,
@@ -9,7 +10,6 @@ import {
   Slider,
   Switch,
   Textarea,
-  toast,
 } from "@solonomous/solonomous-supr-ui"
 import { useState, type ReactNode } from "react"
 

@@ -4,12 +4,13 @@
  * The dashboard's frame, the same as SuprForge's: top bar, icon rail, section column, page area, and the drawers on a
  * tablet or phone. Its colours come from the skin (`--sf-*` and `--wa-*`), so a new design never changes this file.
  */
+import { toast } from "@/components/message-toast"
 import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react'
 import { Boxes, CircleHelp, FolderKanban, House, LayoutGrid, LogOut, Rocket, Settings, SquareKanban, Users } from 'lucide-react'
 import {
-  Avatar, Button, DropdownMenu, IconButton, NavItem, ThemeToggle, Tooltip, toast,
+  Avatar, Button, DropdownMenu, IconButton, NavItem, ThemeToggle, Tooltip,
 } from '@solonomous/solonomous-supr-ui'
 
 import { APPEARANCE } from './appearance'

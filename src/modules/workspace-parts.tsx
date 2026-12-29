@@ -1,7 +1,7 @@
 "use client"
 
 /* What the pages of the Workspace are put together from, so that they all read alike. */
-import { Avatar, Badge, IconButton, PageHeader, toast } from "@solonomous/solonomous-supr-ui"
+import { Avatar, Badge, IconButton, PageHeader } from "@solonomous/solonomous-supr-ui"
 import {
   Bell,
   Bookmark,
@@ -25,6 +25,7 @@ import {
 } from "lucide-react"
 import { useRef, type ReactNode } from "react"
 
+import { toast } from "@/components/message-toast"
 import { DotFigure } from "@/components/dot-figure"
 import { FilterChips } from "@/components/filter-chips"
 
