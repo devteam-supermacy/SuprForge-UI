@@ -39,6 +39,14 @@ Part, state, what it should look like:
 - New optional tokens, each with a fallback, for the glass Insight card on the Accounting page: `sf-glass-bg`, `sf-glass-shadow`, `sf-glass-backdrop`,
   `sf-glass-radius`, and `sf-glass-ground`, the colour behind the glass.
 
+## Faults in the kit
+
+- `DataTable` (`components/data-table/core.tsx`): React warns 'Each child in a list should have a unique "key" prop' on every
+  table with the built-in search. `pick("toolbar")`, `pick("above")` and `pick("nav")` return arrays of elements without
+  keys, and `DataTableCore` renders them as they are. Wanted: a keyed `Fragment` around each part
+  (`Children.toArray` does not stop the warning). Development only; the table works.
+  Patched here in `core.tsx` on request, so `pnpm check:kit` fails until SuprForge has the same change.
+
 ## New parts (`src/components`)
 
 Name, what it does, optional tokens it reads:
