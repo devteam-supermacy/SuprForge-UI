@@ -9,8 +9,10 @@ import {
   toast,
   type BoardMove,
 } from "@solonomous/solonomous-supr-ui"
+import { TicketPlus } from "lucide-react"
 import { useState } from "react"
 
+import { DialogHead } from "@/components/ask-dialog"
 import { FaceKey } from "@/components/face-key"
 import { STAGES, TICKETS, type Ticket, type TicketStage } from "@/data/example-data"
 import { FIGURES } from "@/data/figures"
@@ -76,14 +78,14 @@ export function TicketsBoardPage({ openNew }: { openNew: boolean }) {
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        title="New ticket"
+        title={<DialogHead icon={<TicketPlus />}>New ticket</DialogHead>}
         description="Say what is wrong or what you need."
         footer={
           <>
-            <Button variant="outline" onClick={() => setOpen(false)}>
+            <Button variant="outline" size="lg" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button disabled={!title.trim()} onClick={add}>
+            <Button size="lg" disabled={!title.trim()} onClick={add}>
               Add ticket
             </Button>
           </>

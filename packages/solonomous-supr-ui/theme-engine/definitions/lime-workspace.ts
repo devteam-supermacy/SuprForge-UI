@@ -179,7 +179,7 @@ const shadows = (strength: number): Record<string, Value> => ({
   "sf-shadow-1": `0 1px 2px rgba(0, 0, 0, ${strength})`,
   "sf-shadow-2": `0 4px 16px rgba(0, 0, 0, ${strength})`,
   "sf-shadow-3": `0 12px 32px rgba(0, 0, 0, ${strength * 1.5})`,
-  "sf-shadow-overlay": `0 8px 24px rgba(0, 0, 0, ${strength * 1.5})`,
+  "sf-shadow-overlay": "var(--sf-shadow-dialog)", // the search (Ctrl K), sheets and drawers: as the dialogs
 })
 
 // ── 2. Fonts, sizes, corners, motion ────────────────────────────────────────────────────────────────────────────────
@@ -287,7 +287,7 @@ const look: Record<string, Value> = {
     "1px 4px 9px -2px rgba(0, 0, 0, 0.26), 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.16), inset 0 -20px 16px -12px rgba(20, 20, 24, 0.16)",
   "sf-button-secondary-hover": "var(--sf-surface-3)",
   // fields
-  "sf-field-shadow": "initial",
+  "sf-field-shadow": "inset 0 2px 5px rgba(20, 20, 24, 0.1), inset 0 1px 1px rgba(20, 20, 24, 0.06)", // a little sunk, as the keys are raised
   // a checkbox (`CheckKey`): off a soft white key with a faint tick, on the black glossy key
   "sf-check-key-size": "22px",
   "sf-check-key-radius": "7px",
@@ -313,6 +313,7 @@ const look: Record<string, Value> = {
   "sf-chip": "var(--sf-surface-2)",
   "sf-panel": "var(--sf-surface)",
   // menus and dialogs
+  "sf-dialog-header-gap": "12px", // the title has a sign before it
   "sf-shadow-menu": "0 20px 40px -12px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.08)",
   "sf-shadow-dialog": "0 32px 70px -20px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -3px 4px rgba(20, 20, 24, 0.07), inset 0 -60px 50px -40px rgba(20, 20, 24, 0.06)",
   "sf-dialog-bg": "var(--sf-surface)", // solid: the dimmed page would grey it,
@@ -484,6 +485,7 @@ export default defineSkin({
       "sf-button-shadow":
         "0 7px 14px -3px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.6), inset 0 -2px 3px rgba(80, 0, 0, 0.35), inset 0 -20px 16px -12px rgba(120, 10, 10, 0.35)",
       "sf-ask-icon-shadow": "0 4px 9px -2px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.24), inset 0 -18px 16px -12px rgba(0, 0, 0, 0.45)",
+      "sf-field-shadow": "inset 0 2px 5px rgba(0, 0, 0, 0.45)",
       "sf-shadow-dialog": "0 32px 70px -20px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.18), inset 0 -60px 50px -40px rgba(0, 0, 0, 0.3)",
       "sf-check-key-bg": "linear-gradient(180deg, #3A3A3A 0%, #242424 100%)",
       "sf-check-key-line": "#8A8A8A",

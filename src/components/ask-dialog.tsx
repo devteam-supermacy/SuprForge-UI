@@ -24,6 +24,25 @@ export interface AskDialogProps extends AskOptions {
 const ICON =
   "grid size-11 shrink-0 place-items-center rounded-[var(--sf-ask-icon-radius,var(--sf-radius-pill))] [box-shadow:var(--sf-ask-icon-shadow,none)]"
 
+export interface DialogHeadProps {
+  /** A `lucide-react` icon. */
+  icon: ReactNode
+  tone?: "primary" | "danger"
+  children: ReactNode
+}
+
+/** The `title` of a dialog with a sign before it, so that every dialog begins in the same way. */
+export function DialogHead({ icon, tone = "primary", children }: DialogHeadProps) {
+  return (
+    <span className="flex items-center gap-3.5">
+      <span aria-hidden="true" className={cn(ICON, "[&_svg]:size-5", tone === "danger" ? "bg-danger-soft text-danger-text" : "bg-surface-2 text-fg")}>
+        {icon}
+      </span>
+      {children}
+    </span>
+  )
+}
+
 /** A question with two answers. The keyboard starts on Cancel. */
 export function AskDialog({ open, onAnswer, title, description, confirmLabel = "Confirm", cancelLabel = "Cancel", tone = "primary" }: AskDialogProps) {
   const cancel = useRef<HTMLButtonElement>(null)
@@ -38,13 +57,11 @@ export function AskDialog({ open, onAnswer, title, description, confirmLabel = "
       initialFocus={cancel}
       className="max-w-[28rem]"
       title={
-        <span className="flex items-center gap-3.5">
-          <span aria-hidden="true" className={cn(ICON, danger ? "bg-danger-soft text-danger-text" : "bg-surface-2 text-fg")}>
-            <Icon className="size-5" />
-          </span>
+        <DialogHead tone={tone} icon={<Icon />}>
           {title}
-        </span>
+        </DialogHead>
       }
+      description={description}
       footer={
         <>
           <Button ref={cancel} variant="outline" size="lg" onClick={() => onAnswer(false)}>
@@ -55,9 +72,7 @@ export function AskDialog({ open, onAnswer, title, description, confirmLabel = "
           </Button>
         </>
       }
-    >
-      {description ? <p className="text-fg-muted text-sm">{description}</p> : null}
-    </Dialog>
+    />
   )
 }
 

@@ -82,7 +82,7 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-face-key-fg: oklch(0.409 0 0);
   --sf-face-key-shadow: 1px 4px 9px -2px oklch(0 0 0 / 0.26), 0 1px 3px oklch(0 0 0 / 0.16), inset 0 1px 2px oklch(1 0 0), inset 0 -2px 3px oklch(0.193 0.008 285.63 / 0.16), inset 0 -20px 16px -12px oklch(0.193 0.008 285.63 / 0.16);
   --sf-button-secondary-hover: var(--sf-surface-3);
-  --sf-field-shadow: initial;
+  --sf-field-shadow: inset 0 2px 5px oklch(0.193 0.008 285.63 / 0.1), inset 0 1px 1px oklch(0.193 0.008 285.63 / 0.06);
   --sf-check-key-size: 22px;
   --sf-check-key-radius: 7px;
   --sf-check-key-rest: 0.6;
@@ -101,6 +101,7 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-border-subtle: transparent;
   --sf-chip: var(--sf-surface-2);
   --sf-panel: var(--sf-surface);
+  --sf-dialog-header-gap: 12px;
   --sf-shadow-menu: 0 20px 40px -12px oklch(0 0 0 / 0.32), 0 4px 12px oklch(0 0 0 / 0.1), inset 0 1px 2px oklch(1 0 0), inset 0 -2px 3px oklch(0.193 0.008 285.63 / 0.08);
   --sf-shadow-dialog: 0 32px 70px -20px oklch(0 0 0 / 0.5), 0 8px 24px oklch(0 0 0 / 0.16), inset 0 1px 2px oklch(1 0 0), inset 0 -3px 4px oklch(0.193 0.008 285.63 / 0.07), inset 0 -60px 50px -40px oklch(0.193 0.008 285.63 / 0.06);
   --sf-dialog-bg: var(--sf-surface);
@@ -211,7 +212,7 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-shadow-1: 0 1px 2px oklch(0 0 0 / 0.05);
   --sf-shadow-2: 0 4px 16px oklch(0 0 0 / 0.05);
   --sf-shadow-3: 0 12px 32px oklch(0 0 0 / 0.075);
-  --sf-shadow-overlay: 0 8px 24px oklch(0 0 0 / 0.075);
+  --sf-shadow-overlay: var(--sf-shadow-dialog);
   --wa-font-shell: var(--sf-font-sans);
   --wa-font-landing: var(--sf-font-sans);
   --wa-topbar-h: 60px;
@@ -302,7 +303,7 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-face-key-fg: oklch(0.919 0 0);
   --sf-face-key-shadow: 0 4px 9px -2px oklch(0 0 0 / 0.6), inset 0 1px 2px oklch(1 0 0 / 0.28), inset 0 -2px 3px oklch(0 0 0 / 0.5), inset 0 -20px 16px -12px oklch(0 0 0 / 0.6);
   --sf-button-secondary-hover: var(--sf-surface-3);
-  --sf-field-shadow: initial;
+  --sf-field-shadow: inset 0 2px 5px oklch(0 0 0 / 0.45);
   --sf-check-key-size: 22px;
   --sf-check-key-radius: 7px;
   --sf-check-key-rest: 0.6;
@@ -321,6 +322,7 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-border-subtle: transparent;
   --sf-chip: var(--sf-surface-2);
   --sf-panel: var(--sf-surface);
+  --sf-dialog-header-gap: 12px;
   --sf-shadow-menu: 0 20px 40px -12px oklch(0 0 0 / 0.8), 0 4px 12px oklch(0 0 0 / 0.4), inset 0 1px 2px oklch(1 0 0 / 0.16);
   --sf-shadow-dialog: 0 32px 70px -20px oklch(0 0 0 / 0.9), 0 8px 24px oklch(0 0 0 / 0.5), inset 0 1px 2px oklch(1 0 0 / 0.18), inset 0 -60px 50px -40px oklch(0 0 0 / 0.3);
   --sf-dialog-bg: var(--sf-surface);
@@ -431,7 +433,7 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-shadow-1: 0 1px 2px oklch(0 0 0 / 0.4);
   --sf-shadow-2: 0 4px 16px oklch(0 0 0 / 0.4);
   --sf-shadow-3: 0 12px 32px oklch(0 0 0 / 0.6);
-  --sf-shadow-overlay: 0 8px 24px oklch(0 0 0 / 0.6);
+  --sf-shadow-overlay: var(--sf-shadow-dialog);
   --wa-gg-bg: var(--sf-cta-bg);
   --wa-gg-bg-strong: var(--sf-cta-bg-hover);
   --wa-gg-shadow: var(--sf-cta-shadow);
