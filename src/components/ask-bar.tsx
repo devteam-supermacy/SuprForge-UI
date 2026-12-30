@@ -23,7 +23,7 @@ export interface AskBarProps {
 const ON_DARK = [
   "[--sf-fg:var(--sf-on-inverse,var(--sf-bg))] [--sf-fg-muted:var(--sf-on-inverse,var(--sf-bg))] [--sf-fg-subtle:var(--sf-on-inverse,var(--sf-bg))]",
   "[--sf-border:color-mix(in_oklab,var(--sf-on-inverse,var(--sf-bg))_16%,transparent)] [--sf-surface-2:color-mix(in_oklab,var(--sf-on-inverse,var(--sf-bg))_14%,transparent)]",
-  "[--sf-outline-bg:transparent] [--sf-ring:var(--sf-on-inverse,var(--sf-bg))] [--sf-radius-chip:var(--sf-radius-pill)]",
+  "[--sf-outline-bg:transparent] [--sf-outline-shadow:0_0_#0000] [--sf-ring:var(--sf-on-inverse,var(--sf-bg))] [--sf-radius-chip:var(--sf-radius-pill)]",
   "[--sf-chip-fill:var(--sf-ask-chip,color-mix(in_oklab,var(--sf-inverse,var(--sf-fg))_62%,transparent))] [--sf-chip-border:transparent] [--sf-chip-fg:var(--sf-on-inverse,var(--sf-bg))] [--sf-chip-hover:var(--sf-inverse,var(--sf-fg))]",
 ].join(" ")
 

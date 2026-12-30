@@ -34,7 +34,7 @@ const DARK =
   "bg-[var(--sf-inverse,var(--sf-fg))] text-[color:var(--sf-on-inverse,var(--sf-bg))]"
 /** Buttons on the dark ground write in its own colour. */
 const ON_DARK =
-  "[--sf-fg:var(--sf-on-inverse,var(--sf-bg))] [--sf-ring:var(--sf-on-inverse,var(--sf-bg))] [--sf-outline-bg:color-mix(in_oklab,var(--sf-on-inverse,var(--sf-bg))_10%,transparent)] " +
+  "[--sf-fg:var(--sf-on-inverse,var(--sf-bg))] [--sf-ring:var(--sf-on-inverse,var(--sf-bg))] [--sf-outline-bg:color-mix(in_oklab,var(--sf-on-inverse,var(--sf-bg))_10%,transparent)] [--sf-outline-shadow:0_0_#0000] " +
   "[--sf-surface-2:color-mix(in_oklab,var(--sf-on-inverse,var(--sf-bg))_22%,transparent)] [--sf-border:color-mix(in_oklab,var(--sf-on-inverse,var(--sf-bg))_16%,transparent)]"
 
 /** The day as one dark bar: what is planned lies on a coloured track, and a mark shows the time now. */

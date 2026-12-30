@@ -1,18 +1,22 @@
 "use client"
 import {
   Badge,
-  DataTable,
+  toast,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
 
+import { PanelTable, rowActions } from "@/components/panel-table"
 import { STAGES, TICKETS, type Ticket } from "@/data/example-data"
 import { FIGURES } from "@/data/figures"
 
+import { BulkActions } from "./bulk-actions"
 import { PageTop } from "./page-top"
+
+const example = () => toast("This is example data")
 
 const COLUMNS: ColumnDef<Ticket>[] = [
   { accessorKey: "id", header: "Number" },
-  { accessorKey: "title", header: "Title" },
+  { accessorKey: "title", header: "Title", className: "min-w-52" },
   { accessorKey: "project", header: "Project", filter: "select" },
   { accessorKey: "priority", header: "Priority", filter: "select" },
   {
@@ -24,13 +28,22 @@ const COLUMNS: ColumnDef<Ticket>[] = [
     },
   },
   { accessorKey: "owner", header: "Who" },
+  rowActions<Ticket>({
+    label: (t) => `More about ${t.id}`,
+    items: (t) => [
+      { label: "Open", onSelect: example },
+      { label: `Write to ${t.owner}`, onSelect: example },
+      { separator: true },
+      { label: "Delete", danger: true, onSelect: example },
+    ],
+  }),
 ]
 
 export function TicketsListPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageTop title="All tickets" description="Sort, filter and choose rows." figures={FIGURES.tickets} />
-      <DataTable<Ticket>
+      <PanelTable<Ticket>
         columns={COLUMNS}
         data={TICKETS}
         getRowId={(t) => t.id}
@@ -38,7 +51,9 @@ export function TicketsListPage() {
         searchable
         selectable
         getRowLabel={(t) => t.title}
-        bulkActions={(rows) => <span className="text-sm">{rows.length} chosen</span>}
+        bulkActions={(rows) => (
+          <BulkActions count={rows.length} one="ticket" many="tickets" more={["Change stage", "Change priority", "Give to someone"]} />
+        )}
         pageSize={6}
       />
     </div>

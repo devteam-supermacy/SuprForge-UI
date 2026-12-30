@@ -1,3 +1,4 @@
+import { AskProvider } from "@/components/ask-dialog"
 import { WorkspaceShell } from "@/shell/workspace-shell"
 
 export default function DashboardLayout({
@@ -5,5 +6,9 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <WorkspaceShell>{children}</WorkspaceShell>
+  return (
+    <AskProvider>
+      <WorkspaceShell>{children}</WorkspaceShell>
+    </AskProvider>
+  )
 }

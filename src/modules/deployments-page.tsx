@@ -1,19 +1,22 @@
 "use client"
 import {
   Alert,
-  Avatar,
   Button,
   EmptyState,
   IconButton,
   StatusBadge,
-  useConfirm,
+  ToggleGroup,
   toast,
+  type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
-import { ArrowUpRight, Info, RotateCw, Upload } from "lucide-react"
-import { useState, type ReactNode } from "react"
+import { Info, Upload } from "lucide-react"
+import { useState } from "react"
 
+import { useAsk } from "@/components/ask-dialog"
+import { FaceKey } from "@/components/face-key"
 import { BarLineChart } from "@/components/bar-line-chart"
-import { NotchCard } from "@/components/notch-card"
+import { GlassBar } from "@/components/glass-bar"
+import { PanelTable, rowActions } from "@/components/panel-table"
 import { thousands, type Period } from "@/data/accounting"
 import { FIGURES } from "@/data/figures"
 import {
@@ -25,6 +28,7 @@ import {
   type PlaceTab,
 } from "@/data/sites"
 
+import { BulkActions } from "./bulk-actions"
 import {
   example,
   InsightCard,
@@ -47,7 +51,7 @@ const percent = (v: number) => `${Math.round(v)}%`
 
 /** Asks first, then says that the site is live. */
 function usePutLive() {
-  const confirm = useConfirm()
+  const confirm = useAsk()
   return async (site: string) => {
     const yes = await confirm({
       title: `Put ${site} live?`,
@@ -93,75 +97,64 @@ function VisitsChart({ period }: { period: Period }) {
   )
 }
 
-const PLACE_CHIPS: { value: PlaceTab; label: string }[] = [
-  { value: "All", label: "All" },
-  { value: "Production", label: "Production" },
-  { value: "Staging", label: "Staging" },
+const PLACES: PlaceTab[] = ["All", "Production", "Staging"]
+
+const versionColumns = (putLive: (site: string) => void): ColumnDef<Deployment>[] => [
+  {
+    accessorKey: "site",
+    header: "Site",
+    cell: ({ row }) => (
+      <span className="flex items-center gap-3">
+        <FaceKey name={row.original.site} size="md" decorative />
+        {row.original.site}
+      </span>
+    ),
+  },
+  { accessorKey: "address", header: "Address" },
+  { accessorKey: "place", header: "Where" },
+  {
+    accessorKey: "when",
+    header: "Since",
+    cellClassName: "whitespace-nowrap",
+    cell: ({ row }) => when.format(new Date(row.original.when)),
+  },
+  { accessorKey: "by", header: "By", cellClassName: "whitespace-nowrap" },
+  {
+    accessorKey: "status",
+    header: "State",
+    cell: ({ row }) => <StatusBadge status={row.original.status} />,
+  },
+  rowActions<Deployment>({
+    label: (d) => `More about ${d.site}, ${d.place}`,
+    button: (d) =>
+      d.status === "pending" ? (
+        <Button size="sm" shape="pill" variant="cta" onClick={() => putLive(d.site)}>
+          Put live
+        </Button>
+      ) : d.status === "failed" ? (
+        <Button size="sm" shape="pill" variant="outline" onClick={example}>
+          Build again
+        </Button>
+      ) : null,
+    items: () => [
+      { label: "Open the site", onSelect: example },
+      { label: "What changed", onSelect: example },
+      { separator: true },
+      { label: "Take down", danger: true, onSelect: example },
+    ],
+  }),
 ]
-
-/** One value of a version, under its name. */
-function Field({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-fg-muted mb-1.5 text-xs">{name}</dt>
-      <dd className="flex min-h-6 items-center gap-2 text-sm">{children}</dd>
-    </div>
-  )
-}
-
-/** One version of a site as a card as wide as the page. The one that waits to go live is the coloured one. */
-function VersionCard({ version: d, onPutLive }: { version: Deployment; onPutLive: () => void }) {
-  return (
-    <NotchCard as="li" tone={d.status === "pending" ? "accent" : "surface"} bodyClassName="py-4">
-      <div className="grid items-center gap-x-6 gap-y-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,2.6fr)_9.5rem]">
-        <div className="flex min-w-0 items-center gap-4">
-          <Avatar name={d.site} size="xl" tone="neutral" decorative />
-          <div className="min-w-0">
-            <h3 className="font-display truncate text-xl leading-tight">{d.site}</h3>
-            <p className="text-fg-muted truncate text-sm">{d.address}</p>
-          </div>
-        </div>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-[1fr_1fr_1.6fr_1.5fr]">
-          <Field name="Where">{d.place}</Field>
-          <Field name="State">
-            <StatusBadge status={d.status} />
-          </Field>
-          <Field name="Since">{when.format(new Date(d.when))}</Field>
-          <Field name="By">
-            <Avatar name={d.by} size="sm" tone="neutral" decorative />
-            <span className="truncate">{d.by}</span>
-          </Field>
-        </dl>
-        <div className="flex lg:justify-end">
-          {d.status === "pending" ? (
-            <Button variant="inverse" size="lg" onClick={onPutLive}>
-              <Upload aria-hidden />
-              Put live
-            </Button>
-          ) : d.status === "failed" ? (
-            <Button variant="outline" shape="pill" size="lg" onClick={example}>
-              <RotateCw aria-hidden />
-              Build again
-            </Button>
-          ) : (
-            <IconButton label={`About ${d.site}, ${d.place}`} variant="outline" size="lg" onClick={example}>
-              <ArrowUpRight aria-hidden />
-            </IconButton>
-          )}
-        </div>
-      </div>
-    </NotchCard>
-  )
-}
 
 /** What is live and what waits on staging, with a search and a choice of the place. */
 function Versions() {
   const putLive = usePutLive()
   const [text, setText] = useState("")
   const [place, setPlace] = useState<PlaceTab>("All")
-  const shown = BY_PLACE[place].filter((d) =>
-    `${d.site} ${d.address} ${d.status} ${d.by}`.toLowerCase().includes(text.trim().toLowerCase())
-  )
+  const found = (where: PlaceTab) =>
+    BY_PLACE[where].filter((d) =>
+      `${d.site} ${d.address} ${d.status} ${d.by}`.toLowerCase().includes(text.trim().toLowerCase())
+    )
+  const shown = found(place)
   const clear = () => {
     setText("")
     setPlace("All")
@@ -173,26 +166,52 @@ function Versions() {
         count={shown.length}
         unit={shown.length === 1 ? "version" : "versions"}
         search={{ value: text, onChange: setText, label: "Search sites" }}
-        chips={{ label: "Where", value: place, onChange: setPlace, items: PLACE_CHIPS }}
       />
       {shown.some((d) => d.status === "failed") ? (
         <Alert tone="danger" size="compact" title="Booking app did not build" className="sm:w-fit">
           The staging version is the one from yesterday.
         </Alert>
       ) : null}
-      {shown.length === 0 ? (
-        <EmptyState
-          title="No site found"
-          description="Try another word or place."
-          action={<Button variant="outline" onClick={clear}>Clear</Button>}
-        />
-      ) : (
-        <ul className="grid gap-1.5">
-          {shown.map((d) => (
-            <VersionCard key={d.id} version={d} onPutLive={() => putLive(d.site)} />
-          ))}
-        </ul>
-      )}
+      <PanelTable<Deployment>
+        tab={
+          <GlassBar variant="raised">
+            <ToggleGroup
+              label="Where"
+              value={place}
+              onValueChange={(v) => setPlace(v as PlaceTab)}
+              items={PLACES.map((where) => ({
+                value: where,
+                label: (
+                  <span className="flex items-center gap-2 sm:px-1.5">
+                    {where}
+                    <span className="grid h-5 min-w-5 place-items-center rounded-full border border-current/25 px-1 max-sm:hidden text-[11px] tabular-nums">
+                      {found(where).length}
+                    </span>
+                  </span>
+                ),
+              }))}
+            />
+          </GlassBar>
+        }
+        columns={versionColumns(putLive)}
+        data={shown}
+        getRowId={(d) => d.id}
+        caption="Versions"
+        selectable
+        getRowLabel={(d) => `${d.site}, ${d.place}`}
+        bulkActions={(rows) => (
+          <BulkActions count={rows.length} one="version" many="versions" more={["Build again", "What changed"]} remove="Take down" />
+        )}
+        searchable={false}
+        paginate={false}
+        emptyMessage={
+          <EmptyState
+            title="No site found"
+            description="Try another word or place."
+            action={<Button variant="outline" onClick={clear}>Clear</Button>}
+          />
+        }
+      />
     </section>
   )
 }

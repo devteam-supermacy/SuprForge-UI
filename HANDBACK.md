@@ -4,6 +4,8 @@ The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 
 
 - Skin name and file (`theme-engine/definitions/….ts`): **Lime workspace**, `theme-engine/definitions/lime-workspace.ts`, the default.
   The skin before it, Lime glass (`lime-glass.ts`), is unchanged and still in the switch.
+- Second skin: **Fresh green**, `theme-engine/definitions/fresh-green.ts`, 30 Dec 2026. In the switch, not the default. Pale green page, green
+  actions, black for the chosen one. It needs the same font and the same optional tokens as Lime workspace, and those of `SideNav` below.
 - Finished on: 29 Dec 2026
 - [x] `pnpm check` passes
 - [x] `pnpm build` passes
@@ -29,6 +31,9 @@ Part, state, what it should look like:
 - Lime workspace: `sf-page-ground`, optional, read by the frame `WorkspaceShell`: a gradient as the ground of the page. `sf-bg` can
   only be one colour.
 - Lime workspace: `PageHeader` has no token for capitals. The titles are set in capitals in `src/modules/page-top.tsx`.
+- `AlertDialog`: Cancel is a `secondary` button, and that has no token for a shadow. Wanted: the same key as the outlined button. With it
+  `AskDialog` can go.
+- `Select`, chosen row of the open list: no token for its fill and words. Wanted in Lime workspace: the black glossy key.
 - Side menu, `selected="cta"`: the selected entry should be black in light while the call-to-action is lime. Both read
   `--sf-cta-*`, so the entry is lime. A highlight role of its own would be clearer.
 - `Button` and `IconButton`, `variant="outline"`: no token for a blur behind the fill. Wanted: `blur(10.5px)`, as the glass of the
@@ -50,7 +55,8 @@ Part, state, what it should look like:
 Name, what it does, optional tokens it reads:
 
 - `NotchCard` (`notch-card.tsx`): a card with a cut in its corner, where its round buttons lie. Optional tokens: `--sf-notch-raised`, `--sf-notch-accent`,
-  `--sf-notch-on-accent`; it also reads `--sf-inverse` and `--sf-on-inverse`.
+  `--sf-notch-on-accent`; it also reads `--sf-inverse` and `--sf-on-inverse`. For the buttons in the cut:
+  `--sf-notch-action-bg`, `-hover`, `-line`, `-shadow`. In Lime workspace every outlined button is a glossy key, white in light and black in dark.
 - `ScheduleBar` (`schedule-bar.tsx`): the day in one dark bar, with a mark at the time now. Reads `--sf-inverse`, `--sf-on-inverse`,
   `--sf-cta-bg`, `--sf-cta-fg`, and the optional `--sf-schedule-now-bg`, `--sf-schedule-now-fg`.
 - `LevelDots` (`level-dots.tsx`): five dots from low to high. Optional tokens: `--sf-level-1` to `--sf-level-5`.
@@ -59,6 +65,30 @@ Name, what it does, optional tokens it reads:
 - `RangeChart` (`range-chart.tsx`): the room between two values, as a hatched band or as stems.
 - `AskBar` (`ask-bar.tsx`): a dark glass prompt, dark in both modes. Optional tokens: `--sf-ask-tray`, `--sf-ask-chip`,
   `--sf-ask-backdrop`; it also reads `--sf-inverse` and `--sf-on-inverse`.
+- `PanelTable` (`panel-table.tsx`): the kit's `DataTable` on a soft panel with a round head bar and numbered pages, because the table has
+  no token for the corners of its head, for space around it, or for page numbers. Built from the kit's table core and capabilities.
+  Optional tokens: `--sf-table-panel-bg`, `-radius`, `-shadow`, `--sf-table-head-radius`, `--sf-table-pager-bg`.
+- `SelectionBar` (`selection-bar.tsx`): what can be done with chosen rows, floating at the bottom of the window; the kit draws them
+  above the table, which moves the table. While it is shown the frame hides the ask bar.
+  Optional tokens: `--sf-selection-bar-bg`, `-backdrop`, `-border`, `-shadow`, `-radius`.
+- `FaceKey` (`face-key.tsx`): the quiet `Avatar` on a ground with a shadow. `Avatar` has no token for either; better there, and then this part
+  can go. Optional tokens: `--sf-face-key-bg`, `-fg`, `-shadow`. Only the kit was searched.
+- `AskDialog`, `AskProvider`, `useAsk` (`ask-dialog.tsx`): the kit's `useConfirm` with an outlined Cancel, on `Dialog`. The provider is in
+  `src/app/(dashboard)/layout.tsx`. Optional tokens: `--sf-ask-icon-radius`, `--sf-ask-icon-shadow`. Only the kit was searched.
+- `CheckKey` (`check-key.tsx`): a cover that gives the kit's `Checkbox` a size, corner and shadow, for which it has no tokens. Optional tokens:
+  `--sf-check-key-size`, `-radius`, `-bg`, `-line`, `-shadow`, `-line-on`, `-shadow-on`, `-rest`. Only the kit was searched.
+- `SelectKey` (`select-key.tsx`): a cover that draws the kit's `Select` as a key. `Select` shares every token with `Input`. Optional tokens:
+  `--sf-select-key-bg`, `-fg`, `-line`, `-shadow`. Only the kit was searched.
+- `SideNav` (`side-nav.tsx`), 30 Dec 2026: a tall menu bar with a notch for the open page, narrow or wide. The kit's `NavItem` is one entry
+  and has no cut; open source was not searched. Optional tokens: `--sf-side-nav-bg`, `-head`, `-fg`, `-icon`, `-radius`, `-w`, `-w-open`.
+  Read by the frame `WorkspaceShell`, so that a skin can choose its menu: `--sf-side-nav-display` (`block` shows it), `--sf-side-nav-space`,
+  `--sf-side-nav-space-open`, `--sf-rail-display` (`none` hides the rail), `--sf-rail-columns`. Only Fresh green sets them. What is
+  fixed at the bottom of the window reads `--sf-frame-start`. `src/shell/side-nav-boot.ts` and `side-nav-state.ts` keep whether it is wide.
+- `SearchField` (`search-field.tsx`): a pill to search in with a round button at its end; the kit has only `Input` and
+  `SearchAutocomplete`. Optional tokens: `--sf-search-bg`, `--sf-search-shadow`.
+- `ListBars` (`list-bars.tsx`): figures as rows or as bars; a row draws in to a circle, moves and grows into its bar. The kit has no
+  part that changes between the two (`BarChart` and the lists were looked at); open source was not searched. Uses the browser's own
+  animation, no library. Optional tokens: `--sf-list-bars-row`, `-bar`, `-lead`, `-on-lead`.
 - `GlassBar` (`glass-bar.tsx`): a pane of glass around a row of `pill` tabs, because `Tabs` has no token for the blur, shadow,
   edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-tab-radius`, `-border`, `-shadow`, `-backdrop`;
   for `variant="raised"` (a bar on the page): `-raised-bg`, `-raised-shadow`, `-raised-tab-h`.
@@ -74,6 +104,7 @@ Name, what it does, optional tokens it reads:
 - `src/modules/work-cards.tsx`: a project and a ticket as a `NotchCard`. Home shows both in rows above its charts; Projects uses
   the project card in its grid, and chips in place of the status list.
 - `src/modules/dash-cards.tsx`: the chart cards are `NotchCard`s, Insight is the lime one, Latest activity the dark one.
+- `src/modules/home-page.tsx`: "Open tickets by project" is a `ListBars`, with a button that changes between list and chart.
 - `src/modules/tickets-board-page.tsx`: a card names its owner.
 - `src/data/figures.ts`, `src/data/schedule.ts`: example data. The changes beside the figures and the appointments are invented.
 
@@ -91,8 +122,8 @@ File, what, why:
 - `src/app/(dashboard)/accounting/page.tsx`, `src/modules/accounting-page.tsx`: new demo page, Accounting.
 - `src/modules/home-page.tsx`: the Home page in the layout of the Accounting page: a large ticket chart, the green Insight card
   and three cards. What it told before is still there, except the small trends beside the four key figures.
-- `src/modules/deployments-page.tsx`: the Sites page in the same layout. Its table is now a list of wide cards (`NotchCard`)
-  under a search and a choice of the place; the version that waits to go live is the lime one. Sorting by column is gone. `src/data/sites.ts`: its example data, all invented.
+- `src/modules/deployments-page.tsx`: the Sites page in the same layout. Its table (`PanelTable`) lies under a search
+  and a choice of the place; each row has a menu, and a button when something is to be done. `src/data/sites.ts`: its example data, all invented.
 - `src/modules/dash-cards.tsx`: the cards these pages share. `src/data/home.ts`: the example data of Home, all invented.
 - `src/gallery/gallery-index.tsx`: one column on a phone no longer grows wider than the screen (`grid-cols-1`).
 - `src/data/accounting.ts`: its example data, all invented.

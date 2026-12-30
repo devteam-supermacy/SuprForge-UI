@@ -1,6 +1,5 @@
 "use client"
 import {
-  Avatar,
   Badge,
   Board,
   Button,
@@ -12,6 +11,7 @@ import {
 } from "@solonomous/solonomous-supr-ui"
 import { useState } from "react"
 
+import { FaceKey } from "@/components/face-key"
 import { STAGES, TICKETS, type Ticket, type TicketStage } from "@/data/example-data"
 import { FIGURES } from "@/data/figures"
 
@@ -66,7 +66,7 @@ export function TicketsBoardPage({ openNew }: { openNew: boolean }) {
               <Badge tone={TONE[t.priority]}>{t.priority}</Badge>
             </span>
             <span className="text-fg-muted flex items-center gap-2 pt-1 text-xs">
-              <Avatar name={t.owner} size="sm" tone="neutral" decorative />
+              <FaceKey name={t.owner} size="sm" decorative />
               {t.owner}
             </span>
           </div>

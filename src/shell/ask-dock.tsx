@@ -14,7 +14,7 @@ export function AskDock() {
   const [question, setQuestion] = useState("")
   return (
     <AskBar
-      className="fixed inset-x-4 bottom-5 z-20 mx-auto max-w-[561px]"
+      className="fixed start-[calc(1rem+var(--sf-frame-start,0px))] end-4 bottom-5 z-20 mx-auto max-w-[561px]"
       label="Ask"
       placeholder="Ask anything or search"
       value={question}

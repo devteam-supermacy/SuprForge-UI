@@ -10,6 +10,7 @@ import { Urbanist } from "next/font/google"
 import "./globals.css"
 
 import { APPEARANCE } from "@/shell/appearance"
+import { SIDE_NAV_BOOT } from "@/shell/side-nav-boot"
 import { DEFAULT_SKIN } from "@/shell/skins"
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist" })
 
 // runs before the first paint, so the page never flashes in another skin
-const boot = appearanceBootScript(APPEARANCE)
+const boot = `${appearanceBootScript(APPEARANCE)};${SIDE_NAV_BOOT}`
 
 export default function RootLayout({
   children,

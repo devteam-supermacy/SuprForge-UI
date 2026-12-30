@@ -1,12 +1,14 @@
 "use client"
 
 /* One project and one ticket as a card, for the Home and Projects pages. */
-import { Avatar, Badge, IconButton, Select, StatusBadge, toast } from "@solonomous/solonomous-supr-ui"
+import { Badge, IconButton, Select, StatusBadge, toast } from "@solonomous/solonomous-supr-ui"
 import { ArrowUpRight, Bell, Bug, Lightbulb, MessageSquare, Wrench } from "lucide-react"
 import Link from "next/link"
 
+import { FaceKey } from "@/components/face-key"
 import { LevelDots } from "@/components/level-dots"
 import { NotchCard } from "@/components/notch-card"
+import { SelectKey } from "@/components/select-key"
 import { STAGES, type PROJECTS, type Ticket, type TicketStage } from "@/data/example-data"
 
 const OPEN = (label: string, href: string) => (
@@ -29,7 +31,7 @@ export function ProjectCard({ project: p }: { project: (typeof PROJECTS)[number]
       as="article"
       label={p.name}
       className="h-full"
-      header={<Avatar name={p.owner} size="lg" tone="neutral" decorative />}
+      header={<FaceKey name={p.owner} size="lg" decorative />}
       actions={OPEN(`Tickets of ${p.name}`, "/tickets/list")}
     >
       <h3 className="font-display mt-4 text-xl leading-tight">{p.name}</h3>
@@ -74,7 +76,7 @@ export function TicketCard({
       className="h-full"
       header={
         <div className="flex items-center gap-3">
-          <Avatar name={t.owner} size="lg" tone="neutral" decorative />
+          <FaceKey name={t.owner} size="lg" decorative />
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm">{t.owner}</p>
             <p className="text-fg-muted truncate text-xs">{t.project}</p>
@@ -107,14 +109,14 @@ export function TicketCard({
           Stage
         </p>
         <div className="flex items-center gap-1.5">
-          <div className="min-w-0 flex-1">
+          <SelectKey className="min-w-0 flex-1">
             <Select
               aria-label={`Stage of ${t.id}`}
               value={t.stage}
               options={STAGE_OPTIONS}
               onValueChange={(v) => onStage(v as TicketStage)}
             />
-          </div>
+          </SelectKey>
           <IconButton label={`Write to ${t.owner}`} size="lg" variant="inverse" onClick={() => toast("This is example data")}>
             <MessageSquare aria-hidden />
           </IconButton>

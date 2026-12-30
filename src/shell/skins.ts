@@ -2,6 +2,7 @@
 export const SKINS = [
   { id: "lime-workspace", label: "Lime workspace" },
   { id: "lime-glass", label: "Lime glass" },
+  { id: "fresh-green", label: "Fresh green" },
   { id: "webally-ai", label: "SuprForge glass" },
   { id: "glass-green", label: "SuprForge glass, teal" },
 ] as const

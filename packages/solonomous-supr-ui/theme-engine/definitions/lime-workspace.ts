@@ -7,9 +7,11 @@
  * - Shapes: buttons and switches are soft squares (14 px), fields and badges are pills, large cards have 24 px corners. A
  *   card's buttons lie in a cut of its corner (`NotchCard`), on the ground of the page.
  * - Gloss: only what is pressed or chosen is a glossy key, lit from above with a shadow under it: the main button (a pill at
- *   the head of a page), the open page of the rail, the chosen tab. Black in light, silver in dark. Everything else is flat.
+ *   the head of a page), the open page of the rail, the chosen tab. Black in light, silver in dark. The quiet (outlined) buttons are the
+ *   same key turned over: white in light, black in dark. Everything else is flat.
  * - Type: Urbanist, titles and figures large and light (400), never bold.
  * - Depth: none on cards. Only what floats has a shadow (menus, dialogs), and the glossy keys.
+ * - Tables: a soft panel with a grey bar as its head, thin lines, a status as a coloured word, the open page in lime.
  * - Dark: a black page with a soft grey light, charcoal cards, lighter ones for the work to do. What is black in light is
  *   white here: the main button, the open page of the rail, the schedule, the ask bar and the dark panel. Lime stays lime.
  *
@@ -266,13 +268,44 @@ const look: Record<string, Value> = {
   "sf-tab-line": "0px",
   "sf-tabs-line": "0px",
   "sf-tabs-pad": "0 0 1px",
-  // outlined and quiet buttons
-  "sf-outline-bg": "var(--wa-control-bg)",
-  "sf-outline-shadow": "0 0 #0000",
-  "sf-button-shadow": "0 0 #0000",
+  // outlined buttons, also the round ones of the frame and those in the cut of a card: the glossy key in white. The fill can only be
+  // one colour, so an inner shadow shades it from above to below. On the black bars they stay flat
+  "sf-outline-bg": "#FFFFFF",
+  "sf-outline-shadow":
+    "3px 7px 14px -2px rgba(0, 0, 0, 0.24), 1px 2px 4px rgba(0, 0, 0, 0.14), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.16), inset 0 -24px 20px -14px rgba(20, 20, 24, 0.17)",
+  // the red button: the glossy key in red
+  "sf-button-shadow":
+    "3px 7px 14px -2px rgba(120, 12, 12, 0.36), 1px 2px 4px rgba(0, 0, 0, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.45), inset 0 14px 14px -10px rgba(255, 255, 255, 0.22), inset 0 -2px 3px rgba(60, 0, 0, 0.4), inset 0 -20px 16px -12px rgba(60, 0, 0, 0.42)",
+  // the sign beside a question (`AskDialog`): a small key too
+  "sf-ask-icon-radius": "14px",
+  "sf-ask-icon-shadow":
+    "1px 4px 9px -2px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.12), inset 0 -18px 16px -12px rgba(20, 20, 24, 0.12)",
+  // the round one with the letters of a name (`FaceKey`): the same white key, a little lower
+  "sf-face-key-bg": "#FFFFFF",
+  "sf-face-key-fg": "#4A4A4A",
+  "sf-face-key-shadow":
+    "1px 4px 9px -2px rgba(0, 0, 0, 0.26), 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.16), inset 0 -20px 16px -12px rgba(20, 20, 24, 0.16)",
   "sf-button-secondary-hover": "var(--sf-surface-3)",
   // fields
   "sf-field-shadow": "initial",
+  // a checkbox (`CheckKey`): off a soft white key with a faint tick, on the black glossy key
+  "sf-check-key-size": "22px",
+  "sf-check-key-radius": "7px",
+  "sf-check-key-rest": "0.6",
+  "sf-check-key-bg": "linear-gradient(180deg, #FFFFFF 0%, #E9E9E9 100%)",
+  "sf-check-key-line": "#858585",
+  "sf-check-key-line-on": "transparent",
+  "sf-check-key-shadow": "1px 3px 6px -1px rgba(0, 0, 0, 0.26), inset 0 1px 1px #FFFFFF",
+  "sf-check-key-shadow-on":
+    "2px 4px 8px -1px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 2px rgba(0, 0, 0, 0.4)",
+  // a choice that acts at once (`SelectKey`): a white glossy pill without a line, as the quiet buttons are
+  "sf-select-key-bg": "#FFFFFF",
+  "sf-select-key-fg": "#0A0A0A",
+  "sf-select-key-line": "rgba(255, 255, 255, 0.9)",
+  "sf-select-key-shadow":
+    "2px 6px 12px -3px rgba(0, 0, 0, 0.26), 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.14), inset 0 -20px 16px -12px rgba(20, 20, 24, 0.14)",
+  // the search: a white pill without a line, lifted by a soft shadow; its button is the glossy key
+  "sf-search-shadow": "0 6px 16px -4px rgba(0, 0, 0, 0.22)",
   // cards, tables, notices
   "sf-surface-sheen": "initial", // a gradient over the surface
   "sf-surface-shadow": "0 0 #0000",
@@ -280,8 +313,8 @@ const look: Record<string, Value> = {
   "sf-chip": "var(--sf-surface-2)",
   "sf-panel": "var(--sf-surface)",
   // menus and dialogs
-  "sf-shadow-menu": "var(--sf-shadow-overlay)",
-  "sf-shadow-dialog": "var(--sf-shadow-overlay)",
+  "sf-shadow-menu": "0 20px 40px -12px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.08)",
+  "sf-shadow-dialog": "0 32px 70px -20px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -3px 4px rgba(20, 20, 24, 0.07), inset 0 -60px 50px -40px rgba(20, 20, 24, 0.06)",
   "sf-dialog-bg": "var(--sf-surface)", // solid: the dimmed page would grey it,
   "sf-dialog-backdrop": "var(--sf-mat-backdrop)",
   // the blue "for your information" notice
@@ -301,6 +334,9 @@ const look: Record<string, Value> = {
   // the lime card of a row (`NotchCard`, tone "accent")
   "sf-notch-accent": "var(--sf-cta-bg)",
   "sf-notch-on-accent": "var(--sf-cta-fg)",
+  // the buttons in the cut of a card are outlined buttons with a lighter edge
+  "sf-notch-action-hover": "#EFEFEF",
+  "sf-notch-action-line": "rgba(255, 255, 255, 0.9)",
   "sf-notch-raised": "var(--sf-surface)", // the cards of the work to do
   // what runs now, on the lime track of the schedule: white in both modes
   "sf-schedule-now-bg": "#FFFFFF",
@@ -309,20 +345,35 @@ const look: Record<string, Value> = {
   "sf-ask-tray": "rgba(10, 10, 10, 0.82)",
   "sf-ask-chip": "rgba(255, 255, 255, 0.14)",
   "sf-ask-backdrop": "blur(16px)",
+  // the bar of the chosen rows: dark glass, dark enough for white words over a white card
+  "sf-selection-bar-bg": "rgba(16, 16, 16, 0.79)",
+  "sf-selection-bar-backdrop": "blur(13.7px)",
+  "sf-selection-bar-border": "rgba(16, 16, 16, 0.3)",
+  "sf-selection-bar-shadow": "0 4px 30px rgba(0, 0, 0, 0.1)",
+  "sf-selection-bar-radius": "16px",
   // the five steps from low to high (`LevelDots`)
   "sf-level-1": "#F98C8C",
   "sf-level-2": "#FBAF6B",
   "sf-level-3": "#F7D94C",
   "sf-level-4": "#B9EC5A",
   "sf-level-5": "#5FE36A",
-  // tables: airy rows, a quiet head without a fill, no line around
+  // tables: a soft panel, the head a grey bar with round ends, thin lines, the row under the pointer a step lighter
   "sf-table-frame-border": "0px",
-  "sf-table-head-bg": "transparent",
-  "sf-table-head-size": "11px",
+  "sf-table-head-bg": "#DEDEDE",
+  "sf-table-head-fg": "var(--sf-fg)",
+  "sf-table-head-size": "12px",
+  "sf-table-head-case": "none",
   "sf-table-head-tracking": "0",
-  "sf-table-cell-py": "13px",
-  "sf-table-cell-ps": "16px",
-  "sf-table-cell-pe": "16px",
+  "sf-table-row-line": "var(--sf-border-strong)",
+  "sf-table-row-line-top": "0px",
+  "sf-table-row-line-bottom": "1px",
+  "sf-table-row-hover": "#FFFFFF",
+  "sf-table-cell-py": "11px",
+  "sf-table-cell-ps": "18px",
+  "sf-table-cell-pe": "18px",
+  "sf-table-panel-bg": "rgba(255, 255, 255, 0.8)",
+  "sf-table-panel-radius": "28px",
+  "sf-table-pager-bg": "rgba(128, 128, 128, 0.18)",
   "sf-page-title-size": "42px",
   "sf-page-title-leading": "1.1",
   "sf-page-title-weight": "400",
@@ -430,7 +481,36 @@ export default defineSkin({
       "sf-inverse": "#FFFFFF",
       "sf-on-inverse": "#0A0A0A",
       "sf-notch-raised": "#444444",
+      "sf-button-shadow":
+        "0 7px 14px -3px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.6), inset 0 -2px 3px rgba(80, 0, 0, 0.35), inset 0 -20px 16px -12px rgba(120, 10, 10, 0.35)",
+      "sf-ask-icon-shadow": "0 4px 9px -2px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.24), inset 0 -18px 16px -12px rgba(0, 0, 0, 0.45)",
+      "sf-shadow-dialog": "0 32px 70px -20px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.18), inset 0 -60px 50px -40px rgba(0, 0, 0, 0.3)",
+      "sf-check-key-bg": "linear-gradient(180deg, #3A3A3A 0%, #242424 100%)",
+      "sf-check-key-line": "#8A8A8A",
+      "sf-check-key-shadow": "0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.14)",
+      "sf-check-key-shadow-on": "0 4px 8px -1px rgba(0, 0, 0, 0.7), inset 0 1px 1px #FFFFFF, inset 0 -1px 2px rgba(20, 20, 24, 0.22)",
+      "sf-select-key-bg": "#262626",
+      "sf-select-key-fg": "#FAFAFA",
+      "sf-select-key-line": "rgba(255, 255, 255, 0.1)",
+      "sf-select-key-shadow":
+        "0 6px 12px -3px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.26), inset 0 -2px 3px rgba(0, 0, 0, 0.5), inset 0 -20px 16px -12px rgba(0, 0, 0, 0.6)",
+      "sf-shadow-menu": "0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.16)",
+      "sf-face-key-bg": "#2A2A2A",
+      "sf-face-key-fg": "#E4E4E4",
+      "sf-face-key-shadow":
+        "0 4px 9px -2px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.28), inset 0 -2px 3px rgba(0, 0, 0, 0.5), inset 0 -20px 16px -12px rgba(0, 0, 0, 0.6)",
+      "sf-outline-bg": "#262626",
+      "sf-outline-shadow":
+        "0 7px 14px -3px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.26), inset 0 -2px 3px rgba(0, 0, 0, 0.5), inset 0 14px 14px -10px rgba(255, 255, 255, 0.12), inset 0 -24px 20px -12px rgba(0, 0, 0, 0.7)",
+      "sf-notch-action-hover": "#333333",
+      "sf-notch-action-line": "rgba(255, 255, 255, 0.06)",
+      "sf-table-head-bg": "#363636",
+      "sf-table-row-hover": "#2E2E2E",
+      "sf-table-panel-bg": "rgba(32, 32, 32, 0.9)",
       "sf-ask-tray": "rgba(255, 255, 255, 0.78)",
+      "sf-search-shadow": "0 6px 16px -4px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1)",
+      "sf-selection-bar-bg": "rgba(255, 255, 255, 0.79)",
+      "sf-selection-bar-border": "rgba(255, 255, 255, 0.3)",
       "sf-ask-chip": "rgba(10, 10, 10, 0.1)",
                 },
     shell: frame(DARK),

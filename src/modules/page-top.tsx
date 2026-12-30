@@ -1,12 +1,13 @@
 "use client"
 
 /* The head of a page and of a section, the same on every page. */
-import { Badge, Button, Input, PageHeader, ToggleGroup, cn, type ButtonProps } from "@solonomous/solonomous-supr-ui"
-import { ArrowDown, ArrowUp, Plus, Search, type LucideIcon } from "lucide-react"
+import { Badge, Button, PageHeader, ToggleGroup, cn, type ButtonProps } from "@solonomous/solonomous-supr-ui"
+import { ArrowDown, ArrowUp, Plus, type LucideIcon } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
 
 import { GlassBar } from "@/components/glass-bar"
+import { SearchField } from "@/components/search-field"
 import type { Figure } from "@/data/figures"
 
 /** The main button of a page: its icon stands in a circle. */
@@ -101,16 +102,13 @@ export function SectionTop<T extends string>({
       </p>
       <div className="flex flex-wrap items-center gap-2">
         {search ? (
-          <span className="relative">
-            <Search aria-hidden className="text-fg-muted pointer-events-none absolute start-3.5 top-1/2 z-10 size-3.5 -translate-y-1/2" />
-            <Input
-              aria-label={search.label}
-              placeholder={search.label}
-              value={search.value}
-              onChange={(e) => search.onChange(e.target.value)}
-              className="w-52 ps-9"
-            />
-          </span>
+          <SearchField
+            className="w-64"
+            label={search.label}
+            placeholder={`${search.label}…`}
+            value={search.value}
+            onValueChange={search.onChange}
+          />
         ) : null}
         {chips ? (
           <GlassBar variant="raised">

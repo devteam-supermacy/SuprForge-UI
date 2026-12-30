@@ -11,6 +11,8 @@ import {
   toast,
 } from "@solonomous/solonomous-supr-ui"
 
+import { CheckKey } from "@/components/check-key"
+
 import { PageTop } from "./page-top"
 
 export function SettingsPage() {
@@ -32,7 +34,9 @@ export function SettingsPage() {
         <div className="flex flex-col gap-4">
           <Switch label="Email me when a site goes live" defaultChecked />
           <Switch label="Email me when a build fails" />
-          <Checkbox label="Also send a summary every Monday" defaultChecked />
+          <CheckKey label="Also send a summary every Monday">
+            <Checkbox defaultChecked />
+          </CheckKey>
           <RadioGroup
             label="How often"
             defaultValue="day"

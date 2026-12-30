@@ -25,7 +25,7 @@ const ON_COLOUR =
   "[--sf-fg-muted:color-mix(in_oklab,var(--notch-on)_74%,var(--notch-fill))] [--sf-fg-subtle:color-mix(in_oklab,var(--notch-on)_74%,var(--notch-fill))] " +
   "[--sf-border:color-mix(in_oklab,var(--notch-on)_18%,transparent)] [--sf-border-strong:color-mix(in_oklab,var(--notch-on)_30%,transparent)] " +
   "[--sf-surface-2:color-mix(in_oklab,var(--notch-on)_12%,var(--notch-fill))] [--sf-surface-3:color-mix(in_oklab,var(--notch-on)_20%,var(--notch-fill))] " +
-  "[--sf-control-border:color-mix(in_oklab,var(--notch-on)_55%,var(--notch-fill))] [--sf-field-fill:transparent] [--sf-outline-bg:transparent] " +
+  "[--sf-control-border:color-mix(in_oklab,var(--notch-on)_55%,var(--notch-fill))] [--sf-field-fill:transparent] [--sf-outline-bg:transparent] [--sf-outline-shadow:0_0_#0000] " +
   "[--sf-segment-fg:var(--notch-on)] [--sf-chip-fg:var(--notch-on)] [--sf-accent:var(--notch-on)] " +
   "[--sf-inverse:var(--notch-on)] [--sf-on-inverse:var(--notch-fill)] " +
   "[--sf-chart-1:var(--notch-on)] [--sf-chart-3:color-mix(in_oklab,var(--notch-on)_32%,var(--notch-fill))]"
@@ -45,6 +45,16 @@ const TONE: Record<NotchCardTone, { fill: string; on: string }> = {
     on: ON_COLOUR,
   },
 }
+
+/**
+ * The buttons in the cut can have a look of their own. The card reads the tokens, the row of buttons hands them on: a token cannot
+ * fall back to itself on one element.
+ */
+const ACTION_LOOK =
+  "[--notch-action-bg:var(--sf-notch-action-bg,var(--sf-outline-bg,transparent))] [--notch-action-hover:var(--sf-notch-action-hover,var(--sf-surface-2))] " +
+  "[--notch-action-line:var(--sf-notch-action-line,var(--sf-border))] [--notch-action-shadow:var(--sf-notch-action-shadow,var(--sf-outline-shadow,0_0_#0000))]"
+const ON_ACTIONS =
+  "[--sf-outline-bg:var(--notch-action-bg)] [--sf-surface-2:var(--notch-action-hover)] [--sf-border:var(--notch-action-line)] [--sf-outline-shadow:var(--notch-action-shadow)]"
 
 /** Rounds the inner corner, where the edge of the head meets the top of the body. */
 const INNER_CORNER =
@@ -75,12 +85,12 @@ export function NotchCard({
       </Tag>
     )
   return (
-    <Tag data-slot="notch-card" aria-label={label} className={cn("flex min-w-0 flex-col", fill, className)}>
+    <Tag data-slot="notch-card" aria-label={label} className={cn("flex min-w-0 flex-col", fill, ACTION_LOOK, className)}>
       <div className="flex">
         <div className={cn("-mb-px h-[51px] min-w-0 flex-1 rounded-t-(--sf-radius-card) px-5 pt-4 [background:var(--notch-fill)]", INNER_CORNER, on)}>
           {header}
         </div>
-        <div className="flex shrink-0 gap-1 pb-1.5 ps-1.5">{actions}</div>
+        <div className={cn("flex shrink-0 gap-1 pb-1.5 ps-1.5", ON_ACTIONS)}>{actions}</div>
       </div>
       <div
         className={cn(

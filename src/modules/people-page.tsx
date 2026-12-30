@@ -1,17 +1,21 @@
 "use client"
 import {
   Avatar,
-  DataTable,
   StatusBadge,
+  toast,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
 
+import { PanelTable, rowActions } from "@/components/panel-table"
 import { PEOPLE } from "@/data/example-data"
 import { FIGURES } from "@/data/figures"
 
+import { BulkActions } from "./bulk-actions"
 import { MainButton, PageTop } from "./page-top"
 
 type Person = (typeof PEOPLE)[number]
+
+const example = () => toast("This is example data")
 
 const COLUMNS: ColumnDef<Person>[] = [
   {
@@ -31,6 +35,15 @@ const COLUMNS: ColumnDef<Person>[] = [
     header: "State",
     cell: ({ row }) => <StatusBadge status={row.original.status} />,
   },
+  rowActions<Person>({
+    label: (p) => `More about ${p.name}`,
+    items: () => [
+      { label: "Open", onSelect: example },
+      { label: "Change role", onSelect: example },
+      { separator: true },
+      { label: "Remove", danger: true, onSelect: example },
+    ],
+  }),
 ]
 
 export function PeoplePage() {
@@ -42,11 +55,16 @@ export function PeoplePage() {
         action={<MainButton>New user</MainButton>}
         figures={FIGURES.people}
       />
-      <DataTable<Person>
+      <PanelTable<Person>
         columns={COLUMNS}
         data={PEOPLE}
         getRowId={(p) => p.id}
         caption="Users"
+        selectable
+        getRowLabel={(p) => p.name}
+        bulkActions={(rows) => (
+          <BulkActions count={rows.length} one="user" many="users" more={["Change role", "Invite again"]} remove="Remove" />
+        )}
         searchable
         paginate={false}
       />

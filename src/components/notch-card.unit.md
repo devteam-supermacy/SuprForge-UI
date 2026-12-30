@@ -9,7 +9,8 @@ A card with a cut in its upper right corner. Round buttons lie in the cut, on th
   the colour of that ground.
 - `as` and `label` make it a named `section`, an `article` or a list item.
 - Optional tokens: `--sf-notch-raised` (falls back to `--sf-surface`), `--sf-notch-accent` (falls back to `--sf-accent-soft`), `--sf-notch-on-accent` (`--sf-accent-text`),
-  `--sf-inverse`, `--sf-on-inverse`. The large corners are `--sf-radius-card`.
+  `--sf-inverse`, `--sf-on-inverse`. For the buttons in the cut, `variant="outline"`: `--sf-notch-action-bg`, `-hover`, `-line`, `-shadow` (fall back
+  to the look of every outlined button). The large corners are `--sf-radius-card`.
 
 ## Use it when / do not use it when
 

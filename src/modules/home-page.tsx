@@ -5,21 +5,28 @@ import {
   IconButton,
   ScrollRow,
 } from "@solonomous/solonomous-supr-ui"
-import { BarChart } from "@solonomous/solonomous-supr-ui/components/charts"
 import {
   ArrowRight,
+  CalendarCheck,
   CalendarDays,
+  ChartColumn,
   ChevronsDown,
   ChevronsUp,
   Equal,
+  Folder,
   History,
   Layers,
+  LifeBuoy,
   List,
+  Smartphone,
+  Store,
+  type LucideIcon,
 } from "lucide-react"
 import Link from "next/link"
 import { useState, type ReactNode } from "react"
 
 import { BarLineChart } from "@/components/bar-line-chart"
+import { ListBars, type ListBarsView } from "@/components/list-bars"
 import { RangeChart } from "@/components/range-chart"
 import type { Period } from "@/data/accounting"
 import { NOW, PROJECTS, TICKETS, type TicketStage } from "@/data/example-data"
@@ -111,9 +118,18 @@ const ACTIVITY_TABS: CardTab<ActivityTab>[] = [
   { value: "Today", icon: CalendarDays },
   { value: "Earlier", icon: History },
 ]
-/** As the bars on the Accounting page: pale, lime, strong, grey. */
-const PROJECT_TONES = [5, 2, 1, 3] as const
-const PROJECT_NAMES = OPEN_PROJECTS.map((p) => p.name)
+const PROJECT_ICONS: Record<string, LucideIcon> = {
+  storefront: Store,
+  booking: CalendarCheck,
+  helpdesk: LifeBuoy,
+  mobile: Smartphone,
+}
+/** The open tickets of each project, for one priority. */
+const projectItems = (tab: PriorityTab) =>
+  OPEN_PROJECTS.map(({ id, name }, i) => {
+    const Icon = PROJECT_ICONS[id] ?? Folder
+    return { id, name, value: BY_PROJECT[tab][i] ?? 0, icon: <Icon aria-hidden className="size-4" /> }
+  })
 
 const PRIORITY_CHIPS = [
   { value: "All", label: "All" },
@@ -137,6 +153,7 @@ export function HomePage() {
   const [status, setStatus] = useState("all")
   const [priority, setPriority] = useState("All")
   const [tickets, setTickets] = useState(TICKETS)
+  const [projectView, setProjectView] = useState<ListBarsView>("list")
   const projects = PROJECTS.filter((p) => status === "all" || p.status === status)
   const shown = tickets.filter((t) => priority === "All" || t.priority === priority)
   const move = (id: string, stage: TicketStage) =>
@@ -243,21 +260,17 @@ export function HomePage() {
             figure: String(BY_PROJECT[tab].reduce((a, b) => a + b, 0)),
             label: tab === "All" ? "Open tickets" : `Open, ${tab.toLowerCase()} priority`,
           })}
+          legend={
+            <IconButton
+              label={projectView === "list" ? "Show projects as a chart" : "Show projects as a list"}
+              variant="outline"
+              onClick={() => setProjectView((v) => (v === "list" ? "bars" : "list"))}
+            >
+              {projectView === "list" ? <ChartColumn aria-hidden /> : <List aria-hidden />}
+            </IconButton>
+          }
         >
-          {(tab) => (
-            <BarChart
-              label="Open tickets by project"
-              layout="single"
-              legend={false}
-              labels={PROJECT_NAMES}
-              series={PROJECT_NAMES.map((name, i) => ({
-                name,
-                tone: PROJECT_TONES[i],
-                data: BY_PROJECT[tab].map((v, j) => (j === i ? v : null)),
-              }))}
-              height={198}
-            />
-          )}
+          {(tab) => <ListBars label="Open tickets by project" view={projectView} items={projectItems(tab)} />}
         </TabCard>
         <TabCard
           title="Latest activity"
