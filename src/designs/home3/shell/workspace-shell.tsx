@@ -283,7 +283,8 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                     {RAIL.map(({ label, href, icon: Icon, group: of, item }) => {
                       const here = of === groupId && (item === undefined || item === itemId)
                       return (
-                        <li key={href}>
+                        // on a phone the row has room for nine; the parts are in the user menu as well
+                        <li key={href} className={href === "/components" ? "max-sm:hidden" : undefined}>
                           <IconButton
                             label={label}
                             title={label}
@@ -304,16 +305,21 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 <DropdownMenu
                   align="start"
                   trigger={
-                    <IconButton label="Settings" {...RAIL_BUTTON} aria-current={groupId === "settings" ? "page" : undefined}>
-                      <Settings aria-hidden />
+                    <IconButton label="Look" title="Light, dark and skins" {...RAIL_BUTTON}>
+                      <Palette aria-hidden />
                     </IconButton>
                   }
-                  items={[
-                    { label: "All settings", onSelect: () => router.push("/settings") },
-                    { separator: true },
-                    ...looks,
-                  ]}
+                  items={looks}
                 />
+                <IconButton
+                  label="Settings"
+                  title="Settings"
+                  {...RAIL_BUTTON}
+                  aria-current={groupId === "settings" ? "page" : undefined}
+                  render={<Link href="/settings" />}
+                >
+                  <Settings aria-hidden />
+                </IconButton>
               </div>
             </GlassBar>
           </div>

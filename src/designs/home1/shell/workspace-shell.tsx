@@ -18,6 +18,7 @@ import {
   LayoutGrid,
   List,
   Orbit,
+  Palette,
   Rocket,
   Search,
   Settings,
@@ -78,6 +79,15 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pages =
     group && group.items.length > 1 && !BUTTONS.some((b) => b.group === group.id && b.item) ? group.items : []
   const me = PEOPLE[0]!
+  const looks = [...designItems("home1"), { separator: true as const }, 
+    { label: "Light", onSelect: () => setAppearance({ theme: "light" }, APPEARANCE) },
+    { label: "Dark", onSelect: () => setAppearance({ theme: "dark" }, APPEARANCE) },
+    { separator: true as const },
+    ...SKINS.map((skin) => ({
+      label: skin.label,
+      onSelect: () => setAppearance({ brand: skin.id }, APPEARANCE),
+    })),
+  ]
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -146,14 +156,6 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             items={[
               ...designItems("home1"), { separator: true as const }, { label: "Settings", onSelect: () => router.push("/settings") },
               { separator: true },
-              { label: "Light", onSelect: () => setAppearance({ theme: "light" }, APPEARANCE) },
-              { label: "Dark", onSelect: () => setAppearance({ theme: "dark" }, APPEARANCE) },
-              { separator: true },
-              ...SKINS.map((skin) => ({
-                label: skin.label,
-                onSelect: () => setAppearance({ brand: skin.id }, APPEARANCE),
-              })),
-              { separator: true },
               { label: "Sign out", danger: true, onSelect: example },
             ]}
           />
@@ -164,28 +166,39 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               <ArrowLeft aria-hidden className="size-4" />
             </IconButton>
           </div>
-          <nav aria-label="Main">
-            <ul className={`flex flex-wrap gap-0.5 lg:flex-col ${RAIL}`}>
-              {BUTTONS.map(({ label, href, icon: Icon, group: of, item }) => {
-                const here = of === groupId && (item === undefined || item === itemId)
-                return (
-                <li key={href} className={href === "/settings" ? "max-sm:hidden" : undefined}>
-                  <IconButton
-                    label={label}
-                    title={label}
-                    size="lg"
-                    shape="pill"
-                    variant={here ? "rail" : "outline"}
-                    aria-current={here ? "page" : undefined}
-                    render={<Link href={href} />}
-                  >
-                    <Icon aria-hidden className="size-4" />
-                  </IconButton>
-                </li>
-                )
-              })}
-            </ul>
-          </nav>
+          <div className={`flex flex-wrap gap-0.5 lg:flex-col ${RAIL}`}>
+            <nav aria-label="Main">
+              <ul className="flex flex-wrap gap-0.5 lg:flex-col">
+                {BUTTONS.map(({ label, href, icon: Icon, group: of, item }) => {
+                  const here = of === groupId && (item === undefined || item === itemId)
+                  return (
+                  <li key={href} className={href === "/settings" ? "max-sm:hidden" : undefined}>
+                    <IconButton
+                      label={label}
+                      title={label}
+                      size="lg"
+                      shape="pill"
+                      variant={here ? "rail" : "outline"}
+                      aria-current={here ? "page" : undefined}
+                      render={<Link href={href} />}
+                    >
+                      <Icon aria-hidden className="size-4" />
+                    </IconButton>
+                  </li>
+                  )
+                })}
+              </ul>
+            </nav>
+            <DropdownMenu
+              align="start"
+              trigger={
+                <IconButton label="Look" title="Light, dark and skins" size="lg" shape="pill" variant="outline">
+                  <Palette aria-hidden className="size-4" />
+                </IconButton>
+              }
+              items={looks}
+            />
+          </div>
         </div>
         <main id="main" aria-label="Page" className="min-w-0 self-start pt-3 max-lg:order-last max-lg:col-span-full lg:col-span-2">
           {pages.length > 0 ? (

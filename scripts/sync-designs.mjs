@@ -95,7 +95,7 @@ for (const id of wanted) {
     if (file.startsWith("src/shell/") && text.includes(USER_MENU)) {
       const items = `...designItems("${id}"), { separator: true as const }, `
       text = swap(text, USER_MENU, items + USER_MENU, file)
-      // the side menu of the third design has a menu of its own for the look
+      // the menu behind the palette button
       if (text.includes(LOOKS)) text = swap(text, LOOKS, LOOKS + items, file)
       text = swap(text, IMPORT, `import { designItems } from "@/designs/switch"\n\n${IMPORT}`, file)
       if (file === FRAMES[id]) menu = true

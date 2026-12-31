@@ -26,6 +26,7 @@ import {
   Landmark,
   LayoutGrid,
   List,
+  Palette,
   Search,
   Settings,
   SquareKanban,
@@ -85,6 +86,15 @@ export function TopBarShell({ children }: { children: ReactNode }) {
       ? group.items
       : []
   const me = PEOPLE[0]!
+  const looks = [...designItems("home2"), { separator: true as const }, 
+    { label: "Light", onSelect: () => setAppearance({ theme: "light" }, APPEARANCE) },
+    { label: "Dark", onSelect: () => setAppearance({ theme: "dark" }, APPEARANCE) },
+    { separator: true as const },
+    ...SKINS.map((skin) => ({
+      label: skin.label,
+      onSelect: () => setAppearance({ brand: skin.id }, APPEARANCE),
+    })),
+  ]
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -151,27 +161,23 @@ export function TopBarShell({ children }: { children: ReactNode }) {
             <DropdownMenu
               align="end"
               trigger={
-                <IconButton
-                  label="Settings"
-                  size="lg"
-                  shape="pill"
-                  variant={groupId === "settings" ? "primary" : "outline"}
-                >
-                  <Settings aria-hidden />
+                <IconButton label="Look" title="Light, dark and skins" size="lg" shape="pill" variant="outline">
+                  <Palette aria-hidden />
                 </IconButton>
               }
-              items={[
-                { label: "All settings", onSelect: () => router.push("/settings") },
-                { separator: true },
-                { label: "Light", onSelect: () => setAppearance({ theme: "light" }, APPEARANCE) },
-                { label: "Dark", onSelect: () => setAppearance({ theme: "dark" }, APPEARANCE) },
-                { separator: true },
-                ...SKINS.map((skin) => ({
-                  label: skin.label,
-                  onSelect: () => setAppearance({ brand: skin.id }, APPEARANCE),
-                })),
-              ]}
+              items={looks}
             />
+            <IconButton
+              label="Settings"
+              title="Settings"
+              size="lg"
+              shape="pill"
+              variant={groupId === "settings" ? "primary" : "outline"}
+              aria-current={groupId === "settings" ? "page" : undefined}
+              render={<Link href="/settings" />}
+            >
+              <Settings aria-hidden />
+            </IconButton>
             <DropdownMenu
               align="end"
               trigger={
