@@ -8,6 +8,8 @@ For showing only; this branch does not go back into SuprForge. The chosen design
 - A new page of a design also needs a route in `src/app`, a new skin also an import in `src/app/globals.css`.
 - The shared kit is the one of `main`. The key fix in `data-table/core.tsx` on `home2` and `home3` is not here: the copies use
   `src/designs/data-table.tsx`, the kit's table with keys.
+- Live: https://suprforge-ui-showcase.vercel.app. A push to `main` of `SnekanSnekan/suprforge-ui-showcase` puts it live:
+  `git push snekan showcase:main`.
 
 ---
 
