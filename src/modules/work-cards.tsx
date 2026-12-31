@@ -8,7 +8,6 @@ import Link from "next/link"
 import { FaceKey } from "@/components/face-key"
 import { LevelDots } from "@/components/level-dots"
 import { NotchCard } from "@/components/notch-card"
-import { SelectKey } from "@/components/select-key"
 import { STAGES, type PROJECTS, type Ticket, type TicketStage } from "@/data/example-data"
 
 const OPEN = (label: string, href: string) => (
@@ -109,14 +108,14 @@ export function TicketCard({
           Stage
         </p>
         <div className="flex items-center gap-1.5">
-          <SelectKey className="min-w-0 flex-1">
-            <Select
-              aria-label={`Stage of ${t.id}`}
-              value={t.stage}
-              options={STAGE_OPTIONS}
-              onValueChange={(v) => onStage(v as TicketStage)}
-            />
-          </SelectKey>
+          <Select
+            variant="filter"
+            className="min-w-0 flex-1"
+            aria-label={`Stage of ${t.id}`}
+            value={t.stage}
+            options={STAGE_OPTIONS}
+            onValueChange={(v) => onStage(v as TicketStage)}
+          />
           <IconButton label={`Write to ${t.owner}`} size="lg" variant="inverse" onClick={() => toast("This is example data")}>
             <MessageSquare aria-hidden />
           </IconButton>

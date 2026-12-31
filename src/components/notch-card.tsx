@@ -25,7 +25,7 @@ const ON_COLOUR =
   "[--sf-fg-muted:color-mix(in_oklab,var(--notch-on)_74%,var(--notch-fill))] [--sf-fg-subtle:color-mix(in_oklab,var(--notch-on)_74%,var(--notch-fill))] " +
   "[--sf-border:color-mix(in_oklab,var(--notch-on)_18%,transparent)] [--sf-border-strong:color-mix(in_oklab,var(--notch-on)_30%,transparent)] " +
   "[--sf-surface-2:color-mix(in_oklab,var(--notch-on)_12%,var(--notch-fill))] [--sf-surface-3:color-mix(in_oklab,var(--notch-on)_20%,var(--notch-fill))] " +
-  "[--sf-control-border:color-mix(in_oklab,var(--notch-on)_55%,var(--notch-fill))] [--sf-field-fill:transparent] [--sf-outline-bg:transparent] [--sf-outline-shadow:0_0_#0000] " +
+  "[--sf-control-border:color-mix(in_oklab,var(--notch-on)_55%,var(--notch-fill))] [--sf-field-fill:var(--notch-key-bg,transparent)] [--sf-outline-bg:var(--notch-key-bg,transparent)] [--sf-outline-shadow:var(--notch-key-shadow,0_0_#0000)] " +
   "[--sf-segment-fg:var(--notch-on)] [--sf-chip-fg:var(--notch-on)] [--sf-accent:var(--notch-on)] " +
   "[--sf-inverse:var(--notch-on)] [--sf-on-inverse:var(--notch-fill)] " +
   "[--sf-chart-1:var(--notch-on)] [--sf-chart-3:color-mix(in_oklab,var(--notch-on)_32%,var(--notch-fill))]"
@@ -33,11 +33,11 @@ const ON_COLOUR =
 const TONE: Record<NotchCardTone, { fill: string; on: string }> = {
   surface: { fill: "[--notch-fill:var(--sf-surface)]", on: "text-fg" },
   raised: {
-    fill: "[--notch-fill:var(--sf-notch-raised,var(--sf-surface))] [--notch-on:var(--sf-fg)]",
+    fill: "[--notch-fill:var(--sf-notch-raised,var(--sf-surface))] [--notch-on:var(--sf-fg)] [--notch-key-bg:var(--sf-notch-raised-key-bg,transparent)] [--notch-key-shadow:var(--sf-notch-raised-key-shadow,0_0_#0000)]",
     on: ON_COLOUR,
   },
   accent: {
-    fill: "[--notch-fill:var(--sf-notch-accent,var(--sf-accent-soft))] [--notch-on:var(--sf-notch-on-accent,var(--sf-accent-text))]",
+    fill: "[--notch-fill:var(--sf-notch-accent,var(--sf-accent-soft))] [--notch-on:var(--sf-notch-on-accent,var(--sf-accent-text))] [--notch-key-bg:var(--sf-notch-accent-key-bg,transparent)] [--notch-key-shadow:var(--sf-notch-accent-key-shadow,0_0_#0000)]",
     on: ON_COLOUR,
   },
   inverse: {

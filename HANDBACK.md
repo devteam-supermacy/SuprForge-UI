@@ -26,8 +26,15 @@ Name, where it comes from, licence:
 
 Part, state, what it should look like:
 
-- Lime workspace: `Checkbox`, ticked: no token for a shadow or for the corner (fixed at 4 px). Wanted: a larger soft square with the shadow
-  of the main button. `Switch` has no shadow token either.
+- **`Checkbox`**, resting, ticked and mixed: the size (16 px) and corner (4 px) are fixed, and there is no shadow. Wanted, with today's look
+  as the fallback: a size (22 px in Lime workspace), a corner (7 px), a ground and a shadow at rest, a line and a shadow when ticked, and how
+  strongly a tick shows at rest (0.6). The values are in the skin as `sf-check-key-…`. Until the kit has them the cover `CheckKey` has to go
+  along; after that it can go. `Switch` has no shadow token either.
+- **`Avatar`**, `tone="neutral"`: its fill is `sf-surface-2`, which many parts share, and it has no shadow. `tone="cta"` has both, but is lime
+  here. Wanted: a ground, a letter colour and a shadow of its own. The values are in the skin as `sf-face-key-…`. Until then the cover
+  `FaceKey` has to go along; after that it can go.
+- `Select`, `variant="filter"`: glossy by the skin alone, through `sf-field-fill` and `sf-outline-shadow`. Its line is `sf-control-border`, which
+  all fields share. Wanted: a line colour of its own. `DataTable` draws its filters as form fields; wanted: the `filter` variant.
 - Lime workspace: `sf-page-ground`, optional, read by the frame `WorkspaceShell`: a gradient as the ground of the page. `sf-bg` can
   only be one colour.
 - Lime workspace: `PageHeader` has no token for capitals. The titles are set in capitals in `src/modules/page-top.tsx`.
@@ -56,7 +63,8 @@ Name, what it does, optional tokens it reads:
 
 - `NotchCard` (`notch-card.tsx`): a card with a cut in its corner, where its round buttons lie. Optional tokens: `--sf-notch-raised`, `--sf-notch-accent`,
   `--sf-notch-on-accent`; it also reads `--sf-inverse` and `--sf-on-inverse`. For the buttons in the cut:
-  `--sf-notch-action-bg`, `-hover`, `-line`, `-shadow`. In Lime workspace every outlined button is a glossy key, white in light and black in dark.
+  `--sf-notch-action-bg`, `-hover`, `-line`, `-shadow`. For a select or outlined button on the coloured card: `--sf-notch-raised-key-bg`, `-shadow`,
+  `--sf-notch-accent-key-bg`, `-shadow`. In Lime workspace every outlined button is a glossy key, white in light and black in dark.
 - `ScheduleBar` (`schedule-bar.tsx`): the day in one dark bar, with a mark at the time now. Reads `--sf-inverse`, `--sf-on-inverse`,
   `--sf-cta-bg`, `--sf-cta-fg`, and the optional `--sf-schedule-now-bg`, `--sf-schedule-now-fg`.
 - `LevelDots` (`level-dots.tsx`): five dots from low to high. Optional tokens: `--sf-level-1` to `--sf-level-5`.
@@ -77,8 +85,6 @@ Name, what it does, optional tokens it reads:
   `src/app/(dashboard)/layout.tsx`. Optional tokens: `--sf-ask-icon-radius`, `--sf-ask-icon-shadow`. Only the kit was searched.
 - `CheckKey` (`check-key.tsx`): a cover that gives the kit's `Checkbox` a size, corner and shadow, for which it has no tokens. Optional tokens:
   `--sf-check-key-size`, `-radius`, `-bg`, `-line`, `-shadow`, `-line-on`, `-shadow-on`, `-rest`. Only the kit was searched.
-- `SelectKey` (`select-key.tsx`): a cover that draws the kit's `Select` as a key. `Select` shares every token with `Input`. Optional tokens:
-  `--sf-select-key-bg`, `-fg`, `-line`, `-shadow`. Only the kit was searched.
 - `SideNav` (`side-nav.tsx`), 30 Dec 2026: a tall menu bar with a notch for the open page, narrow or wide. The kit's `NavItem` is one entry
   and has no cut; open source was not searched. Optional tokens: `--sf-side-nav-bg`, `-head`, `-fg`, `-icon`, `-radius`, `-w`, `-w-open`.
   Read by the frame `WorkspaceShell`, so that a skin can choose its menu: `--sf-side-nav-display` (`block` shows it), `--sf-side-nav-space`,

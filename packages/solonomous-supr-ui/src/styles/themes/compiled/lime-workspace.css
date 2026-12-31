@@ -91,10 +91,6 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-check-key-line-on: transparent;
   --sf-check-key-shadow: 1px 3px 6px -1px oklch(0 0 0 / 0.26), inset 0 1px 1px oklch(1 0 0);
   --sf-check-key-shadow-on: 2px 4px 8px -1px oklch(0 0 0 / 0.42), 0 1px 3px oklch(0 0 0 / 0.24), inset 0 1px 1px oklch(1 0 0 / 0.3), inset 0 -1px 2px oklch(0 0 0 / 0.4);
-  --sf-select-key-bg: oklch(1 0 0);
-  --sf-select-key-fg: oklch(0.145 0 0);
-  --sf-select-key-line: oklch(1 0 0 / 0.9);
-  --sf-select-key-shadow: 2px 6px 12px -3px oklch(0 0 0 / 0.26), 0 1px 3px oklch(0 0 0 / 0.16), inset 0 1px 2px oklch(1 0 0), inset 0 -2px 3px oklch(0.193 0.008 285.63 / 0.14), inset 0 -20px 16px -12px oklch(0.193 0.008 285.63 / 0.14);
   --sf-search-shadow: 0 6px 16px -4px oklch(0 0 0 / 0.22);
   --sf-surface-sheen: initial;
   --sf-surface-shadow: 0 0 #0000;
@@ -121,6 +117,10 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-notch-action-hover: oklch(0.952 0 0);
   --sf-notch-action-line: oklch(1 0 0 / 0.9);
   --sf-notch-raised: var(--sf-surface);
+  --sf-notch-raised-key-bg: var(--sf-outline-bg);
+  --sf-notch-raised-key-shadow: var(--sf-outline-shadow);
+  --sf-notch-accent-key-bg: var(--sf-outline-bg);
+  --sf-notch-accent-key-shadow: var(--sf-outline-shadow);
   --sf-schedule-now-bg: oklch(1 0 0);
   --sf-schedule-now-fg: oklch(0.145 0 0);
   --sf-ask-tray: oklch(0.145 0 0 / 0.82);
@@ -312,10 +312,6 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-check-key-line-on: transparent;
   --sf-check-key-shadow: 0 1px 3px oklch(0 0 0 / 0.5), inset 0 1px 1px oklch(1 0 0 / 0.14);
   --sf-check-key-shadow-on: 0 4px 8px -1px oklch(0 0 0 / 0.7), inset 0 1px 1px oklch(1 0 0), inset 0 -1px 2px oklch(0.193 0.008 285.63 / 0.22);
-  --sf-select-key-bg: oklch(0.269 0 0);
-  --sf-select-key-fg: oklch(0.985 0 0);
-  --sf-select-key-line: oklch(1 0 0 / 0.1);
-  --sf-select-key-shadow: 0 6px 12px -3px oklch(0 0 0 / 0.6), inset 0 1px 2px oklch(1 0 0 / 0.26), inset 0 -2px 3px oklch(0 0 0 / 0.5), inset 0 -20px 16px -12px oklch(0 0 0 / 0.6);
   --sf-search-shadow: 0 6px 16px -4px oklch(0 0 0 / 0.6), inset 0 0 0 1px oklch(1 0 0 / 0.1);
   --sf-surface-sheen: initial;
   --sf-surface-shadow: 0 0 #0000;
@@ -342,6 +338,10 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-notch-action-hover: oklch(0.321 0 0);
   --sf-notch-action-line: oklch(1 0 0 / 0.06);
   --sf-notch-raised: oklch(0.387 0 0);
+  --sf-notch-raised-key-bg: var(--sf-outline-bg);
+  --sf-notch-raised-key-shadow: var(--sf-outline-shadow);
+  --sf-notch-accent-key-bg: oklch(1 0 0);
+  --sf-notch-accent-key-shadow: 3px 7px 14px -2px oklch(0 0 0 / 0.24), 1px 2px 4px oklch(0 0 0 / 0.14), inset 0 1px 2px oklch(1 0 0), inset 0 -2px 3px oklch(0.193 0.008 285.63 / 0.16), inset 0 -24px 20px -14px oklch(0.193 0.008 285.63 / 0.17);
   --sf-schedule-now-bg: oklch(1 0 0);
   --sf-schedule-now-fg: oklch(0.145 0 0);
   --sf-ask-tray: oklch(1 0 0 / 0.78);
@@ -549,7 +549,6 @@ html[data-brand="lime-workspace"][data-theme="light"][data-reduce-transparency] 
   --sf-mat-border: oklch(1 0 0) !important;
   --sf-notch-action-line: oklch(1 0 0) !important;
   --sf-segment-track: oklch(0.94 0 0) !important;
-  --sf-select-key-line: oklch(1 0 0) !important;
   --sf-selection-bar-bg: oklch(0.379 0 0) !important;
   --sf-selection-bar-border: oklch(0.779 0 0) !important;
   --sf-table-pager-bg: oklch(0.931 0 0) !important;
@@ -579,7 +578,6 @@ html[data-brand="lime-workspace"][data-theme="dark"][data-reduce-transparency] {
   --sf-mat-border: oklch(0.333 0 0) !important;
   --sf-notch-action-line: oklch(0.297 0 0) !important;
   --sf-segment-track: oklch(0.305 0 0) !important;
-  --sf-select-key-line: oklch(0.333 0 0) !important;
   --sf-selection-bar-bg: oklch(0.858 0 0) !important;
   --sf-selection-bar-border: oklch(0.5 0 0) !important;
   --sf-table-pager-bg: oklch(0.313 0 0) !important;
@@ -610,7 +608,6 @@ html[data-brand="lime-workspace"][data-theme="dark"][data-reduce-transparency] {
     --sf-mat-border: oklch(1 0 0) !important;
     --sf-notch-action-line: oklch(1 0 0) !important;
     --sf-segment-track: oklch(0.94 0 0) !important;
-    --sf-select-key-line: oklch(1 0 0) !important;
     --sf-selection-bar-bg: oklch(0.379 0 0) !important;
     --sf-selection-bar-border: oklch(0.779 0 0) !important;
     --sf-table-pager-bg: oklch(0.931 0 0) !important;
@@ -639,7 +636,6 @@ html[data-brand="lime-workspace"][data-theme="dark"][data-reduce-transparency] {
     --sf-mat-border: oklch(0.333 0 0) !important;
     --sf-notch-action-line: oklch(0.297 0 0) !important;
     --sf-segment-track: oklch(0.305 0 0) !important;
-    --sf-select-key-line: oklch(0.333 0 0) !important;
     --sf-selection-bar-bg: oklch(0.858 0 0) !important;
     --sf-selection-bar-border: oklch(0.5 0 0) !important;
     --sf-table-pager-bg: oklch(0.313 0 0) !important;

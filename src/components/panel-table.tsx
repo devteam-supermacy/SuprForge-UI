@@ -1,17 +1,16 @@
 "use client"
 
-import { Button, DropdownMenu, IconButton, cn, type ColumnDef, type DataTableProps } from "@solonomous/solonomous-supr-ui"
+import { Button, DropdownMenu, IconButton, Select, cn, type ColumnDef, type DataTableProps } from "@solonomous/solonomous-supr-ui"
 import { DataTableCore, type AnyCapability } from "@solonomous/solonomous-supr-ui/components/data-table/core"
 import { filtering } from "@solonomous/solonomous-supr-ui/components/data-table/filtering"
 import { pagination } from "@solonomous/solonomous-supr-ui/components/data-table/pagination"
 import { selection } from "@solonomous/solonomous-supr-ui/components/data-table/selection"
 import { sorting } from "@solonomous/solonomous-supr-ui/components/data-table/sorting"
 import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react"
-import { Fragment, cloneElement, isValidElement, useState, type ComponentProps, type ReactNode } from "react"
+import { Children, Fragment, cloneElement, isValidElement, useState, type ComponentProps, type ReactElement, type ReactNode } from "react"
 
 import { CheckKey } from "./check-key"
 import { SearchField } from "./search-field"
-import { SelectKey } from "./select-key"
 import { SelectionBar } from "./selection-bar"
 
 /** How many page numbers are shown at once. */
@@ -92,6 +91,13 @@ const numbered: typeof pagination = {
   },
 }
 
+/** The kit's table draws its filters as form fields; the kit's `Select` has a variant for a list filter. */
+function asFilters(node: ReactNode): ReactNode {
+  if (!isValidElement<{ children?: ReactNode }>(node)) return node
+  if (node.type === Select) return cloneElement(node as ReactElement<ComponentProps<typeof Select>>, { variant: "filter", className: undefined })
+  return node.type === Fragment ? <>{Children.map(node.props.children, asFilters)}</> : node
+}
+
 /** The kit's search and column filters, with the search in a `SearchField`. */
 const searched: typeof filtering = {
   ...filtering,
@@ -119,7 +125,7 @@ const searched: typeof filtering = {
                   view.table.setPageIndex(0)
                 }}
               />
-              {slots.toolbar ? <SelectKey>{slots.toolbar}</SelectKey> : null}
+              {asFilters(slots.toolbar)}
             </>
           ),
         }

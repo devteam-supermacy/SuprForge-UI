@@ -298,12 +298,6 @@ const look: Record<string, Value> = {
   "sf-check-key-shadow": "1px 3px 6px -1px rgba(0, 0, 0, 0.26), inset 0 1px 1px #FFFFFF",
   "sf-check-key-shadow-on":
     "2px 4px 8px -1px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 2px rgba(0, 0, 0, 0.4)",
-  // a choice that acts at once (`SelectKey`): a white glossy pill without a line, as the quiet buttons are
-  "sf-select-key-bg": "#FFFFFF",
-  "sf-select-key-fg": "#0A0A0A",
-  "sf-select-key-line": "rgba(255, 255, 255, 0.9)",
-  "sf-select-key-shadow":
-    "2px 6px 12px -3px rgba(0, 0, 0, 0.26), 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.14), inset 0 -20px 16px -12px rgba(20, 20, 24, 0.14)",
   // the search: a white pill without a line, lifted by a soft shadow; its button is the glossy key
   "sf-search-shadow": "0 6px 16px -4px rgba(0, 0, 0, 0.22)",
   // cards, tables, notices
@@ -339,6 +333,11 @@ const look: Record<string, Value> = {
   "sf-notch-action-hover": "#EFEFEF",
   "sf-notch-action-line": "rgba(255, 255, 255, 0.9)",
   "sf-notch-raised": "var(--sf-surface)", // the cards of the work to do
+  // a select or outlined button on those cards: the same glossy key as everywhere
+  "sf-notch-raised-key-bg": "var(--sf-outline-bg)",
+  "sf-notch-raised-key-shadow": "var(--sf-outline-shadow)",
+  "sf-notch-accent-key-bg": "var(--sf-outline-bg)",
+  "sf-notch-accent-key-shadow": "var(--sf-outline-shadow)",
   // what runs now, on the lime track of the schedule: white in both modes
   "sf-schedule-now-bg": "#FFFFFF",
   "sf-schedule-now-fg": "#0A0A0A",
@@ -482,6 +481,10 @@ export default defineSkin({
       "sf-inverse": "#FFFFFF",
       "sf-on-inverse": "#0A0A0A",
       "sf-notch-raised": "#444444",
+      // the lime card writes in black in dark too, so its key stays white
+      "sf-notch-accent-key-bg": "#FFFFFF",
+      "sf-notch-accent-key-shadow":
+        "3px 7px 14px -2px rgba(0, 0, 0, 0.24), 1px 2px 4px rgba(0, 0, 0, 0.14), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.16), inset 0 -24px 20px -14px rgba(20, 20, 24, 0.17)",
       "sf-button-shadow":
         "0 7px 14px -3px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.6), inset 0 -2px 3px rgba(80, 0, 0, 0.35), inset 0 -20px 16px -12px rgba(120, 10, 10, 0.35)",
       "sf-ask-icon-shadow": "0 4px 9px -2px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.24), inset 0 -18px 16px -12px rgba(0, 0, 0, 0.45)",
@@ -491,11 +494,6 @@ export default defineSkin({
       "sf-check-key-line": "#8A8A8A",
       "sf-check-key-shadow": "0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.14)",
       "sf-check-key-shadow-on": "0 4px 8px -1px rgba(0, 0, 0, 0.7), inset 0 1px 1px #FFFFFF, inset 0 -1px 2px rgba(20, 20, 24, 0.22)",
-      "sf-select-key-bg": "#262626",
-      "sf-select-key-fg": "#FAFAFA",
-      "sf-select-key-line": "rgba(255, 255, 255, 0.1)",
-      "sf-select-key-shadow":
-        "0 6px 12px -3px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.26), inset 0 -2px 3px rgba(0, 0, 0, 0.5), inset 0 -20px 16px -12px rgba(0, 0, 0, 0.6)",
       "sf-shadow-menu": "0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.16)",
       "sf-face-key-bg": "#2A2A2A",
       "sf-face-key-fg": "#E4E4E4",
