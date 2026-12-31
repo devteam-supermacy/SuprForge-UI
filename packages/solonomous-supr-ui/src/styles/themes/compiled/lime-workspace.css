@@ -97,6 +97,7 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-border-subtle: transparent;
   --sf-chip: var(--sf-surface-2);
   --sf-panel: var(--sf-surface);
+  --sf-sheet-radius: 32px;
   --sf-dialog-header-gap: 12px;
   --sf-shadow-menu: 0 20px 40px -12px oklch(0 0 0 / 0.32), 0 4px 12px oklch(0 0 0 / 0.1), inset 0 1px 2px oklch(1 0 0), inset 0 -2px 3px oklch(0.193 0.008 285.63 / 0.08);
   --sf-shadow-dialog: 0 32px 70px -20px oklch(0 0 0 / 0.5), 0 8px 24px oklch(0 0 0 / 0.16), inset 0 1px 2px oklch(1 0 0), inset 0 -3px 4px oklch(0.193 0.008 285.63 / 0.07), inset 0 -60px 50px -40px oklch(0.193 0.008 285.63 / 0.06);
@@ -126,11 +127,12 @@ html[data-brand="lime-workspace"][data-theme="light"] {
   --sf-ask-tray: oklch(0.145 0 0 / 0.82);
   --sf-ask-chip: oklch(1 0 0 / 0.14);
   --sf-ask-backdrop: blur(16px);
-  --sf-selection-bar-bg: oklch(0.173 0 0 / 0.79);
-  --sf-selection-bar-backdrop: blur(13.7px);
-  --sf-selection-bar-border: oklch(0.173 0 0 / 0.3);
-  --sf-selection-bar-shadow: 0 4px 30px oklch(0 0 0 / 0.1);
-  --sf-selection-bar-radius: 16px;
+  --sf-selection-bar-bg: var(--sf-inverse);
+  --sf-selection-bar-backdrop: none;
+  --sf-selection-bar-border: transparent;
+  --sf-selection-bar-shadow: 0 16px 36px -10px oklch(0 0 0 / 0.45);
+  --sf-selection-bar-radius: 24px;
+  --sf-selection-bar-key-bg: var(--sf-outline-bg);
   --sf-level-1: oklch(0.757 0.133 20.65);
   --sf-level-2: oklch(0.813 0.123 61.54);
   --sf-level-3: oklch(0.886 0.157 96.92);
@@ -318,6 +320,7 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-border-subtle: transparent;
   --sf-chip: var(--sf-surface-2);
   --sf-panel: var(--sf-surface);
+  --sf-sheet-radius: 32px;
   --sf-dialog-header-gap: 12px;
   --sf-shadow-menu: 0 20px 40px -12px oklch(0 0 0 / 0.8), 0 4px 12px oklch(0 0 0 / 0.4), inset 0 1px 2px oklch(1 0 0 / 0.16);
   --sf-shadow-dialog: 0 32px 70px -20px oklch(0 0 0 / 0.9), 0 8px 24px oklch(0 0 0 / 0.5), inset 0 1px 2px oklch(1 0 0 / 0.18), inset 0 -60px 50px -40px oklch(0 0 0 / 0.3);
@@ -347,11 +350,12 @@ html[data-brand="lime-workspace"][data-theme="dark"] {
   --sf-ask-tray: oklch(1 0 0 / 0.78);
   --sf-ask-chip: oklch(0.145 0 0 / 0.1);
   --sf-ask-backdrop: blur(16px);
-  --sf-selection-bar-bg: oklch(1 0 0 / 0.79);
-  --sf-selection-bar-backdrop: blur(13.7px);
-  --sf-selection-bar-border: oklch(1 0 0 / 0.3);
-  --sf-selection-bar-shadow: 0 4px 30px oklch(0 0 0 / 0.1);
-  --sf-selection-bar-radius: 16px;
+  --sf-selection-bar-bg: var(--sf-inverse);
+  --sf-selection-bar-backdrop: none;
+  --sf-selection-bar-border: transparent;
+  --sf-selection-bar-shadow: 0 16px 36px -10px oklch(0 0 0 / 0.45);
+  --sf-selection-bar-radius: 24px;
+  --sf-selection-bar-key-bg: var(--sf-outline-bg);
   --sf-level-1: oklch(0.757 0.133 20.65);
   --sf-level-2: oklch(0.813 0.123 61.54);
   --sf-level-3: oklch(0.886 0.157 96.92);
@@ -549,8 +553,6 @@ html[data-brand="lime-workspace"][data-theme="light"][data-reduce-transparency] 
   --sf-mat-border: oklch(1 0 0) !important;
   --sf-notch-action-line: oklch(1 0 0) !important;
   --sf-segment-track: oklch(0.94 0 0) !important;
-  --sf-selection-bar-bg: oklch(0.379 0 0) !important;
-  --sf-selection-bar-border: oklch(0.779 0 0) !important;
   --sf-table-pager-bg: oklch(0.931 0 0) !important;
   --sf-table-panel-bg: oklch(1 0 0) !important;
   --sf-table-row-line: oklch(0.855 0 0) !important;
@@ -578,8 +580,6 @@ html[data-brand="lime-workspace"][data-theme="dark"][data-reduce-transparency] {
   --sf-mat-border: oklch(0.333 0 0) !important;
   --sf-notch-action-line: oklch(0.297 0 0) !important;
   --sf-segment-track: oklch(0.305 0 0) !important;
-  --sf-selection-bar-bg: oklch(0.858 0 0) !important;
-  --sf-selection-bar-border: oklch(0.5 0 0) !important;
   --sf-table-pager-bg: oklch(0.313 0 0) !important;
   --sf-table-panel-bg: oklch(0.244 0 0) !important;
   --sf-table-row-line: oklch(0.42 0 0) !important;
@@ -608,8 +608,6 @@ html[data-brand="lime-workspace"][data-theme="dark"][data-reduce-transparency] {
     --sf-mat-border: oklch(1 0 0) !important;
     --sf-notch-action-line: oklch(1 0 0) !important;
     --sf-segment-track: oklch(0.94 0 0) !important;
-    --sf-selection-bar-bg: oklch(0.379 0 0) !important;
-    --sf-selection-bar-border: oklch(0.779 0 0) !important;
     --sf-table-pager-bg: oklch(0.931 0 0) !important;
     --sf-table-panel-bg: oklch(1 0 0) !important;
     --sf-table-row-line: oklch(0.855 0 0) !important;
@@ -636,8 +634,6 @@ html[data-brand="lime-workspace"][data-theme="dark"][data-reduce-transparency] {
     --sf-mat-border: oklch(0.333 0 0) !important;
     --sf-notch-action-line: oklch(0.297 0 0) !important;
     --sf-segment-track: oklch(0.305 0 0) !important;
-    --sf-selection-bar-bg: oklch(0.858 0 0) !important;
-    --sf-selection-bar-border: oklch(0.5 0 0) !important;
     --sf-table-pager-bg: oklch(0.313 0 0) !important;
     --sf-table-panel-bg: oklch(0.244 0 0) !important;
     --sf-table-row-line: oklch(0.42 0 0) !important;

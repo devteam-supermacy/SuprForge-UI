@@ -6,6 +6,8 @@ The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 
   The skin before it, Lime glass (`lime-glass.ts`), is unchanged and still in the switch.
 - Second skin: **Fresh green**, `theme-engine/definitions/fresh-green.ts`, 30 Dec 2026. In the switch, not the default. Pale green page, green
   actions, black for the chosen one. It needs the same font and the same optional tokens as Lime workspace, and those of `SideNav` below.
+- Third skin: **Lime side menu**, `theme-engine/definitions/lime-side-menu.ts`, 31 Dec 2026. Lime workspace with the side menu (`SideNav`) in place of the
+  rail. It takes its values from `lime-workspace.ts`, so the two go back together.
 - Finished on: 29 Dec 2026
 - [x] `pnpm check` passes
 - [x] `pnpm build` passes
@@ -14,6 +16,13 @@ The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 
   Components and Compositions: the first half of each list, on a wide screen. Of the single part pages only Button.
 - [ ] Every point of "The theme is finished when" in AGENTS.md holds
 - [ ] The design's rules stand at the top of the theme file
+
+## Faults in the kit
+
+- `DataTable` (`components/data-table/core.tsx`): React warns 'Each child in a list should have a unique "key" prop' on every
+  table with the built-in search. `pick("toolbar")`, `pick("above")` and `pick("nav")` return arrays of elements without
+  keys, and `DataTableCore` renders them as they are. Wanted: a keyed `Fragment` around each part. Development only; the table works.
+  Patched here in `core.tsx` on request, so `pnpm check:kit` fails until SuprForge has the same change.
 
 ## Fonts or pictures the skin needs
 
@@ -78,7 +87,7 @@ Name, what it does, optional tokens it reads:
   Optional tokens: `--sf-table-panel-bg`, `-radius`, `-shadow`, `--sf-table-head-radius`, `--sf-table-pager-bg`.
 - `SelectionBar` (`selection-bar.tsx`): what can be done with chosen rows, floating at the bottom of the window; the kit draws them
   above the table, which moves the table. While it is shown the frame hides the ask bar.
-  Optional tokens: `--sf-selection-bar-bg`, `-backdrop`, `-border`, `-shadow`, `-radius`.
+  Optional tokens: `--sf-selection-bar-bg`, `-backdrop`, `-border`, `-shadow`, `-radius`, `-key-bg`.
 - `FaceKey` (`face-key.tsx`): the quiet `Avatar` on a ground with a shadow. `Avatar` has no token for either; better there, and then this part
   can go. Optional tokens: `--sf-face-key-bg`, `-fg`, `-shadow`. Only the kit was searched.
 - `AskDialog`, `AskProvider`, `useAsk` (`ask-dialog.tsx`): the kit's `useConfirm` with an outlined Cancel, on `Dialog`. The provider is in
@@ -88,13 +97,22 @@ Name, what it does, optional tokens it reads:
 - `SideNav` (`side-nav.tsx`), 30 Dec 2026: a tall menu bar with a notch for the open page, narrow or wide. The kit's `NavItem` is one entry
   and has no cut; open source was not searched. Optional tokens: `--sf-side-nav-bg`, `-head`, `-fg`, `-icon`, `-radius`, `-w`, `-w-open`.
   Read by the frame `WorkspaceShell`, so that a skin can choose its menu: `--sf-side-nav-display` (`block` shows it), `--sf-side-nav-space`,
-  `--sf-side-nav-space-open`, `--sf-rail-display` (`none` hides the rail), `--sf-rail-columns`. Only Fresh green sets them. What is
+  `--sf-side-nav-space-open`, `--sf-rail-display` (`none` hides the rail), `--sf-rail-columns`. Fresh green and Lime side menu set them. What is
   fixed at the bottom of the window reads `--sf-frame-start`. `src/shell/side-nav-boot.ts` and `side-nav-state.ts` keep whether it is wide.
 - `SearchField` (`search-field.tsx`): a pill to search in with a round button at its end; the kit has only `Input` and
   `SearchAutocomplete`. Optional tokens: `--sf-search-bg`, `--sf-search-shadow`.
+- `SideSheet` (`side-sheet.tsx`): the kit's `Sheet` with its two inner corners rounded, for which it has no token; better there, and then this part can go.
+  Optional token: `--sf-sheet-radius`. Only the kit was searched.
+- `KeyField` (`key-field.tsx`): a raised pill to type in, with a sign and, for a password, a button to show it. The kit's `Input` and `PasswordInput` have
+  no place for a sign and share one look. Optional tokens: `--sf-key-field-bg`, `-shadow`, `-h`; without them it looks as `SearchField`.
+  Only the kit was searched.
+- `BrandMark` (`brand-mark.tsx`): the marks of Google, Apple and Facebook in one colour, paths from Simple Icons 13.21.0 (CC0 1.0), because
+  `lucide-react` has no brands. The rules of each service for its button have to be checked.
 - `ListBars` (`list-bars.tsx`): figures as rows or as bars; a row draws in to a circle, moves and grows into its bar. The kit has no
   part that changes between the two (`BarChart` and the lists were looked at); open source was not searched. Uses the browser's own
   animation, no library. Optional tokens: `--sf-list-bars-row`, `-bar`, `-lead`, `-on-lead`.
+- `PaperLeaves` (`paper-leaves.tsx`), 31 Dec 2026: a picture of cut paper with leaves, drawn as SVG. The kit has no pictures; open source was not
+  searched. Optional tokens: `--sf-paper-deep`, `-leaf`, `-low`, `-mid`, `-shadow`.
 - `GlassBar` (`glass-bar.tsx`): a pane of glass around a row of `pill` tabs, because `Tabs` has no token for the blur, shadow,
   edge and corner of its bar. Optional tokens: `--sf-glass-bar-bg`, `-radius`, `-tab-radius`, `-border`, `-shadow`, `-backdrop`;
   for `variant="raised"` (a bar on the page): `-raised-bg`, `-raised-shadow`, `-raised-tab-h`.
@@ -112,6 +130,23 @@ Name, what it does, optional tokens it reads:
 - `src/modules/dash-cards.tsx`: the chart cards are `NotchCard`s, Insight is the lime one, Latest activity the dark one.
 - `src/modules/home-page.tsx`: "Open tickets by project" is a `ListBars`, with a button that changes between list and chart.
 - `src/modules/tickets-board-page.tsx`: a card names its owner.
+- `src/modules/people-page.tsx`, `src/modules/new-user-sheet.tsx`: New user opens a form in a drawer (`SideSheet` with `Form`). It adds the person to the list
+  on the page only; nothing is sent. `FormSheet` was looked at: at 60rem it is too wide for four fields.
+  The form shows the person as they are typed (`NotchCard`, `FaceKey`); the role is a `ToggleGroup`, `appearance="chips"`. `Sheet` has no token for
+  its corners or for space around it. Wanted: both, for a drawer that floats.
+- `src/app/login/page.tsx`: new page, Log in, outside the frame. It holds two designs and the skin chooses: `--sf-login-leaves-display` (`block` shows
+  `src/modules/login-page.tsx`) and `--sf-login-card-display` (`none` hides `src/modules/login-card-page.tsx`). Only Fresh green sets them.
+  There is no server: every password logs in, except "wrong", which shows the error. The services and Forgot password are examples.
+- `src/modules/login-page.tsx`: the form beside `PaperLeaves`; on a phone and a tablet it lies on a card over the picture. Optional tokens:
+  `--sf-login-card-bg`, `--sf-login-card-backdrop`, and for a look of its own, white with a grey-green key: `--sf-login-ground`, `-line`, `-key`,
+  `-key-hover`, `-on-key`, `-link`. The checks do not know these; their contrast was measured by hand. The kit's `AuthLayout` was looked at: it has the picture on the left only, and as a band on a phone.
+  `public/brand/google.svg`, `office.svg` (drawn after the older Office mark): the marks of their owners; their rules for such buttons apply before it goes live.
+  `IconButton`, `size="lg"`, keeps the side padding of a large `Button` (`px-5` beside `px-0`), so a picture in it shrinks to 2 px; the page works
+  around it. Wanted: no padding there.
+- `src/shell/workspace-shell.tsx`: Sign out leads to Log in.
+- `src/modules/login-card-page.tsx`: Log in on one card, with keys around it on a wide screen. `src/app/login/page.tsx` shows it unless a skin chooses
+  the other one (`--sf-login-card-display`, `--sf-login-leaves-display`).
+  `src/modules/login-scene.tsx`: what lies around it from 1024 px on, cards of the dashboard with example data; only to look at.
 - `src/data/figures.ts`, `src/data/schedule.ts`: example data. The changes beside the figures and the appointments are invented.
 
 File, what, why:

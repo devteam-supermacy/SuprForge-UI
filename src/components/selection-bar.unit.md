@@ -10,6 +10,7 @@ A bar that floats at the bottom of the window while rows are chosen: how many, w
 - Reads `--sf-inverse` and `--sf-on-inverse`; without them the text and page colours, turned over.
 - Optional tokens for glass: `--sf-selection-bar-bg` (falls back to the inverse ground), `--sf-selection-bar-backdrop` (none),
   `--sf-selection-bar-border` (none), `--sf-selection-bar-shadow` (`--sf-shadow-3`), `--sf-selection-bar-radius` (32 px).
+- `--sf-selection-bar-key-bg`: the ground of the outlined buttons in it (falls back to `--sf-surface`).
 
 ## Use it when / do not use it when
 

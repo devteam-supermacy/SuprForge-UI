@@ -5,15 +5,21 @@ import {
   toast,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
+import { useMemo, useState } from "react"
 
 import { PanelTable, rowActions } from "@/components/panel-table"
 import { PEOPLE } from "@/data/example-data"
 import { FIGURES } from "@/data/figures"
 
 import { BulkActions } from "./bulk-actions"
+import { NewUserSheet, type NewUser } from "./new-user-sheet"
 import { MainButton, PageTop } from "./page-top"
 
 type Person = (typeof PEOPLE)[number]
+
+const ROLES = [...new Set(PEOPLE.map((p) => p.role))]
+/** Which state each figure of the page counts. */
+const COUNTED: Record<string, string> = { active: "active", invited: "pending", away: "inactive" }
 
 const example = () => toast("This is example data")
 
@@ -47,17 +53,25 @@ const COLUMNS: ColumnDef<Person>[] = [
 ]
 
 export function PeoplePage() {
+  const [people, setPeople] = useState(PEOPLE)
+  const [open, setOpen] = useState(false)
+  const taken = useMemo(() => people.map((p) => p.email.toLowerCase()), [people])
+  const add = (user: NewUser) => {
+    setPeople((all) => [{ id: `p${all.length + 1}`, ...user, status: "pending" }, ...all])
+    setOpen(false)
+    toast.success(`${user.name} is invited`)
+  }
   return (
     <div className="flex flex-col gap-6">
       <PageTop
         title="Users"
         description="Who works here, and what they may do."
-        action={<MainButton>New user</MainButton>}
-        figures={FIGURES.people}
+        action={<MainButton onClick={() => setOpen(true)}>New user</MainButton>}
+        figures={FIGURES.people.map((f) => ({ ...f, value: people.filter((p) => p.status === COUNTED[f.label]).length }))}
       />
       <PanelTable<Person>
         columns={COLUMNS}
-        data={PEOPLE}
+        data={people}
         getRowId={(p) => p.id}
         caption="Users"
         selectable
@@ -68,6 +82,7 @@ export function PeoplePage() {
         searchable
         paginate={false}
       />
+      <NewUserSheet open={open} onOpenChange={setOpen} roles={ROLES} taken={taken} onAdd={add} />
     </div>
   )
 }

@@ -48,22 +48,22 @@ export function BulkActions({
       <DropdownMenu
         side="top"
         trigger={
-          <Button variant="chip" size="md">
+          <Button variant="outline" size="md">
             <Action icon={Ellipsis} label="More" />
           </Button>
         }
         items={more.map((label) => ({ label, onSelect: example }))}
       />
-      <Button variant="chip" size="md" onClick={example}>
+      <Button variant="outline" size="md" onClick={example}>
         <Action icon={Mail} label="Send" />
       </Button>
-      <Button variant="chip" size="md" onClick={() => window.print()}>
+      <Button variant="outline" size="md" onClick={() => window.print()}>
         <Action icon={Printer} label="Print" />
       </Button>
-      <Button variant="chip" size="md" onClick={example}>
+      <Button variant="outline" size="md" onClick={example}>
         <Action icon={Pencil} label="Edit" />
       </Button>
-      <Button variant="danger" size="md" shape="pill" onClick={ask}>
+      <Button variant="danger" size="md" onClick={ask}>
         <Action icon={Trash2} label={remove} />
       </Button>
     </>

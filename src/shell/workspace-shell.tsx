@@ -189,7 +189,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               }
               items={looks}
             />
-            <IconButton label="Sign out" title="Sign out" variant="ghost" shape="pill" onClick={example}>
+            <IconButton label="Sign out" title="Sign out" variant="ghost" shape="pill" onClick={() => router.push("/login")}>
               <LogOut aria-hidden />
             </IconButton>
           </>
@@ -262,7 +262,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 { label: "Settings", onSelect: () => router.push("/settings") },
                 { label: "All components", onSelect: () => router.push("/components") },
                 { separator: true },
-                { label: "Sign out", danger: true, onSelect: example },
+                { label: "Sign out", danger: true, onSelect: () => router.push("/login") },
               ]}
             />
           </div>

@@ -4,6 +4,7 @@
 @import "@solonomous/solonomous-supr-ui/styles/themes/compiled/webally-glass.css";
 @import "@solonomous/solonomous-supr-ui/styles/themes/compiled/lime-glass.css";
 @import "@solonomous/solonomous-supr-ui/styles/themes/compiled/lime-workspace.css";
+@import "@solonomous/solonomous-supr-ui/styles/themes/compiled/lime-side-menu.css";
 @import "@solonomous/solonomous-supr-ui/styles/themes/compiled/fresh-green.css";
 
 @source "../../node_modules/@solonomous/solonomous-supr-ui/src";

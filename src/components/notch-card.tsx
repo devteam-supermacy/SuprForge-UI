@@ -75,13 +75,12 @@ export function NotchCard({
   const { fill, on } = TONE[tone]
   if (!actions)
     return (
-      <Tag
-        data-slot="notch-card"
-        aria-label={label}
-        className={cn("flex min-w-0 flex-col rounded-card [background:var(--notch-fill)]", fill, on, className)}
-      >
-        {header ? <div className="px-5 pt-4">{header}</div> : null}
-        <div className={cn("flex min-w-0 flex-1 flex-col px-5 pt-4 pb-5", bodyClassName)}>{children}</div>
+      <Tag data-slot="notch-card" aria-label={label} className={cn("flex min-w-0 flex-col", fill, className)}>
+        {/* an element of its own: on one element `inverse` would read the very tokens it sets */}
+        <div className={cn("flex min-w-0 flex-1 flex-col rounded-card [background:var(--notch-fill)]", on)}>
+          {header ? <div className="px-5 pt-4">{header}</div> : null}
+          <div className={cn("flex min-w-0 flex-1 flex-col px-5 pt-4 pb-5", bodyClassName)}>{children}</div>
+        </div>
       </Tag>
     )
   return (

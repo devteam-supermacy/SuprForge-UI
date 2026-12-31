@@ -18,7 +18,7 @@
  * Needs the font Urbanist as `--font-urbanist` (next/font, src/app/layout.tsx).
  */
 import type { Material, Value } from "../material.ts"
-import { defineSkin, readable } from "../skin.ts"
+import { defineSkin, readable, type Skin } from "../skin.ts"
 
 // ── 1. Colours ──────────────────────────────────────────────────────────────────────────────────────────────────────
 type Palette = Record<keyof typeof LIGHT, string>
@@ -307,6 +307,7 @@ const look: Record<string, Value> = {
   "sf-chip": "var(--sf-surface-2)",
   "sf-panel": "var(--sf-surface)",
   // menus and dialogs
+  "sf-sheet-radius": "32px", // a drawer (`SideSheet`): its two corners towards the page
   "sf-dialog-header-gap": "12px", // the title has a sign before it
   "sf-shadow-menu": "0 20px 40px -12px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 1px 2px #FFFFFF, inset 0 -2px 3px rgba(20, 20, 24, 0.08)",
   "sf-shadow-dialog": "0 32px 70px -20px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.16), inset 0 1px 2px #FFFFFF, inset 0 -3px 4px rgba(20, 20, 24, 0.07), inset 0 -60px 50px -40px rgba(20, 20, 24, 0.06)",
@@ -345,12 +346,13 @@ const look: Record<string, Value> = {
   "sf-ask-tray": "rgba(10, 10, 10, 0.82)",
   "sf-ask-chip": "rgba(255, 255, 255, 0.14)",
   "sf-ask-backdrop": "blur(16px)",
-  // the bar of the chosen rows: dark glass, dark enough for white words over a white card
-  "sf-selection-bar-bg": "rgba(16, 16, 16, 0.79)",
-  "sf-selection-bar-backdrop": "blur(13.7px)",
-  "sf-selection-bar-border": "rgba(16, 16, 16, 0.3)",
-  "sf-selection-bar-shadow": "0 4px 30px rgba(0, 0, 0, 0.1)",
-  "sf-selection-bar-radius": "16px",
+  // the bar of the chosen rows: black, as the time bar, with the white glossy keys on it; turned over in dark
+  "sf-selection-bar-bg": "var(--sf-inverse)",
+  "sf-selection-bar-backdrop": "none",
+  "sf-selection-bar-border": "transparent",
+  "sf-selection-bar-shadow": "0 16px 36px -10px rgba(0, 0, 0, 0.45)",
+  "sf-selection-bar-radius": "24px",
+  "sf-selection-bar-key-bg": "var(--sf-outline-bg)",
   // the five steps from low to high (`LevelDots`)
   "sf-level-1": "#F98C8C",
   "sf-level-2": "#FBAF6B",
@@ -463,7 +465,8 @@ const materialDark = {
   border: "rgba(255, 255, 255, 0.1)",
 }
 
-export default defineSkin({
+/** The values, for the skin that is this one with a side menu (`lime-side-menu.ts`). */
+export const limeWorkspace: Skin = {
   id: "lime-workspace", // the same as this file's name
   label: "Lime workspace",
   light: {
@@ -509,11 +512,11 @@ export default defineSkin({
       "sf-table-panel-bg": "rgba(32, 32, 32, 0.9)",
       "sf-ask-tray": "rgba(255, 255, 255, 0.78)",
       "sf-search-shadow": "0 6px 16px -4px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1)",
-      "sf-selection-bar-bg": "rgba(255, 255, 255, 0.79)",
-      "sf-selection-bar-border": "rgba(255, 255, 255, 0.3)",
       "sf-ask-chip": "rgba(10, 10, 10, 0.1)",
                 },
     shell: frame(DARK),
     material: materialDark,
   },
-})
+}
+
+export default defineSkin(limeWorkspace)

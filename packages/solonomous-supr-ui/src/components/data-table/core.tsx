@@ -6,6 +6,7 @@ import {
   type RowData,
 } from "@tanstack/react-table"
 import {
+  Fragment,
   useMemo,
   useRef,
   type KeyboardEvent,
@@ -476,12 +477,12 @@ export function DataTableCore<
     <div className={cn("flex flex-col gap-3", className)}>
       {toolbarParts.length > 0 || toolbar ? (
         <div className="flex flex-wrap items-end gap-2">
-          {toolbarParts as ReactNode[]}
+          {keyed(toolbarParts as ReactNode[])}
           {toolbar}
         </div>
       ) : null}
 
-      {pick("above") as ReactNode[]}
+      {keyed(pick("above") as ReactNode[])}
 
       {virtual && body ? (
         body({
@@ -572,10 +573,15 @@ export function DataTableCore<
         ) : navParts.length > 0 ? (
           <span />
         ) : null}
-        {navParts}
+        {keyed(navParts)}
       </div>
     </div>
   )
+}
+
+/** The parts the capabilities give to one slot, each with a key: they come in the fixed order of the capabilities. */
+function keyed(parts: ReactNode[]): ReactNode[] {
+  return parts.map((part, i) => <Fragment key={i}>{part}</Fragment>)
 }
 
 /** Click and Enter on a row; a click or key that starts on a control inside the row stays with that control. */
