@@ -392,6 +392,13 @@ export default defineSkin({
       "sf-glass-bg": "rgba(199, 190, 190, 0.1)",
       "sf-glass-shadow": "0 4px 30px rgba(0, 0, 0, 0.4)",
       "sf-glass-ground": "linear-gradient(135deg, #0C0C0C 10%, #1E3303)",
+      // glowing cards: deep green, so that lime buttons show on them
+      "sf-aurora-rose": "linear-gradient(135deg, #1E3303, #3A5A0C)",
+      "sf-aurora-sky": "linear-gradient(135deg, #1E3303, #3A5A0C)",
+      "sf-aurora-amber": "linear-gradient(135deg, #1E3303, #3A5A0C)",
+      "sf-aurora-meadow": "linear-gradient(135deg, #1E3303, #3A5A0C)",
+      "sf-aurora-mist": "linear-gradient(135deg, #1E3303, #3A5A0C)",
+      "sf-on-aurora": "#FFFFFF",
     },
     shell: frame(DARK),
     material: materialDark,

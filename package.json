@@ -7,6 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "pnpm check:look && pnpm build:themes && next build",
     "start": "next start",
+    "sync:designs": "node scripts/sync-designs.mjs && pnpm build:themes",
     "build:themes": "pnpm --filter @solonomous/solonomous-supr-ui build:themes",
     "check": "pnpm check:kit && pnpm check:look && pnpm check:themes && pnpm typecheck",
     "check:kit": "node scripts/check-kit.mjs",

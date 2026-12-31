@@ -1,7 +1,7 @@
 "use client"
 import { ThemeToggle } from "@solonomous/solonomous-supr-ui"
 
-import { APPEARANCE } from "@/shell/appearance"
+import { APPEARANCE } from "@/designs/home1/shell/appearance"
 import { Row, Stack } from "../../demo"
 
 export function Preview() {

@@ -1,9 +1,10 @@
 "use client"
 import {
-  DataTable,
   StatusBadge,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
+
+import { KeyedDataTable } from "@/designs/home1/components/keyed-data-table"
 
 import { PEOPLE, Row, Stack } from "../../demo"
 
@@ -41,7 +42,7 @@ const COLUMNS: ColumnDef<Person>[] = [
 
 export function Preview() {
   return (
-    <DataTable<Person>
+    <KeyedDataTable<Person>
       columns={COLUMNS}
       data={ROWS.slice(0, 3)}
       getRowId={(r) => r.id}
@@ -55,7 +56,7 @@ export function Variants() {
   return (
     <Stack>
       <Row label="Sortable, searchable and paged" col>
-        <DataTable<Person>
+        <KeyedDataTable<Person>
           columns={COLUMNS}
           data={ROWS}
           getRowId={(r) => r.id}
@@ -65,7 +66,7 @@ export function Variants() {
         />
       </Row>
       <Row label="With row selection and a bulk action" col>
-        <DataTable<Person>
+        <KeyedDataTable<Person>
           columns={COLUMNS}
           data={ROWS.slice(0, 6)}
           getRowId={(r) => r.id}
@@ -79,7 +80,7 @@ export function Variants() {
         />
       </Row>
       <Row label="Empty" col>
-        <DataTable<Person>
+        <KeyedDataTable<Person>
           columns={COLUMNS}
           data={[]}
           caption="No people"

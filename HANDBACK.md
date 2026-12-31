@@ -1,3 +1,16 @@
+# The branch `showcase`: three designs in one app
+
+For showing only; this branch does not go back into SuprForge. The chosen design goes back from its own branch.
+
+- The user menu has "Design 1", "Design 2", "Design 3": the branches `home1`, `home2`, `home3`. The choice is kept in a cookie.
+- `src/designs/home1` to `home3` and `src/gallery` are copies. Do not edit them: change the design on its own branch, commit it there,
+  then run `pnpm sync:designs` here and commit.
+- A new page of a design also needs a route in `src/app`, a new skin also an import in `src/app/globals.css`.
+- The shared kit is the one of `main`. The key fix in `data-table/core.tsx` on `home2` and `home3` is not here, so `DataTable`
+  can log a key warning in development.
+
+---
+
 # Hand-back
 
 The skin, new parts and pages go back into SuprForge. Written 28 Dec 2026, 3:16 PM IST. Fill this in when it is ready, with date and time, such as 28 Dec 2026, 1:20 PM IST.
