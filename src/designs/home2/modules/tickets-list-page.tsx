@@ -1,10 +1,11 @@
 "use client"
 import {
   Badge,
-  DataTable,
   PageHeader,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
+
+import { DataTable } from "@/designs/data-table"
 
 import { STAGES, TICKETS, type Ticket } from "@/designs/home2/data/example-data"
 

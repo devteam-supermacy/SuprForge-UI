@@ -2,11 +2,12 @@
 import {
   Avatar,
   Button,
-  DataTable,
   PageHeader,
   StatusBadge,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
+
+import { DataTable } from "@/designs/data-table"
 
 import { PEOPLE } from "@/designs/home2/data/example-data"
 

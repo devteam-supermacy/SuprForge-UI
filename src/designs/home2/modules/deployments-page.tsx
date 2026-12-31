@@ -3,7 +3,6 @@ import {
   Alert,
   Avatar,
   Button,
-  DataTable,
   IconButton,
   PageHeader,
   StatusBadge,
@@ -11,6 +10,8 @@ import {
   toast,
   type ColumnDef,
 } from "@solonomous/solonomous-supr-ui"
+
+import { DataTable } from "@/designs/data-table"
 import { FlaskConical, Globe, Info, Layers, RotateCw, Upload } from "lucide-react"
 
 import { BarLineChart } from "@/designs/home2/components/bar-line-chart"

@@ -6,8 +6,8 @@ For showing only; this branch does not go back into SuprForge. The chosen design
 - `src/designs/home1` to `home3` and `src/gallery` are copies. Do not edit them: change the design on its own branch, commit it there,
   then run `pnpm sync:designs` here and commit.
 - A new page of a design also needs a route in `src/app`, a new skin also an import in `src/app/globals.css`.
-- The shared kit is the one of `main`. The key fix in `data-table/core.tsx` on `home2` and `home3` is not here, so `DataTable`
-  can log a key warning in development.
+- The shared kit is the one of `main`. The key fix in `data-table/core.tsx` on `home2` and `home3` is not here: the copies use
+  `src/designs/data-table.tsx`, the kit's table with keys.
 
 ---
 

@@ -100,6 +100,11 @@ for (const id of wanted) {
       text = swap(text, IMPORT, `import { designItems } from "@/designs/switch"\n\n${IMPORT}`, file)
       if (file === FRAMES[id]) menu = true
     }
+    // the kit's table logs a key warning: the copies take the one of src/designs/data-table.tsx
+    if (/<DataTable[<\s]/.test(text)) {
+      text = swap(text, "  DataTable,\n", "", file)
+      text = swap(text, `} from "@solonomous/solonomous-supr-ui"\n`, `} from "@solonomous/solonomous-supr-ui"\n\nimport { DataTable } from "@/designs/data-table"\n`, file)
+    }
     put(target, text)
   }
   if (!menu) throw new Error(`${id}: no user menu found for the switch; correct scripts/sync-designs.mjs`)
